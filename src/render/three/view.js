@@ -29,7 +29,7 @@ function drawThree(dt){
  const presets=[[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=W<H?1.45:1;
  v.camera.fov=p[2];v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);v.camera.updateProjectionMatrix();
  if(phase==='play'){let tx=clamp(ball.x-5,-45,45),tz=clamp(ball.z+(ball.z>0?-10:10),-25,25);move(referee,(tx-referee.x)*.3,(tz-referee.z)*.3,5,dt)}
- v.actors.update(dt);r.render(v.scene,v.camera);drawRadar();
+ v.stage.update();v.actors.update(dt);r.render(v.scene,v.camera);drawRadar();
  canvas.style.visibility='hidden';r.domElement.style.display='block';return true;
 }
 function renderFrame(dt){
