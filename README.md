@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.6
+# Futebol Raiz 2002 — V0.7
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -24,3 +24,14 @@ Sintaxe JavaScript conferida e teste de lógica com armazenamento em memória: c
 Referência externa: https://github.com/Fabio-FJA/WE2002Recompiled . O README descreve recompilação MIPS → C para Windows x64 com PSXRecomp, SDL3 e OpenGL, usando disco legalmente obtido. Nenhum código ou ativo original foi incorporado. Não foi localizada licença na raiz (LICENSE); é preciso verificar permissões antes de qualquer reutilização direta.
 
 Plano: estudar comportamento de passe, chute, câmera, IA e goleiros; implementar algoritmos originais e testes no motor JavaScript; avaliar C/C++ → WebAssembly apenas para módulos com licença compatível, sem distribuir ROMs, BIOS proprietária, código recompilado sem autorização ou ativos originais. Manter a versão web independente da versão nativa.
+
+## V0.7 — Jogabilidade clássica (implementação própria)
+
+- Passes ponderados pela direção, espaço, risco de interceptação e deslocamento do destinatário.
+- Previsão de trajetória para escolher quem disputa a bola e orientar o goleiro.
+- Condução com aproximação progressiva da bola, aceleração e mudança de direção suavizadas.
+- Desvio de recepções difíceis, quique e atrito dependentes do tempo, rebotes do goleiro e recepção alta restrita à área.
+- Apoio dos meias, infiltração dos atacantes e cobertura dos defensores.
+- Mantidos os saves V0.6 e os campeonatos. Nenhum código externo, ROM ou módulo WebAssembly incorporado.
+
+Validação: sintaxe JS; teste automatizado com DOM e armazenamento simulados de passe, recepção, defesa, restrição do goleiro fora da área, curva de aceleração, 60 segundos de simulação e temporada com acesso a partir da Série D. Ainda requer teste visual, controle físico e medição de FPS. Não é uma comparação medida com o WE2002 original.
