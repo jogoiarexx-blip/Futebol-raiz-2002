@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.7
+# Futebol Raiz 2002 — V0.7.1
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -35,3 +35,35 @@ Plano: estudar comportamento de passe, chute, câmera, IA e goleiros; implementa
 - Mantidos os saves V0.6 e os campeonatos. Nenhum código externo, ROM ou módulo WebAssembly incorporado.
 
 Validação: sintaxe JS; teste automatizado com DOM e armazenamento simulados de passe, recepção, defesa, restrição do goleiro fora da área, curva de aceleração, 60 segundos de simulação e temporada com acesso a partir da Série D. Ainda requer teste visual, controle físico e medição de FPS. Não é uma comparação medida com o WE2002 original.
+
+## V0.7.1 — Organização do código
+
+| Arquivo | Responsabilidade |
+|---|---|
+| index.html | Marcação e ordem de carga |
+| assets/css/game.css | Estilos, HUD e menus |
+| src/data/clubs.js | Dados dos clubes e estados |
+| src/core/state.js | Estado compartilhado, utilitários e áudio |
+| src/core/storage.js | Persistência e chaves dos saves |
+| src/game/match.js | Início, encerramento, pausa e reinício |
+| src/game/ball.js | Passes, chutes, domínio, trajetória e cabeceio |
+| src/game/players.js | Movimento, busca e criação dos atletas |
+| src/game/ai.js | Inteligência artificial e interceptação |
+| src/game/rules.js | Faltas, desarmes e reinícios |
+| src/game/physics.js | Simulação fixa, colisões e gols |
+| src/input/controls.js | Teclado, toque e gamepad |
+| src/render/canvas.js | Câmera, estádio, modelos, radar e desenho |
+| src/teams/squads.js | Elencos, escalação, substituições e editor |
+| src/competitions/league.js | Calendários, tabelas e acesso |
+| src/competitions/cup.js | Copa nacional independente |
+| src/career/master.js | Liga Master, mercado, finanças e interface |
+| src/career/events.js | Estaduais, continentais, Mundial e troféus |
+| src/ui/menu.js | Menu e HUD |
+| src/main.js | Loop principal e inicialização |
+| tests/smoke.cjs | Teste de fumaça Node.js |
+
+Os scripts clássicos usam defer e compartilham o estado léxico; a ordem em index.html é importante. Ainda não são módulos ES com import/export. A separação é propositalmente conservadora para preservar a execução local sem servidor e não alterar o motor. A migração futura para módulos ES deve encapsular o estado e explicitar dependências, com testes a cada etapa.
+
+Abra index.html mantendo todas as pastas; para desenvolvimento, execute `python -m http.server 8000` na raiz e acesse http://localhost:8000. Sem npm ou bibliotecas externas. Execute `node tests/smoke.cjs` para testar o carregamento em contextos de scripts separados. Mantidas as chaves de save V0.6.
+
+Validação realizada: sintaxe de todos os arquivos JavaScript e comparação determinística entre código original e separado concatenado, com resultados idênticos em 60 segundos simulados, passes, acesso, carreira e Mundial. O teste de fumaça Node foi incluído, mas não executado nesta sessão. Teste em navegador físico e FPS pendentes.
