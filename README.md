@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.9
+# Futebol Raiz 2002 — V0.10
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -88,3 +88,13 @@ Testes realizados nesta sessão: sintaxe dos novos scripts, inicialização e re
 - Preserva saves, campeonatos, Liga Master e regras; não inclui GLB, esqueletos importados, arquivos WebP, comemorações completas ou LOD geométrico. A rede tem deformação visual, sem alterar a física da bola.
 
 Validação: sintaxe dos arquivos alterados e teste com API Three.js e Canvas simuladas: cena com 22 jogadores, texturas, troca de qualidade, mudança de estádio, replay, restauração das referências e tempo de jogo, encerramento automático e alternativa Canvas. Sem teste WebGL real, medição de FPS ou confirmação Pages nesta sessão.
+
+## V0.10 — Atmosfera brasileira
+- `src/audio/soundscape.js`: mixer Web Audio com volume geral, torcida, efeitos, intensidade de clássico regional (mesma UF), pressão perto do gol e reação ao gol. Ambiente e percussão sintetizados; sem gravações de cânticos reais.
+- `src/audio/commentary.js`: frases originais em português, voz via Speech Synthesis do dispositivo, legendas, prioridade para gols/pênaltis e intervalo mínimo para comentários comuns. Disponibilidade/qualidade da voz varia conforme navegador.
+- `src/ui/presentation.js`: escalações e formações antes da partida, clássico regional, botão para começar imediatamente, opções persistentes e faixa de campeão no fim de partida que decide título.
+- Efeitos de campo, narração de chutes, defesas, gols, faltas, impedimentos, escanteios, pênaltis e encerramento; colisão simplificada com postes e travessão na linha de gol. Comemoração procedural 3D após replay.
+- Menu principal e pausa: volumes independentes e opção de desativar apresentação e narração. Preserva as chaves de save existentes.
+- Não inclui gravação humana de narrador/torcida, entrada em campo animada, cerimônia 3D com troféu nem novos modelos GLB.
+
+Validação nesta sessão: sintaxe, testes JavaScript com DOM simulado (22 atletas, apresentação automática, desativação de apresentação, 60 segundos simulados, trave, gol, legenda, preferência de áudio e promoção da Série D), testes com Web Audio e Speech Synthesis simulados (mixer, reação da torcida, prioridade, voz pt-BR e mudo). O som real, animações WebGL, FPS, reprodução de voz em celulares e implantação Pages não foram validados. O arquivo smoke.cjs foi atualizado, mas não executado com Node nesta sessão.
