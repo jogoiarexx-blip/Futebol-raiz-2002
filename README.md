@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.8
+# Futebol Raiz 2002 — V0.9
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -78,3 +78,13 @@ Validação realizada: sintaxe de todos os arquivos JavaScript e comparação de
 - Não altera a física, IA, campeonatos, elencos ou as chaves de save. A versão 3D usa os mesmos dados do motor Canvas.
 
 Testes realizados nesta sessão: sintaxe dos novos scripts, inicialização e renderização com API Three simulada (22 jogadores, radar, qualidade, noite, modo Canvas e perda de contexto). O primeiro teste falhou por um sombreado de variável no mock; corrigido no teste e reexecutado com sucesso. Não foi executado um navegador WebGL real, nem medido FPS ou validada a implantação Pages. Não inclui GLB, esqueletos importados, texturas fotográficas, redes deformáveis ou replay. As animações são articulações procedurais e os modelos são primitivos low-poly.
+
+## V0.9 — Identidade visual e replay
+
+- `src/render/three/textures.js`: texturas de gramado e camisas numeradas geradas em CanvasTexture e reutilizadas. Sem downloads de imagens.
+- `src/render/three/actors.js`: cinco variações de corpo/cabelo, detalhes faciais condicionados à distância, novas poses de finta, cache de uniformes e limite de materiais texturizados.
+- `src/render/three/stadium.js`: três variantes de estádio selecionadas pelo clube da casa, gramado texturizado no modo detalhado e rede com deformação visual amortecida após gol.
+- `src/game/replay.js`: buffer de até 72 snapshots a 15 Hz, interpolação, reprodução em velocidade 0,8x e botão Pular. O loop suspende a simulação e restaura referências ao estado real após desenhar cada frame. Replay também funciona em Canvas.
+- Preserva saves, campeonatos, Liga Master e regras; não inclui GLB, esqueletos importados, arquivos WebP, comemorações completas ou LOD geométrico. A rede tem deformação visual, sem alterar a física da bola.
+
+Validação: sintaxe dos arquivos alterados e teste com API Three.js e Canvas simuladas: cena com 22 jogadores, texturas, troca de qualidade, mudança de estádio, replay, restauração das referências e tempo de jogo, encerramento automático e alternativa Canvas. Sem teste WebGL real, medição de FPS ou confirmação Pages nesta sessão.
