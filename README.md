@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.7.1
+# Futebol Raiz 2002 — V0.8
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -67,3 +67,14 @@ Os scripts clássicos usam defer e compartilham o estado léxico; a ordem em ind
 Abra index.html mantendo todas as pastas; para desenvolvimento, execute `python -m http.server 8000` na raiz e acesse http://localhost:8000. Sem npm ou bibliotecas externas. Execute `node tests/smoke.cjs` para testar o carregamento em contextos de scripts separados. Mantidas as chaves de save V0.6.
 
 Validação realizada: sintaxe de todos os arquivos JavaScript e comparação determinística entre código original e separado concatenado, com resultados idênticos em 60 segundos simulados, passes, acesso, carreira e Mundial. O teste de fumaça Node foi incluído, mas não executado nesta sessão. Teste em navegador físico e FPS pendentes.
+
+## V0.8 — Renderização híbrida Three.js
+
+- `src/render/three/view.js`: inicialização sob demanda, câmera, iluminação, sincronização com a simulação e fallback.
+- `src/render/three/stadium.js`: campo, linhas, traves, redes estáticas, arquibancadas, torcedores instanciados e refletores procedurais.
+- `src/render/three/actors.js`: modelos low-poly, juntas articuladas por grupos, uniformes, sombras projetadas simples, bola e animações procedurais.
+- Menu principal e pausa permitem escolher Canvas ou 3D; preferência em chave local separada. O Canvas continua disponível, inclusive offline. Three.js r170 é importado de CDN versionada ao iniciar uma partida; precisa de rede no primeiro carregamento e WebGL2. Se falhar, o jogo continua no Canvas.
+- Qualidade leve reduz a resolução interna e oculta a torcida 3D. Qualidade detalhada usa instâncias para a torcida e reutiliza geometria/material. Sem shadow maps.
+- Não altera a física, IA, campeonatos, elencos ou as chaves de save. A versão 3D usa os mesmos dados do motor Canvas.
+
+Testes realizados nesta sessão: sintaxe dos novos scripts, inicialização e renderização com API Three simulada (22 jogadores, radar, qualidade, noite, modo Canvas e perda de contexto). O primeiro teste falhou por um sombreado de variável no mock; corrigido no teste e reexecutado com sucesso. Não foi executado um navegador WebGL real, nem medido FPS ou validada a implantação Pages. Não inclui GLB, esqueletos importados, texturas fotográficas, redes deformáveis ou replay. As animações são articulações procedurais e os modelos são primitivos low-poly.
