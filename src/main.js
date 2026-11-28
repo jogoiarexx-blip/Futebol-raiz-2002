@@ -1,6 +1,6 @@
 'use strict';
 // Futebol Raiz 2002 — src/main.js
-function frame(now){let dt=Math.min(.10,Math.max(0,(now-last)/1000));last=now;gamepad();updateSoundscape(dt);tickCommentary();tickMatchIntro(dt);if(goalReplay.clip&&playGoalReplay(dt)){acc=0;requestAnimationFrame(frame);return}if(['play','restart'].includes(phase)){acc+=dt;while(acc>=1/60){physics(1/60);acc-=1/60;if(!['play','restart'].includes(phase)){acc=0;break}}}else acc=0;renderFrame(dt);requestAnimationFrame(frame)}
+function frame(now){let dt=Math.min(.10,Math.max(0,(now-last)/1000));last=now;gamepad();pollSecondPad();if(guestHuman()){for(let a of queued.splice(0))guestAction(a,true)}networkTick();updateSoundscape(dt);tickCommentary();tickMatchIntro(dt);if(goalReplay.clip&&playGoalReplay(dt)){acc=0;requestAnimationFrame(frame);return}if(networkCanSimulate()&&['play','restart'].includes(phase)){acc+=dt;while(acc>=1/60){physics(1/60);acc-=1/60;if(!['play','restart'].includes(phase)){acc=0;break}}}else acc=0;renderFrame(dt);requestAnimationFrame(frame)}
 
 loadSoundMix();settings.presentation=read('raiz2002_presentation_v1',true)===true;
 $('skipIntro').onclick=closeMatchIntro;
