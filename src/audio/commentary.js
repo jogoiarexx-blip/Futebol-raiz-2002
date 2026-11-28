@@ -1,0 +1,12 @@
+'use strict';
+// Original Portuguese phrases, read by the device's installed speech synthesis voice when available.
+const commentary={last:-99,priority:0,captionUntil:0,serial:0,lastShot:0};
+const commentaryLines={kickoff:['A bola vai rolar!','Tudo pronto para mais um grande jogo!'],shot:['Bateu para o gol!','Arriscou a finalização!','Olha a chance!'],save:['Defendeu o goleiro!','Boa defesa, segurou o ataque!'],foul:['O árbitro marcou a falta.'],penalty:['É pênalti! Grande chance de gol.'],offside:['Impedimento marcado.'],corner:['Escanteio, vem bola na área.'],half:['Fim do primeiro tempo.'],end:['Apita o árbitro! Fim de jogo.'],goal:['Gooooool! A torcida explode!','É gol! Que momento para a torcida!'],post:['Na trave! Que perigo!']};
+function cancelCommentary(){commentary.captionUntil=0;commentary.priority=0;let el=$('commentary');if(el)el.hidden=true;try{if(typeof window!=='undefined'&&window.speechSynthesis)window.speechSynthesis.cancel()}catch{}}
+function resetCommentary(){cancelCommentary();commentary.last=-99;commentary.lastShot=0;commentary.serial=0}
+function sayFootball(kind,extra='',priority=1){if(!settings.sound||!soundMix.narration||soundMix.master===0||soundMix.voice===0)return false;let now=performance.now()/1000;if(priority<3&&now-commentary.last<4.5)return false;if(now-commentary.last<1.3&&priority<=commentary.priority)return false;
+ let pool=commentaryLines[kind]||[kind],line=pool[commentary.serial++%pool.length]+(extra?' '+extra:'');commentary.last=now;commentary.priority=priority;commentary.captionUntil=now+4.5;let el=$('commentary');if(el){el.textContent=line;el.hidden=false}
+ try{if(typeof window==='undefined'||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return true;let api=window.speechSynthesis;if(priority>=3)api.cancel();else if(api.speaking||api.pending)return true;let u=new window.SpeechSynthesisUtterance(line);u.lang='pt-BR';u.rate=1.08;u.pitch=kind==='goal'?1.12:1;u.volume=soundMix.master*soundMix.voice;let v=api.getVoices().find(x=>x.lang.toLowerCase()==='pt-br')||api.getVoices().find(x=>x.lang.toLowerCase().startsWith('pt'));if(v)u.voice=v;api.speak(u)}catch{}
+ return true}
+function tickCommentary(){let el=$('commentary');if(el&&performance.now()/1000>=commentary.captionUntil)el.hidden=true}
+function narrateRestart(label){let k={'FALTA':'foul','PÊNALTI':'penalty','IMPEDIMENTO':'offside','ESCANTEIO':'corner','INTERVALO':'half'}[label];if(k)sayFootball(k,'',k==='penalty'||k==='half'?3:1)}
