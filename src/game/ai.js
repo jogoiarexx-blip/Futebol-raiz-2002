@@ -1,0 +1,20 @@
+'use strict';
+// Futebol Raiz 2002 — src/game/ai.js
+function interceptTime(p){let best=Infinity;for(let t of [0,.22,.46,.75,1.1]){let pt=predictBall(t);let d=dist(p,pt);if(pt.y<2.6)best=Math.min(best,t+Math.max(0,d-.8)/(6.5+(p.rating?.speed??70)*.02))}return best}
+function chooseChaser(t){let best,bestD=Infinity;let owner=byId(ball.owner);for(let p of players){if(p.sent||p.t!==t||p.role==='GOL')continue;let d=owner?dist(p,ball):interceptTime(p)*8;if(d<bestD){bestD=d;best=p}}return best?.id}
+
+function ai(p,dt,owner,chasers){let s=side(p.t),difficulty=settings.difficulty,speed=p.t===1?5.0+difficulty*.55:5.4,poss=owner?.t===p.t,enemy=owner&&owner.t!==p.t;
+if(p.role==='GOL'){let gx=-s*49.5,gz=clamp(ball.z*.19,-3.3,3.3);if(owner?.id===p.id){move(p,0,0,0,dt);if(p.cd<=0&&p.t===1)pass(p);return}
+if(ball.owner<0&&ball.vx*s<-3){for(let t=.1;t<=1.5;t+=.1){let pt=predictBall(t);if(pt.x*s<-49){if(Math.abs(pt.z)<5.8&&pt.y<3){gz=clamp(pt.z,-4.7,4.7);gx=-s*50;if(Math.abs(p.z-gz)>1.4&&t<.4)p.pose={type:'catch',start:simTime,duration:.42}}break}}}
+else if(ball.x*s<-38&&Math.abs(ball.z)<15){gx=s*clamp(ball.x*s-3.2,-51.1,-42);gz=clamp(ball.z*.78,-8,8)}
+move(p,(gx-p.x)*.9,(gz-p.z)*.9,6.6,dt);return}
+if(owner?.id===p.id){let goal={x:s*52,z:0},d=dist(p,goal),opp=nearest(1-p.t,p),pressure=opp?dist(opp,p):99;if(p.cd<=0){let chance=d<12?3.5:d<24?1.4:0;if(chance&&Math.abs(p.z)<19&&rnd()<dt*chance*(.8+difficulty*.25)){shoot(p,clamp(.45+d*.012,.5,.85),d<15?'r':'k');return}if((pressure<3.8&&rnd()<dt*4.8)||(rnd()<dt*.55&&p.x*s<35)){pass(p,rnd()<.30);return}}
+let targetZ=Math.abs(p.z)>11?p.z*.70:p.z*.28;if(pressure<4&&opp)targetZ+=p.z>=opp.z?3:-3;move(p,s,clamp((targetZ-p.z)*.18,-.8,.8),speed*.98,dt);return}
+if(!owner&&ball.receiver===p.id){let t=clamp(interceptTime(p)*.65,.08,.8),pt=predictBall(t);move(p,(pt.x-p.x)*.65,(pt.z-p.z)*.65,speed*1.17,dt);return}
+if(chasers[p.t]===p.id&&!poss&&(p.t===1||mode!=='training')){let pt=owner?ball:predictBall(clamp(interceptTime(p)*.65,.08,.75));move(p,(pt.x-p.x)*.8,(pt.z-p.z)*.8,speed*1.12,dt);if(enemy&&dist(p,owner)<1.45&&p.cd<=0&&rnd()<dt*(p.t===1?1.5+difficulty:1.7))tackle(p,false);return}
+let bx=p.bx*s,bz=p.bz*s,shift=clamp(ball.x*.36,-17,17)+(poss?s*5:-s*3),tx=clamp(bx+shift,-46,46),tz=clamp(bz+ball.z*.18,-31,31);
+if(enemy&&p.bx<0){let mark=nearest(1-p.t,{x:tx,z:tz},owner.id,true);if(mark){tx=tx*.66+(mark.x-s*2.6)*.34;tz=tz*.70+mark.z*.30}if(p.bx<-25)tx=s*Math.min(tx*s,ball.x*s-3)}
+if(poss){let relative=(p.x-owner.x)*s;if(p.bx>=3){tx=clamp(tx+s*(relative<3?10:5),-48,48);let defender=nearest(1-p.t,{x:tx,z:tz},-1,true);if(defender&&dist(defender,{x:tx,z:tz})<3)tz=clamp(tz+(tz>=defender.z?3.5:-3.5),-31,31)}
+else if(p.bx>-25){tx=clamp(owner.x-s*5,-42,42);tz=clamp(owner.z+(p.bz>=0?9:-9),-30,30)}}
+move(p,(tx-p.x)*.35,(tz-p.z)*.35,speed*.85,dt)
+}
