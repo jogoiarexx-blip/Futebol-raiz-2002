@@ -1,0 +1,32 @@
+'use strict';
+// Procedural stadium, no external assets. Geometry is created once.
+function buildThreeStadium(T,scene){
+ const mats=new Map(),boxGeo=new T.BoxGeometry(1,1,1),cylinderGeo=new T.CylinderGeometry(1,1,1,8);
+ const material=(color)=>{if(!mats.has(color))mats.set(color,new T.MeshLambertMaterial({color}));return mats.get(color)};
+ function box(x,y,z,w,h,d,color){let m=new T.Mesh(boxGeo,material(color));m.position.set(x,y,z);m.scale.set(w,h,d);scene.add(m);return m}
+ function batch(spec,color){if(!spec.length)return;let m=new T.InstancedMesh(boxGeo,material(color),spec.length),o=new T.Object3D();spec.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.scale.set(a[3],a[4],a[5]);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.instanceMatrix.needsUpdate=true;scene.add(m);return m}
+ const turf=[];for(let i=0;i<14;i++)turf.push([-52.5+(i+.5)*7.5,-.045,0,7.5,.08,68]);
+ batch(turf.filter((_,i)=>i%2===0),0x348b45);batch(turf.filter((_,i)=>i%2),0x28793c);
+ box(0,-.18,0,146,.22,106,0x526c45);
+ const white=new T.LineBasicMaterial({color:0xf3f4d9});let coords=[];
+ function line(x,z,a,b){coords.push(x,.025,z,a,.025,b)}
+ function rectangle(x,z,a,b){line(x,z,a,z);line(a,z,a,b);line(a,b,x,b);line(x,b,x,z)}
+ function arc(x,z,r,start,end){for(let i=0;i<48;i++){let a=start+(end-start)*i/48,b=start+(end-start)*(i+1)/48;line(x+Math.cos(a)*r,z+Math.sin(a)*r,x+Math.cos(b)*r,z+Math.sin(b)*r)}}
+ rectangle(-52.5,-34,52.5,34);line(0,-34,0,34);arc(0,0,9.15,0,Math.PI*2);
+ for(let s of [-1,1]){rectangle(s*36,-20.16,s*52.5,20.16);rectangle(s*47,-9.16,s*52.5,9.16);arc(s*41.5,0,9.15,s===1?Math.PI*.70:-Math.PI*.30,s===1?Math.PI*1.30:Math.PI*.30);box(s*41.5,.03,0,.22,.035,.22,0xf4f4dd);
+ let x=s*52.5,b=x+s*2.2,w=3.66,h=2.44;for(let z of [-w,w]){box(x,h/2,z,.115,h,.115,0xf6f6ef);box(b,h/2,z,.08,h,.08,0xf6f6ef)}box(x,h,0,.115,.115,2*w,0xf6f6ef);box(b,h,0,.08,.08,2*w,0xf6f6ef);
+ let net=[];const n=(a,b,c,d,e,f)=>net.push(a,b,c,d,e,f);for(let z=-w;z<=w+.01;z+=.366){n(x,h,z,b,h,z);n(b,0,z,b,h,z)}for(let y=0;y<=h+.01;y+=.305){n(b,y,-w,b,y,w);for(let z of [-w,w])n(x,y,z,b,y,z)}for(let k=0;k<=6;k++){let q=x+(b-x)*k/6;for(let z of [-w,w])n(q,0,z,q,h,z);n(q,h,-w,q,h,w)}
+ let ng=new T.BufferGeometry();ng.setAttribute('position',new T.Float32BufferAttribute(net,3));scene.add(new T.LineSegments(ng,new T.LineBasicMaterial({color:0xe8eee0,transparent:true,opacity:.48})));
+ }
+ box(0,.03,0,.24,.035,.24,0xf4f4dd);let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(coords,3));scene.add(new T.LineSegments(g,white));
+ const seats=[],rail=[],ads=[],crowd=[[],[],[],[],[]],roof=[];for(let s of [-1,1]){
+ for(let row=0;row<7;row++){let z=s*(41+row*1.8),y=.6+row*.85;seats.push([0,y,z,130,.9,1.8]);for(let i=0;i<90;i++){let x=(i-44.5)*1.4;let n=(i*71+row*29+(s+1)*13)%11;if(n<2)continue;crowd[(i*13+row*7)%5].push([x,y+.83,z,.48,.75,.45])}}
+ roof.push([0,8.8,s*52,132,.35,6]);for(let i=0;i<7;i++)rail.push([(i-3)*21,4.4,s*54,.25,8.8,.25]);
+ for(let i=0;i<13;i++)ads.push([(i-6)*10,.85,s*37.5,9.6,1.7,.24]);
+ }
+ batch(seats,0x707e77);batch(rail,0x52636a);batch(roof,0x849a9e);batch(ads.filter((_,i)=>i%2),0xf1ce46);batch(ads.filter((_,i)=>!(i%2)),0x174b3d);
+ const detail=new T.Group();scene.add(detail);for(let i=0;i<5;i++){let m=batch(crowd[i],[0xe8e5d1,0x1c5d49,0xa9423c,0xceb04e,0x465f96][i]);if(m)detail.add(m)}
+ const lamps=[];for(let x of [-64,64])for(let z of [-47,47]){box(x,8,z,.45,16,.45,0x677982);lamps.push(box(x,16,z,4,1.4,.5,0xf3eee0))}
+ for(let x of [-52.5,52.5])for(let z of [-34,34]){box(x,.8,z,.07,1.6,.07,0xf4f4df);box(x+.23,.0+1.42,z,.45,.33,.055,0xf1cf42)}
+ return {detail,lamps};
+}
