@@ -1,0 +1,40 @@
+'use strict';
+// Optional renderer, isolated from football simulation. Canvas remains fully usable.
+const threeView={status:'idle',renderer:null,scene:null,camera:null,stage:null,actors:null,quality:-1,width:0,height:0,night:null,sky:null,sun:null};
+function setRendererMode(value){settings.renderMode=Number(value)===0?0:1;write('raiz2002_renderer_v1',settings.renderMode);if(settings.renderMode===1&&threeView.status==='failed')threeView.status='idle';if(settings.renderMode===0)showCanvasRenderer()}
+function rendererMode(){return settings.renderMode??1}
+function showCanvasRenderer(){canvas.style.visibility='visible';if(threeView.renderer)threeView.renderer.domElement.style.display='none'}
+function failThree(err){console.warn('Three.js indisponível; usando Canvas.',err);threeView.status='failed';showCanvasRenderer();if(threeView.renderer){try{threeView.renderer.dispose();threeView.renderer.domElement.remove()}catch{}threeView.renderer=null}if(phase==='play')announce('MODO GRÁFICO LEVE',1.3)}
+async function initThree(){
+ if(threeView.status!=='idle')return;threeView.status='loading';
+ try{
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+  const r=new T.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power'});
+  threeView.renderer=r;r.domElement.id='game3d';r.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;touch-action:none';
+  canvas.insertAdjacentElement('afterend',r.domElement);
+  r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failThree(new Error('Contexto WebGL perdido'))});
+  let scene=new T.Scene();scene.background=new T.Color(0x88b6c3);scene.fog=new T.Fog(0x88b6c3,85,180);
+  let camera=new T.PerspectiveCamera(43,Math.max(1,W)/Math.max(1,H),.5,210);
+  let sky=new T.HemisphereLight(0xf1f5ff,0x617f4a,2.0),sun=new T.DirectionalLight(0xfff0cc,1.45);sun.position.set(-30,55,20);scene.add(sky,sun);
+  Object.assign(threeView,{scene,camera,sky,sun,stage:buildThreeStadium(T,scene),actors:buildThreeActors(T,scene),status:'ready',quality:-1,width:0,height:0,night:null});
+ }catch(err){failThree(err)}
+}
+function drawThree(dt){
+ const v=threeView,r=v.renderer;if(v.status!=='ready'||!r)return false;
+ if(v.width!==W||v.height!==H||v.quality!==settings.quality){
+  v.width=W;v.height=H;v.quality=settings.quality;r.setPixelRatio(Math.min(devicePixelRatio||1,settings.quality?1.25:.8));r.setSize(Math.max(1,W),Math.max(1,H),false);v.camera.aspect=Math.max(1,W)/Math.max(1,H);v.camera.updateProjectionMatrix();v.stage.detail.visible=!!settings.quality;
+ }
+ if(v.night!==settings.night){v.night=settings.night;let color=settings.night?0x142338:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.12:2;v.sun.intensity=settings.night?1.0:1.45;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
+ camX+=(clamp(ball.x*.75,-35,35)-camX)*Math.min(1,dt*4);camZ+=(clamp(ball.z*.53,-17,17)-camZ)*Math.min(1,dt*3);
+ const presets=[[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=W<H?1.45:1;
+ v.camera.fov=p[2];v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);v.camera.updateProjectionMatrix();
+ if(phase==='play'){let tx=clamp(ball.x-5,-45,45),tz=clamp(ball.z+(ball.z>0?-10:10),-25,25);move(referee,(tx-referee.x)*.3,(tz-referee.z)*.3,5,dt)}
+ v.actors.update(dt);r.render(v.scene,v.camera);drawRadar();
+ canvas.style.visibility='hidden';r.domElement.style.display='block';return true;
+}
+function renderFrame(dt){
+ if(rendererMode()===0||phase==='menu'){showCanvasRenderer();render(dt);return}
+ if(threeView.status==='idle')initThree();
+ if(threeView.status==='ready'){try{if(drawThree(dt))return}catch(err){failThree(err)}}
+ showCanvasRenderer();render(dt);
+}
