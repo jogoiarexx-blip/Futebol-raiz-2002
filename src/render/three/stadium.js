@@ -12,7 +12,7 @@ function buildThreeStadium(T,scene){
  function line(x,z,a,b){coords.push(x,.025,z,a,.025,b)}
  function rectangle(x,z,a,b){line(x,z,a,z);line(a,z,a,b);line(a,b,x,b);line(x,b,x,z)}
  function arc(x,z,r,start,end){for(let i=0;i<48;i++){let a=start+(end-start)*i/48,b=start+(end-start)*(i+1)/48;line(x+Math.cos(a)*r,z+Math.sin(a)*r,x+Math.cos(b)*r,z+Math.sin(b)*r)}}
- for(let x of [-52.5,52.5])for(let z of [-34,34]){let a=x<0?0:Math.PI,b=z<0?1:-1;arc(x,z,1,a,a+b*Math.PI/2)}
+ for(let x of [-52.5,52.5])for(let z of [-34,34]){let a=x<0?0:Math.PI,b=(x<0)===(z<0)?1:-1;arc(x,z,1,a,a+b*Math.PI/2)}
  rectangle(-52.5,-34,52.5,34);line(0,-34,0,34);arc(0,0,9.15,0,Math.PI*2);
  for(let s of [-1,1]){rectangle(s*36,-20.16,s*52.5,20.16);rectangle(s*47,-9.16,s*52.5,9.16);arc(s*41.5,0,9.15,s===1?Math.PI*.70:-Math.PI*.30,s===1?Math.PI*1.30:Math.PI*.30);box(s*41.5,.03,0,.22,.035,.22,0xf4f4dd);
  let x=s*52.5,b=x+s*2.2,w=3.66,h=2.44;for(let z of [-w,w]){box(x,h/2,z,.115,h,.115,0xf6f6ef);box(b,h/2,z,.08,h,.08,0xf6f6ef)}box(x,h,0,.115,.115,2*w,0xf6f6ef);box(b,h,0,.08,.08,2*w,0xf6f6ef);
