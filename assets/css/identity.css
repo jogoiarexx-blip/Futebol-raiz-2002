@@ -211,3 +211,5 @@ body.mobile.localVersus #radar{bottom:8px;width:90px}
 body.mobile #commentary{max-width:66%;padding:6px 9px;font-size:11px}
 
 #commentary[data-role="analyst"]{border-left-color:#8fbcff;background:#112d50ef;color:#e6f2ff;font-weight:600}
+
+.raizHighlights{margin:14px 0;padding:12px;background:linear-gradient(145deg,#142d55,#081a37);border:1px solid #6888be;border-left:4px solid #ffe03c;border-radius:6px 14px}.raizHighlights h3{color:#ffe03c;font-size:12px;letter-spacing:.08em;margin:0 0 8px}.raizHighlights p{font-size:13px;color:#e1eaff}.raizHighlights ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}.raizHighlights li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #7899ce40;font-size:12px}.raizHighlights li b{color:#ffe03c;min-width:34px}.raizHighlights li span{margin-left:auto;white-space:nowrap;font-weight:bold;color:#d7e6ff}
