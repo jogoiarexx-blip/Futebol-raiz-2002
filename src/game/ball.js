@@ -1,12 +1,10 @@
 'use strict';
 // Futebol Raiz 2002 — src/game/ball.js
 // Analytic horizontal drag and exact ground impacts, shared by prediction and physics.
-function rollBallSegment(b,t,k){let e=Math.exp(-k*t),c=b.curve||0,f=(1-e)/k,l=1.4,ec=Math.exp(-l*t);b.x+=b.vx*f;b.z+=b.vz*f+c*(f-(1-ec)/l)/(l-k);b.vx*=e;b.vz=b.vz*e+c*(e-ec)/(l-k);b.curve=c*ec}
-function stepFreeBall(b,dt,w=weatherPhysics()){let left=dt;for(let n=0;n<5&&left>1e-7;n++){let h=Math.max(0,b.y-.22),vy=b.vy;if(h<1e-6&&vy<=.08){b.y=.22;b.vy=0;rollBallSegment(b,left,w.ground);if(Math.hypot(b.vx,b.vz)<.11)b.vx=b.vz=0;return b}let hit=(vy+Math.sqrt(vy*vy+19.6*h))/9.8,t=Math.min(left,hit);rollBallSegment(b,t,.24);b.y=Math.max(.22,.22+h+vy*t-4.9*t*t);b.vy=vy-9.8*t;left-=t;if(hit<=t+1e-7){let impact=Math.abs(b.vy);b.y=.22;b.vy=impact*w.bounce>=.42?impact*w.bounce:0;if(impact>1){b.vx*=w.skid;b.vz*=w.skid}}}return b}
-function predictBall(t){let b={x:ball.x,y:ball.y,z:ball.z,vx:ball.vx,vz:ball.vz,vy:ball.vy,curve:ball.curve||0};return stepFreeBall(b,clamp(t,0,1.8))}
-function loftedDelivery(d,throwing=false){let t=clamp(d/(throwing?16:20),throwing?.55:.75,throwing?1.65:1.9),height=throwing?1.87:.22,target=throwing?.9:1.35;return {speed:clamp(d*.24/(1-Math.exp(-.24*t)),throwing?7:10,throwing?26:36),lift:Math.max(.15,(target-height+4.9*t*t)/t),time:t}}
-function passLane(p,x,z){let dx=x-ball.x,dz=z-ball.z,l2=dx*dx+dz*dz||1, risk=0;for(let q of players){if(q.sent||q.t===p.t)continue;let t=((q.x-ball.x)*dx+(q.z-ball.z)*dz)/l2;if(t<.08||t>.99)continue;let d=Math.hypot(q.x-ball.x-dx*t,q.z-ball.z-dz*t);risk=Math.max(risk,clamp((3.2-d)/3.2,0,1))}return risk}
-
+function stepFreeBall(b,dt,w=weatherPhysics()){return GameForgeSports.stepFreeBall(b,dt,w)}
+function predictBall(t){return GameForgeSports.predict(ball,t,weatherPhysics())}
+function loftedDelivery(d,throwing=false){return GameForgeSports.loftedDelivery(d,throwing)}
+function passLane(p,x,z){return GameForgeSports.segmentRisk(ball,{x,z},players.filter(q=>q.t!==p.t))}
 function ownBox(p){return p.x*side(p.t)<-36&&Math.abs(p.z)<20.16&&ball.x*side(p.t)<-36&&Math.abs(ball.z)<20.16}
 function trapBall(p){let speed=Math.hypot(ball.vx,ball.vz),keeper=p.role==='GOL'&&ownBox(p),incoming=p.t===ball.last&&ball.receiver===p.id;
 if(offside?.id===p.id){setupRestart(1-p.t,'IMPEDIMENTO',p.x,p.z);return}
