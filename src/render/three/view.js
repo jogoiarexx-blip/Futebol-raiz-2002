@@ -26,8 +26,8 @@ function drawThree(dt){
  }
  if(v.night!==settings.night){v.night=settings.night;let color=settings.night?0x142338:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.12:2;v.sun.intensity=settings.night?1.0:1.45;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
  if(phase==='shootout'&&drawPenaltyThree(dt)){showCanvasRenderer();return true}
- camX+=(clamp((ball.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((ball.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
- const presets=[classicMode()?[29,52,43]:[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=W<H?1.45:1;
+ const focus=sharedFocus();camX+=(clamp((focus.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((focus.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
+ const presets=[classicMode()?[29,52,43]:[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=(W<H?1.45:1)*smoothSharedZoom(focus.zoom,dt);
  if(v.camera.fov!==p[2]){v.camera.fov=p[2];v.camera.updateProjectionMatrix()}v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);
  if(phase==='play'){let tx=clamp(ball.x-5,-45,45),tz=clamp(ball.z+(ball.z>0?-10:10),-25,25);move(referee,(tx-referee.x)*.3,(tz-referee.z)*.3,5,dt)}
  v.stage.update();v.actors.update(dt);r.render(v.scene,v.camera);drawRadar();
