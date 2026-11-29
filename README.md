@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.12
+# Futebol Raiz 2002 — V0.13
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -119,3 +119,14 @@ Validação nesta sessão: sintaxe, testes JavaScript com DOM simulado (22 atlet
 
 ### Testes
 Sintaxe, 60 segundos offline, equivalência da seleção com amostras compartilhadas, cadência simulada de 30 e 60 FPS, escala adaptativa, persistência, snapshot compactado validado, promoção da carreira, LOD com API Three simulada e adaptador (cópia de estado, entrada normalizada, bloqueio online). Adicionados `node tests/performance.cjs` e atualização do smoke test. Os testes nesta sessão foram executados em ambiente JS simulado, não no Node do repositório nem em GPU real. Não há medição de desempenho em celular ou PC, confirmação de WebRTC real ou de Pages.
+
+## V0.13 — Jogabilidade avançada
+- `src/game/advanced.js`: proteção da bola temporária com custo de stamina, contato corporal com separação ponderada e redução da velocidade de aproximação, tabelinha com corrida de apoio e passe de devolução, quatro estratégias táticas, disputa aérea bilateral, mergulho automático do goleiro e preparação de faltas/escanteios.
+- H / L3: proteção por 1,25 s; T / R3: inicia tabelinha e repete com o recebedor para devolver em até 3 s; B / direcional acima: alterna Equilibrado, Defensivo, Ofensivo e Pressão alta. Botões mobile correspondentes. Estratégias alteram posicionamento, largura e intensidade de desarme da IA.
+- Bola parada: relógio e deslocamento congelam até a cobrança; J passe, L cruzamento, K chute carregado (R colocado, F cobertura). CPU visitante cobra automaticamente após intervalo de preparação; barreira simplificada em faltas. Pênaltis normais continuam disponíveis; desempate por pênaltis em copas permanece simulado.
+- Goleiro da IA reage com mergulho e alcance ampliado dentro da área; animações de mergulho/proteção no Three.js. Disputa aérea considera distância, atributos e stamina dos jogadores de ambos os lados. Não há controle manual dedicado de mergulho.
+- Multiplayer local e P2P recebem as novas ações; protocolo 13 exige atualização nos dois dispositivos. A interface GameForge expõe ações e estado tático, ainda dependente do runtime atual.
+- Saves existentes preservados. Não foram importados nem analisados diretamente código ou funções recompiladas do PS1 nesta etapa; são implementações originais.
+
+### Validação
+Sintaxe e testes JS com DOM/transporte simulados: proteção e expiração, contato em posições coincidentes, tabelinha e devolução, estratégia, preparação e cobrança manual de falta, escanteio CPU, alcance do goleiro, cabeceio e elegibilidade dos dois times, 60 s de simulação, P2 local, comando remoto e promoção da carreira. Adicionado `node tests/advanced.cjs` e atualizado smoke test; esses arquivos de teste não foram executados no Node nesta sessão. Não validados: WebRTC entre aparelhos, WebGL real, disposição dos botões em celulares físicos, FPS ou deploy Pages. Pendentes disputa de pênaltis completa, refinamento de regras e integração desacoplada com GameForge.
