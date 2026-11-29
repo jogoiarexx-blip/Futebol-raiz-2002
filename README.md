@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.14
+# Futebol Raiz 2002 — V0.15
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -142,3 +142,14 @@ Sintaxe e testes JS com DOM/transporte simulados: proteção e expiração, cont
 
 ### Validação
 Sintaxe dos arquivos alterados; testes de lógica com DOM simulado: campo molhado/pesado, desgaste, condição/lesão, vantagem e retorno da falta, 60 segundos de partida com chuva, encerramento antecipado e alternadas, defesa por direção, resultado da Copa Nacional e orientação de pênaltis em copa da carreira. Adicionado `node tests/realism.cjs` e atualizado smoke test, não executados em Node nesta sessão. Alterações finais de perfis da IA e adaptador passaram por validação de sintaxe. Ainda faltam testes de navegador real, WebGL, mobile, FPS, rede e implantação Pages.
+
+## V0.15 — Modelos esqueléticos originais e pênaltis em 3D
+- `src/render/three/player-glb.js`: gera um GLB glTF 2.0 próprio em memória, com 907 vértices, 1.344 triângulos, 6 materiais, 13 juntas e 12 clipes. Tamanho medido: 116.204 bytes. Não há arquivo binário GLB versionado; o gerador é a fonte do ativo. O menu "Exportar modelo GLB original" gera o arquivo para uso externo.
+- Clipes: Idle, Walk, Run, Kick, Header, DiveLeft, DiveRight, Catch, Celebrate, Shield, Slide, Feint. Geometria procedural arredondada, pesos rígidos por parte, interpolação de rotações e transição de pesos de animação. Não é modelo de captura de movimento nem malha humana realista.
+- `src/render/three/skinned.js`: GLTFLoader e SkeletonUtils da mesma versão Three.js r170, template compartilhado, esqueletos independentes e AnimationMixer por jogador próximo. Import map aponta para o CDN existente. Materiais/cores do clube, numeração, cinco variantes físicas e cabelo. Modo detalhado utiliza GLB perto da câmera; LOD anterior continua para distantes, modo leve e falha de carregamento. Canvas permanece independente. Requer navegador com import maps e acesso ao CDN para GLB.
+- `src/render/penalty-scene.js`: prévia animada com câmera atrás do cobrador, bola e mergulho do goleiro, com resultado já calculado pelo sistema da V0.14. A cena usa cópias temporárias e restaura o estado da partida. Alternativa 2D se WebGL indisponível. Não é uma simulação física independente do chute nem uma cobrança em tempo real; continua a escolha de direção/força na interface.
+- `window.RaizFootball.modelGLB()` retorna um ArrayBuffer com o GLB; `modelAnimations` lista clipes. Exportável para GameForge, integração no repositório do GameForge ainda não realizada. Saves e protocolo P2P 14 mantidos.
+- Modelos não usam ativos do Winning Eleven nem código recompilado. Comemoração usa clipe próprio para atletas, sem nova sequência coletiva cinematográfica.
+
+### Validação
+Estrutura GLB gerada e inspecionada: cabeçalhos, chunks, alinhamento, buffers, índices, pesos de skin, quaternions, juntas e clipes. Prévia de pênalti testada em 80 quadros com API gráfica simulada, restauração das referências, tempo, seleção, placar e histórico; alternativa 2D exercitada. Sintaxe de scripts alterados conferida. Adicionado `node tests/player-glb.cjs` e atualizado smoke test (arquivos não executados em Node nesta sessão). Não confirmado GLTFLoader/WebGL real, aparência final, download em celular, FPS ou implantação Pages. A próxima prioridade é testar em navegador e corrigir regressões antes de aumentar conteúdo.
