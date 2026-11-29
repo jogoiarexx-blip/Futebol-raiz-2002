@@ -2,7 +2,7 @@
 // Match-only fatigue, contact injuries and weather; no persistent injury changes to career saves.
 const weatherNames=['Seco','Chuva','Gramado pesado'];let advantage=null;
 function matchWeather(){return [0,1,2].includes(settings.weather)?settings.weather:0}
-const weatherProfiles=[{ground:.8,bounce:.38,skid:.91,traction:1},{ground:.58,bounce:.29,skid:.96,traction:.94},{ground:1.15,bounce:.23,skid:.84,traction:.88}];function weatherPhysics(){return weatherProfiles[matchWeather()]}
+const weatherProfiles=GameForgeSports.profiles;function weatherPhysics(){return weatherProfiles[matchWeather()]}
 function resetRealism(){advantage=null;for(let p of players){p.wear=0;p.injuryUntil=0;p.injuryCount=0}}
 function injuryActive(p){return (p.injuryUntil||0)>simTime}
 function playerCondition(p){return Math.max(0,100-(p.wear||0))}
