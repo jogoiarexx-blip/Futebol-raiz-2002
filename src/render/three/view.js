@@ -15,7 +15,7 @@ async function initThree(){
   r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failThree(new Error('Contexto WebGL perdido'))});
   let scene=new T.Scene();scene.background=new T.Color(0x88b6c3);scene.fog=new T.Fog(0x88b6c3,85,180);
   let camera=new T.PerspectiveCamera(43,Math.max(1,W)/Math.max(1,H),.5,210);
-  let sky=new T.HemisphereLight(0xf1f5ff,0x617f4a,2.0),sun=new T.DirectionalLight(0xfff0cc,1.45);sun.position.set(-30,55,20);scene.add(sky,sun);
+  let sky=new T.HemisphereLight(0xf1f5ff,0x617f4a,1.65),sun=new T.DirectionalLight(0xfff0cc,1.65);sun.position.set(-30,55,20);scene.add(sky,sun);
   Object.assign(threeView,{scene,camera,sky,sun,stage:buildThreeStadium(T,scene),actors:buildThreeActors(T,scene),status:'ready',quality:-1,width:0,height:0,night:null});
  }catch(err){failThree(err)}
 }
@@ -24,7 +24,7 @@ function drawThree(dt){
  const quality=presentationQuality(),scale=performanceScale();if(quality&&raizModels.status==='idle')initRaizModels();if(v.width!==W||v.height!==H||v.quality!==quality||v.scale!==scale){
   v.width=W;v.height=H;v.quality=quality;v.scale=scale;r.setPixelRatio(Math.max(.45,Math.min(devicePixelRatio||1,quality?1.25:.85)*scale));r.setSize(Math.max(1,W),Math.max(1,H),false);v.camera.aspect=Math.max(1,W)/Math.max(1,H);v.camera.updateProjectionMatrix();v.stage.detail.visible=!!quality;
  }
- if(v.night!==settings.night){v.night=settings.night;let color=settings.night?0x142338:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.12:2;v.sun.intensity=settings.night?1.0:1.45;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
+ let lightKey=String(settings.night)+':'+matchWeather();if(v.lightKey!==lightKey){v.lightKey=lightKey;let wet=matchWeather()===1;let color=settings.night?0x142338:wet?0x8499a3:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.25:wet?1.75:1.65;v.sun.intensity=settings.night?1.2:wet?.85:1.65;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
  if(phase==='shootout'&&drawPenaltyThree(dt)){showCanvasRenderer();return true}
  const focus=sharedFocus();camX+=(clamp((focus.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((focus.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
  const presets=[classicMode()?[29,52,43]:[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=(W<H?1.45:1)*smoothSharedZoom(focus.zoom,dt);
