@@ -1,7 +1,7 @@
 'use strict';
 // Original arcade football tuning inspired by classic PS1 controls, not extracted game code.
 const classic={buffer:[null,null],switchAt:[-99,-99],aim:[null,null]};
-function resetClassic(){classic.buffer=[null,null];classic.switchAt=[-99,-99];classic.aim=[null,null];}
+function resetClassic(){resetArcade();classic.buffer=[null,null];classic.switchAt=[-99,-99];classic.aim=[null,null];}
 function classicMode(){return settings.gameplay!==0}
 const classicProfiles=[{accel:10.5,brake:14,turn:6.8,face:13,control:20,charge:.85,run:8.9,jog:6.2},{accel:19,brake:25,turn:15,face:25,control:29,charge:.62,run:9.1,jog:6.8}];function classicTune(){return classicProfiles[classicMode()?1:0]}
 function controlledTeam(t){return t===0||secondHuman()}
