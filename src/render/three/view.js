@@ -25,6 +25,7 @@ function drawThree(dt){
   v.width=W;v.height=H;v.quality=quality;v.scale=scale;r.setPixelRatio(Math.max(.45,Math.min(devicePixelRatio||1,quality?1.25:.85)*scale));r.setSize(Math.max(1,W),Math.max(1,H),false);v.camera.aspect=Math.max(1,W)/Math.max(1,H);v.camera.updateProjectionMatrix();v.stage.detail.visible=!!quality;
  }
  if(v.night!==settings.night){v.night=settings.night;let color=settings.night?0x142338:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.12:2;v.sun.intensity=settings.night?1.0:1.45;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
+ if(phase==='shootout'&&drawPenaltyThree(dt)){showCanvasRenderer();return true}
  camX+=(clamp((ball.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((ball.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
  const presets=[[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=W<H?1.45:1;
  if(v.camera.fov!==p[2]){v.camera.fov=p[2];v.camera.updateProjectionMatrix()}v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);
@@ -33,8 +34,8 @@ function drawThree(dt){
  canvas.style.visibility='hidden';r.domElement.style.display='block';return true;
 }
 function renderFrame(dt){
- if(rendererMode()===0||phase==='menu'){showCanvasRenderer();render(dt);return}
+ if(rendererMode()===0||phase==='menu'){showCanvasRenderer();render(dt);if(phase==='shootout')paintPenaltyPreview(penaltySceneState(dt));return}
  if(threeView.status==='idle')initThree();
  if(threeView.status==='ready'){try{if(drawThree(dt))return}catch(err){failThree(err)}}
- showCanvasRenderer();render(dt);
+ showCanvasRenderer();render(dt);if(phase==='shootout')paintPenaltyPreview(penaltySceneState(dt));
 }
