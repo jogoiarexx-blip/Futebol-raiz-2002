@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.18
+# Futebol Raiz 2002 — V0.19
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -178,3 +178,11 @@ Estrutura GLB gerada e inspecionada: cabeçalhos, chunks, alinhamento, buffers, 
 - Personalizar botões no lobby: configuração independente para os slots P1 e P2, troca de atribuições para evitar duplicidade, persistência local e restauração padrão. Analógico e direcional fixos. Requer gamepads reconhecidos pelo navegador.
 - Câmera compartilhada Canvas/Three.js considera bola e os dois atletas, com afastamento suavizado de até 32% em função da distância. Não é tela dividida nem garantia de manter ambos visíveis em todas as posições do campo.
 - Teste focado em JS com DOM, gamepads e funções físicas simulados: jogadores distintos no cooperativo, posse do P2, direção e finalização P2, expulsão, zoom, troca de lados, remapeamento e restauração. Não foi executada uma partida cooperativa completa no navegador nem testados gamepads físicos, FPS ou Pages. As chaves existentes de carreira e campeonatos permanecem. O protocolo online segue 17, sem cooperação online nesta etapa.
+
+## V0.19 — Inteligência coletiva
+- `src/game/collective-ai.js`: planejamento por equipe a 4 Hz, movimento no passo fixo de 60 Hz. Cinco perfis de CPU atribuídos deterministicamente pelo índice do clube: posse, contra-ataque, pressão alta, pontas e bloco compacto. Não são perfis pesquisados dos clubes reais.
+- Recuperação de posse inicia transição de quatro segundos com corridas e passes verticais; linhas defensivas coordenadas, marcação zonal ou individual com alvos distintos, apoio ofensivo e corridas limitadas pela linha de impedimento.
+- CPU em dificuldade Craque pode avançar a linha defensiva em condições favoráveis (armadilha simplificada). Aos 65 minutos, time CPU em desvantagem adianta linhas e aumenta pressão; em vantagem recua e reduz pressão.
+- Até três substituições da CPU em interrupções, a partir dos 55 minutos, considerando fadiga, lesão e função do atleta. Não repete jogadores utilizados, não substitui expulsos nem altera escalações persistentes. Não aplica substituições automáticas ao visitante humano no versus/P2P.
+- No cooperativo, companheiros da IA procuram espaço em relação ao P2. Os dois jogadores continuam controlando atletas distintos. Mantidos os saves, competições e protocolo P2P 17.
+- Testes focados em JS: 20 alvos, perfis distintos, transição e expiração, ajustes por placar, substituição e limite de três sem duplicação, desativação no versus, CPU no cooperativo e 10 s de deslocamento com função de movimento simulada. O primeiro harness integrado não compilou; o teste isolado corrigido passou. Sintaxe dos scripts alterados validada. Não houve execução completa em navegador, teste real de controles, WebRTC ou FPS; implantação Pages não verificada. Não equivale a uma comparação com a IA do Winning Eleven original.
