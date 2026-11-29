@@ -31,6 +31,7 @@ function buildThreeActors(T,scene){
  function update(dt){for(let p of players)sync(p,controlledMarker(p),dt);sync(referee,false,dt);
  ballRoot.position.set(ball.x||0,Math.max(.22,ball.y||.22),ball.z||0);ballMesh.rotation.x+=(ball.vz||0)*dt/.22;ballMesh.rotation.z-=(ball.vx||0)*dt/.22;bs.position.set(ball.x||0,.017,ball.z||0);bs.material.opacity=.28/(1+Math.max(0,(ball.y||.22)-.22)*.5);
  }
- function dispose(){for(let r of rigs.values()){if(r.skinned){r.skinned.mixer.stopAllAction();r.skinned.mixer.uncacheRoot(r.skinned.model)}}for(let m of shirtMats.values()){m.map?.dispose();m.dispose()}for(let m of mats.values())m.dispose();for(let g of Object.values(geos))g.dispose();rigs.clear();shirtMats.clear();mats.clear()}
+ function dispose(){for(let r of rigs.values()){if(r.skinned){r.skinned.mixer.stopAllAction();r.skinned.mixer.uncacheRoot(r.skinned.model)}}// Scene traversal owns attached GPU assets; dispose only cache entries not attached.
+let attached=new Set();scene.traverse(o=>{if(o.material)for(let m of Array.isArray(o.material)?o.material:[o.material])attached.add(m)});for(let m of shirtMats.values())if(!attached.has(m)){m.map?.dispose();m.dispose()}for(let m of mats.values())if(!attached.has(m))m.dispose();rigs.clear();shirtMats.clear();mats.clear()}
  return {update,dispose};
 }
