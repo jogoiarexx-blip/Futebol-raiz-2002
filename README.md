@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.28
+# Futebol Raiz 2002 — V0.29
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -260,3 +260,12 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Fintas com E/botão existente: sem direção, pedalada; frente, arrancada; atrás, corte; lado, elástico. Carrinho sem teleporte, com desaceleração progressiva. Poses alternativas e Canvas representam o pé de chute; rig GLB reaproveita clipes existentes e inclinações, ainda sem animações esqueléticas espelhadas por pé.
 - Execução integrada de 19 módulos com DOM, áudio e HUD simulados: 60 s de partida, saída de bola, quatro fintas, atributos 90 vs 50 (velocidade após um passo 2,116 vs 1,604 m/s no cenário), ambos os pés, contato ponderado por força, alcance de goleiros, carrinho sem teleporte, chute rasteiro/curva/cobertura, P2 e cooperativo. Teste permanente tests/player-realism.cjs adicionado; suíte Node completa não executada. Sintaxe dos scripts modificados validada. Sem teste visual em navegador, benchmark FPS, WebRTC real ou confirmação Pages. Protocolo 24 mantido.
 - Painel estimado V0.28: motor 94%, gráficos 83%, animações 88%, jogabilidade 96%, arbitragem 88%, IA 90%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 72%, local 80%, desempenho 82%, GameForge 28%, interface 88%. Média comparável dos 13 indicadores: 82% arredondada. Estimativa de cobertura, não medida de qualidade.
+
+## V0.29 — Experiência de partida e treinamento
+- Câmera com proteção contra zoom inválido (replay não tinha propriedade zoom), seguimento suave da bola e recebedor, enquadramento compartilhado online e marcador de recepção no radar. Canvas usa aproximação exponencial e antecipação limitada. Não houve inspeção visual de WebGL.
+- Seleção automática com intervalo de 0,85 s, vantagem de interceptação de 0,70 s e proteção temporária da entrada direcional, chute carregado e carrinho; passe ao recebedor continua prioritário. Seleção manual percorre candidatos próximos.
+- Estados de teclado/toque e gamepad independentes; perda de foco limpa carga e fila; corrida/pressão pelo gamepad propagadas à simulação e ao convidado P2P. Não foi testado com hardware físico.
+- Treino livre e exercícios de faltas, dribles e finalizações, com repetição no menu de pausa. Goleiro adversário ativo, jogadores de linha adversários estáticos. Não são desafios com pontuação ou progressão.
+- Dificuldade CPU com três perfis explícitos de velocidade, pressão e propensão a chutar. Pênaltis mostram faixa recomendada de potência e trajetória visual varia com força. A revisão de movimentação sem bola e novos clipes de goleiro foi adiada; mantém os sistemas anteriores.
+- Teste integrado de 19 módulos com DOM/áudio/HUD simulados: 60 segundos de partida, saída inicial, zoom indefinido e recuperação de NaN, câmera convidado, entrada simultânea e desconexão simulada, proteção de seleção e cancelamento de carga, três exercícios e três velocidades de CPU (4,85/5,55/6,10 como parâmetros, não velocidades medidas). Teste permanente tests/experience.cjs adicionado; suíte Node completa, navegador real, controles físicos, WebRTC, FPS e deploy Pages não verificados. Protocolo 24 e saves mantidos.
+- Painel estimado V0.29: motor 94%, gráficos 83%, animações 88%, jogabilidade 97%, arbitragem 88%, IA 91%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 73%, local 83%, desempenho 82%, GameForge 28%, interface 90%. Média comparável dos 13 indicadores: 82% arredondada. Estimativas de cobertura, não qualidade comprovada.
