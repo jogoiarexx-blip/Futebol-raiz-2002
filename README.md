@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.24
+# Futebol Raiz 2002 — V0.25
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -229,3 +229,12 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Lobby: escolha de visitante pelo convidado, duração, clima, dificuldade e versus/cooperativo contra CPU. O cooperativo reaproveita a lógica de atletas distintos; placar e histórico são do mandante para os dois parceiros. Ambos devem atualizar para V0.24. Modo local e saves preservados.
 - Teste de JS com canais e DOM simulados: snapshot quantizado anterior de 4.657 caracteres passou a 2.129 (-54,3% neste exemplo), precisão de posição, limite de buffer, comandos, autoridade, sequências antigas/lacunas, extrapolação limitada, validação de slots cooperativos e interrupção/recuperação lógica. Sintaxe dos scripts modificados validada. Teste de regressão network.cjs atualizado, não executado integralmente nesta sessão. Não testados negociação ICE, tráfego real, partidas cooperativas completas, NAT/TURN, FPS ou implantação Pages.
 - Painel estimado: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 72%, local 80%, desempenho 75%, GameForge 25%, interface 85%. Média simples dos 13 indicadores comparáveis: 79% arredondada. Estimativas de cobertura, não qualidade medida.
+
+## V0.25 — Estabilidade e otimização
+- Rig GLB cria ações de animação sob demanda, com no máximo dois clipes ativos por atleta durante transições. O alcance do GLB diminui com a resolução adaptativa. Ao perder contexto WebGL, libera recursos da cena e caches e restaura Canvas; reinicialização de iluminação corrigida.
+- HUD regular agrupado a aproximadamente 15 Hz, fora da simulação; eventos de início/gol/fim mantêm atualização imediata. Snapshots remotos usam a mesma fila.
+- Pré-filtro de contato corporal rejeita pares afastados em qualquer eixo antes de chamar o resolvedor existente. Perfis táticos reutilizados.
+- Tempo de animação separado do acumulador de cadência; testados 60 desenhos em 144 callbacks/s com 1 s acumulado, e 30 desenhos em 120 callbacks/s no modo econômico.
+- Correções: goleiro IA não selecionado do mandante pode repor bola; movimento remoto neutralizado durante interrupção; adaptador GameForge lista os 18 clipes e explicita dependência do runtime de navegador. Não é integração publicada no GameForge.
+- Testes focados JS: criação de três ações sob demanda e máximo de duas ativas em mixer simulado; 10.000 pares sintéticos com resultados idênticos ao resolvedor original (8.266 chamadas dispensadas nesta amostra); 15 atualizações regulares de HUD em 60 solicitações; cadência 30/60. Sintaxe validada. Não são benchmarks de FPS/CPU/GPU nem prova de correção de todas as partidas. Não realizados testes de WebGL/contexto real, gamepads físicos, partida completa em navegador ou deploy Pages. Protocolo 24 e chaves de save mantidos.
+- Painel estimado: motor 90%, gráficos 78%, animações 85%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 72%, local 80%, desempenho 82%, GameForge 28%, interface 85%. Média simples dos 13 indicadores comparáveis: 80% arredondada. Cobertura estimada, não qualidade comprovada.
