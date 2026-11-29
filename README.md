@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.31
+# Futebol Raiz 2002 — V0.32
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -284,3 +284,10 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - GameForge Studio recebeu laboratório de rede, módulo JS exportável e gerador GLB original com 26 clipes. O adaptador do jogo expõe diagnóstico e simulação. Não é ainda um motor de futebol independente nem multiplayer automático em todos os jogos gerados.
 - Testes focados JS: sequência, limites de interpolação, simulação determinística (180/180, 174/180 e 110/180 estados aceitos), handshake, canais, descarte de direção antiga, posse, confirmação e histórico único, configuração TURN. Primeiro harness de transporte precisou de stub scoreSpeech; segundo passou. Testes permanentes adaptados; não executada suíte Node completa, navegador, WebRTC real, servidor TURN ou deploy Pages. Saves mantidos.
 - Painel estimado: motor 94%, gráficos 87%, animações 93%, jogabilidade 97%, arbitragem 88%, IA 92%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 82%, local 83%, desempenho 82%, GameForge 48%, interface 90%. Média dos 13 indicadores comparáveis: 85% arredondada; estimativa de cobertura, não qualidade medida.
+
+## V0.32 — Recuperação P2P e GF-SPORTS-01
+- Protocolo 32; ambos devem atualizar. Reenvio da configuração inicial até confirmação, watchdog de comandos (1,5 s) separado dos pings, pausa da simulação e neutralização de entradas antigas.
+- Menu de pausa online permite negociar ICE novamente na sessão original com troca manual de códigos, mantendo placar, tempo e ID na memória. Reenvio do estado completo após recuperação. Não restaura sessão destruída, aba fechada ou host encerrado. Sem TURN hospedado, salas públicas ou migração de host.
+- GF-SPORTS-01 publicado nos dois repositórios: o jogo usa o mesmo núcleo de trajetória, previsão, gramados, cruzamentos e risco de passe que o GameForge. Laboratório e download JS no Studio. Adaptador expõe API. Não inclui motor de partidas completo nem geração automática de futebol/P2P.
+- Testes focados JS: identidade dos módulos, distâncias 14,964/17,755/11,736 m em 2 s a 15 m/s, cruzamentos de 12/24/36 m, previsão vs 72 passos (erro máximo 4,89e-14 m), risco de passe. Transporte/ICE simulado: reenvio inicial, watchdog, neutralização, preservação de placar/tempo/ID e ressincronização. 20 módulos de partida com DOM e áudio/transmissão simulados: saída de bola e 60 s sem valores inválidos. Dois primeiros harnesses precisaram de stubs das novas funções de transmissão; terceiro passou. Conflito de criação inicial resolvido com nova leitura e tentativa. Testes Node completos, navegador, WebRTC/ICE/TURN reais e deploy Pages não verificados.
+- Painel estimado: motor 94%, gráficos 87%, animações 93%, jogabilidade 97%, arbitragem 88%, IA 92%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 86%, local 83%, desempenho 82%, GameForge 58%, interface 90%. Média comparável dos 13 indicadores: 86% arredondada. Cobertura estimada, não qualidade medida.
