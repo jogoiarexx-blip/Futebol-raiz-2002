@@ -9,12 +9,12 @@ if(ball.owner<0&&ball.vx*s<-3){for(let t=.1;t<=1.5;t+=.1){let pt=predictBall(t);
 else if(ball.x*s<-38&&Math.abs(ball.z)<15){gx=s*clamp(ball.x*s-3.2,-51.1,-42);gz=clamp(ball.z*.78,-8,8)}
 move(p,(gx-p.x)*.9,(gz-p.z)*.9,p.diveUntil>simTime?9.6:6.6,dt);return}
 if(owner?.id===p.id){let goal={x:s*52,z:0},d=dist(p,goal),opp=nearest(1-p.t,p),pressure=opp?dist(opp,p):99;if(p.cd<=0){let style=playerStyle(p),chance=(d<12?3.5:d<24?1.4:0)*(style==='Finalizador'?1.22:style==='Armador'?.78:1);if(chance&&Math.abs(p.z)<19&&rnd()<dt*chance*(.8+difficulty*.25)){shoot(p,clamp(.45+d*.012,.5,.85),d<15?'r':'k');return}if((pressure<3.8&&rnd()<dt*4.8)||(rnd()<dt*(style==='Armador'?.85:style==='Velocista'?.38:.55)&&p.x*s<35)){pass(p,rnd()<.30);return}}
-let targetZ=Math.abs(p.z)>11?p.z*.70:p.z*.28;if(pressure<4&&opp)targetZ+=p.z>=opp.z?3:-3;move(p,s,clamp((targetZ-p.z)*.18,-.8,.8),speed*.98,dt);return}
+let targetZ=Math.abs(p.z)>11?p.z*.70:p.z*.28;if(classicMode()&&p.bx>10&&Math.abs(p.bz)>10&&d>22)targetZ=p.bz*.72*s;if(pressure<4&&opp)targetZ+=p.z>=opp.z?3:-3;move(p,s,clamp((targetZ-p.z)*.18,-.8,.8),speed*.98,dt);return}
 let overlap=oneTwoTarget(p);if(overlap&&owner?.id!==p.id){let s=side(p.t),line=players.filter(q=>!q.sent&&q.t!==p.t).map(q=>q.x*s).sort((a,b)=>b-a)[1]??48;let tx=s*Math.min(p.x*s+8,Math.max(ball.x*s,line)-.8,48);move(p,(tx-p.x)*.6,clamp(-p.z*.025,-.4,.4),speed*1.2,dt);return}if(!owner&&ball.receiver===p.id){let t=clamp(interceptTime(p)*.65,.08,.8),pt=predictBall(t);move(p,(pt.x-p.x)*.65,(pt.z-p.z)*.65,speed*1.17,dt);return}
 if(chasers[p.t]===p.id&&!poss&&(p.t===1||mode!=='training')){let pt=owner?ball:predictBall(clamp(interceptTime(p)*.65,.08,.75));move(p,(pt.x-p.x)*.8,(pt.z-p.z)*.8,speed*1.12,dt);if(enemy&&dist(p,owner)<1.45&&p.cd<=0&&rnd()<dt*(p.t===1?1.5+difficulty:1.7)*shape.press)tackle(p,false);return}
 let bx=p.bx*s,bz=p.bz*s,shift=clamp(ball.x*.36,-17,17)+(poss?s*5:-s*3)+s*shape.shift,tx=clamp(bx+shift,-46,46),tz=clamp(bz*shape.width+ball.z*.18,-31,31);
-if(enemy&&p.bx<0){let mark=nearest(1-p.t,{x:tx,z:tz},owner.id,true);if(mark){tx=tx*.66+(mark.x-s*2.6)*.34;tz=tz*.70+mark.z*.30}if(p.bx<-25)tx=s*Math.min(tx*s,ball.x*s-3)}
+if(enemy&&p.bx<0){let mark=nearest(1-p.t,{x:tx,z:tz},owner.id,true);if(mark){tx=tx*.66+(mark.x-s*2.6)*.34;tz=tz*.70+mark.z*.30}if(p.bx<-25)tx=s*Math.min(tx*s,ball.x*s-3);if(classicMode()&&p.bx<-25)tz=clamp(tz,bz-8,bz+8)}
 if(poss){let relative=(p.x-owner.x)*s;if(p.bx>=3){tx=clamp(tx+s*(relative<3?10:5),-48,48);let defender=nearest(1-p.t,{x:tx,z:tz},-1,true);if(defender&&dist(defender,{x:tx,z:tz})<3)tz=clamp(tz+(tz>=defender.z?3.5:-3.5),-31,31)}
-else if(p.bx>-25){tx=clamp(owner.x-s*5,-42,42);tz=clamp(owner.z+(p.bz>=0?9:-9),-30,30)}}
+else if(p.bx>-25){tx=clamp(owner.x-s*(classicMode()?6+Math.abs(p.bx)*.12:5),-42,42);tz=clamp(owner.z+(p.bz>=0?9:-9)+(classicMode()?p.bz*s*.22:0),-30,30)}}
 move(p,(tx-p.x)*.35,(tz-p.z)*.35,speed*.85,dt)
 }
