@@ -2,6 +2,7 @@
 // GameForge-facing browser adapter v1. This is an interface to the current runtime, not an independent engine.
 const footballAdapter=Object.freeze({
  version:1,
+ networking:Object.freeze({protocol:31,coreVersion:1,diagnostics(){return net.metrics?GameForgeP2P.quality(net.metrics,net.rtt):null},simulate(options){return GameForgeP2P.simulate(options)}}),
  capabilities:Object.freeze({fixedTickHz:60,modelFormat:'glTF 2.0 binary',runtime:'browser',standalone:false}),
  modelGLB(){return makeRaizPlayerGLB()},
  modelAnimations:Object.freeze(['Idle','Walk','Run','Kick','Header','DiveLeft','DiveRight','Catch','Celebrate','Shield','Slide','Feint','Pass','Receive','Volley','Bicycle','KeeperLow','KeeperHigh','KickLeft','PassLeft','ReceiveLeft','VolleyLeft','BicycleLeft','KeeperReady','KeeperShuffle','KeeperParry']),
