@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.11
+# Futebol Raiz 2002 — V0.12
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -108,3 +108,14 @@ Validação nesta sessão: sintaxe, testes JavaScript com DOM simulado (22 atlet
 - No online, apenas P1 simula regras, gols e relógio; P2 renderiza snapshots. Replay e apresentação pré-jogo desativados online. A pausa online abre um menu local e não pausa o adversário.
 - Multiplayer local requer dois gamepads reconhecidos pelo navegador. Os campeonatos, Liga Master e saves continuam separados das partidas online.
 - Testes nesta sessão: sintaxe dos módulos alterados, 60 segundos offline, movimento e chute local do P2, comandos remotos, validação, autoridade do host, snapshots, interpolação, congelamento e recuperação de estado lógico, histórico sem duplicatas e promoção da carreira, com DOM/transporte simulados. Foram adicionados `node tests/network.cjs` e atualização de `node tests/smoke.cjs`. Não houve execução real de WebRTC, negociação ICE, gamepads físicos, benchmark de rede ou confirmação do deploy Pages.
+
+## V0.12 — Desempenho e preparação GameForge
+- Menu Desempenho e pausa: perfis automático (resolução adaptativa), fixo (até 60 FPS) e econômico (até 30 FPS). Simulação continua com passo fixo de 1/60 s, independente do desenho. Contador opcional de FPS, escala e draw calls WebGL. Preferência local separada.
+- Three.js: escala de resolução de 50–100% do limite do perfil automático, com histerese; LOD geométrico de quatro malhas para atletas distantes; atleta controlado mantém detalhes. Sombra compartilhada, detalhes da torcida/gramado/arquibancadas reduzidos conforme perfil, câmera com antecipação da bola, projeção recalculada apenas quando necessário.
+- Física: evita raiz quadrada para pares fora da colisão e reaproveita as cinco amostras de previsão da bola na seleção dos perseguidores. HUD evita algumas escritas repetidas.
+- P2P: números fracionários dos snapshots quantizados a três casas decimais, intervalo reduzido de frequência sob congestionamento (de ~15 para 10 Hz), validação adicional. Protocolo 12: ambos os navegadores precisam atualizar. No snapshot de teste, JSON passou de 6.140 para 4.884 caracteres (-20,5%); não é uma medição de tráfego real. A seleção de LOD em cena simulada mostrou menos malhas visíveis (405 detalhadas, 121 em configuração econômica com atletas distantes), sem equivaler a draw calls reais ou comparação nas mesmas posições.
+- `src/integration/gameforge.js`: adaptador de leitura do estado e comandos de amistoso/treino pela interface `window.RaizFootball`. É uma fachada para o runtime atual, não um motor desacoplado nem integração publicada no GameForge. O próximo passo é remover dependências DOM e estado global.
+- Saves de carreira e competições mantidos. Sem ativos proprietários ou código do recomp PS1 incorporado.
+
+### Testes
+Sintaxe, 60 segundos offline, equivalência da seleção com amostras compartilhadas, cadência simulada de 30 e 60 FPS, escala adaptativa, persistência, snapshot compactado validado, promoção da carreira, LOD com API Three simulada e adaptador (cópia de estado, entrada normalizada, bloqueio online). Adicionados `node tests/performance.cjs` e atualização do smoke test. Os testes nesta sessão foram executados em ambiente JS simulado, não no Node do repositório nem em GPU real. Não há medição de desempenho em celular ou PC, confirmação de WebRTC real ou de Pages.
