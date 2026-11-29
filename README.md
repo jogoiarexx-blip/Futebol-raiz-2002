@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.20
+# Futebol Raiz 2002 — V0.21
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -195,3 +195,12 @@ Estrutura GLB gerada e inspecionada: cabeçalhos, chunks, alinhamento, buffers, 
 - Validação: sintaxe dos arquivos alterados; geração e leitura estrutural do GLB com teste de alinhamento, limites de buffers, contagem de atributos, índices de vértices/juntas, normalização dos pesos, correspondência dos keyframes e quaternions. O ambiente de teste não fornece TextEncoder nativo; foi usado substituto ASCII para o JSON ASCII do gerador. Não executados GLTFLoader real, navegador WebGL, avaliação visual, jogo completo ou benchmark FPS. Não confirmada implantação Pages. A primeira geração no harness falhou por ausência de TextEncoder; com substituto passou.
 
 Painel de evolução: estimativas de cobertura das funcionalidades, não percentual de código concluído ou qualidade comparativa com PS2. V0.20: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 85%, narração 65%, P2P 55%, multiplayer local 80%, desempenho 75%, GameForge 25%. Motor não considerado 100% validado enquanto faltam testes integrados reais.
+
+## V0.21 — Gestão da Liga Master
+- Nova aba Gestão: contratos de 1–3 temporadas, salário contratado, luvas de renovação, moral, condição e histórico de jogos/vitórias/desenvolvimento por UID. Metas por divisão continuam acompanhadas pela diretoria.
+- Negociação com propostas de 85%, 90%, 95% ou 100% do valor de mercado, aceitação determinística e desconto aplicado à compra com troca. Empréstimos continuam até o fim da temporada e retornam o atleta original. Não há simulação de clubes negociadores independentes.
+- Evolução por idade, treino, potencial e moral; perda gradual de atributos físicos após 32 anos, aposentadoria aos 39, reposição pela base em aposentadoria ou expiração de contrato. Elenco fixo de 18, posições e slots preservados.
+- Lesões de 1–3 partidas, recuperação ao jogar ou simular partidas, escalação efetiva com reserva apto (quando disponível), condição reduzida se não houver reposição. Moral e entrosamento influenciam moderadamente a movimentação. Copas jogadas/simuladas registram participação; evolução por treinamento continua vinculada às rodadas da liga.
+- Save v6 mantido: campos adicionados sob life.version=1, migração ao carregar sem redefinir finanças, competições ou elenco. Dados de histórico anteriores à migração não são reconstruídos.
+- Validação JS com código real dos módulos de carreira/liga e DOM/armazenamento simulados: criação, renovação sem encurtamento de contrato, lesão e escalação substituta, recuperação, entrosamento, proposta, empréstimo, temporada completa com promoção D→C, retorno do emprestado, aposentadoria, elenco de 18 UIDs distintos, persistência e migração. Sintaxe dos arquivos modificados validada. Não houve teste de interface em navegador real, partida gráfica ou implantação Pages.
+- Painel estimado V0.21: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 65%, P2P 55%, local 80%, desempenho 75%, GameForge 25%. Média simples arredondada: 77%. Não é medição de qualidade nem garantia de conclusão.
