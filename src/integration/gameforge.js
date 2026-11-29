@@ -1,0 +1,9 @@
+'use strict';
+// GameForge-facing browser adapter v1. This is an interface to the current runtime, not an independent engine.
+const footballAdapter=Object.freeze({
+ version:1,
+ field:Object.freeze({length:105,width:68,goalWidth:7.32,goalHeight:2.44,tickRate:60}),
+ read(){return {version:1,mode,phase,time:simTime,half,elapsed,score:[...score],selected,ball:{x:ball.x,y:ball.y,z:ball.z,vx:ball.vx,vy:ball.vy,vz:ball.vz,owner:ball.owner},players:players.map(p=>({id:p.id,team:p.t,x:p.x,z:p.z,vx:p.vx,vz:p.vz,fx:p.fx,fz:p.fz,role:p.role,pose:p.pose?{...p.pose}:null,stamina:p.stamina,sent:!!p.sent}))}},
+ input(a){if(mode!=='friendly'&&mode!=='training'||phase!=='play'||!a||typeof a!=='object')return false;if(Number.isFinite(a.x)&&Number.isFinite(a.z)){let d=Math.max(1,Math.hypot(a.x,a.z));stick={x:a.x/d,z:a.z/d}}if(typeof a.run==='boolean'){if(a.run)keys.add('shift');else keys.delete('shift')}if(['j','i','l','q','e'].includes(a.action))queued.push(a.action);if(['k','r','f'].includes(a.action)){if(a.down===false)endShot(a.action);else beginShot(a.action)}return true}
+});
+if(typeof window!=='undefined')window.RaizFootball=footballAdapter;
