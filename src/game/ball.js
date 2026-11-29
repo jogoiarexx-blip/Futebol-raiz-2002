@@ -19,7 +19,7 @@ function kick(p,x,z,speed,lift){releaseDeadBall(p);p.shieldUntil=0;let dx=x-ball
 function pass(p,through=false,cross=false,targetId=null){let s=side(p.t),[dx,dz]=humanDirection(p);let manual=Math.hypot(dx,dz)>.2;if(!manual){dx=s;dz=0}let target=null,best=-Infinity;
 for(let q of players){if(q.sent||q.t!==p.t||q.id===p.id||(targetId!==null&&q.id!==targetId))continue;let d=dist(p,q);if(d<1.3)continue;let lead=through?clamp(d*.18,2,7):0,look=classicMode()?clamp(d/30,.12,.60):.24,x=clamp(q.x+q.vx*look+s*lead,-51,51),z=clamp(q.z+q.vz*look,-32,32);
 let dot=((q.x-p.x)*dx+(q.z-p.z)*dz)/d, lane=passLane(p,x,z),mark=nearest(1-p.t,q),space=mark?Math.min(5,dist(mark,q)):5;
-let v=dot*(manual?(classicMode()?6:4):1.7)-d*.035+(q.x-p.x)*s*.018+space*.12-lane*(cross?.5:2.4)-(q.role==='GOL'?1.8:0);
+let v=dot*(manual?(classicMode()?6:4):1.7)-d*.035+(q.x-p.x)*s*.018+space*.12-lane*(cross?.5:2.4)-(q.role==='GOL'?1.8:0)+collectivePassBonus(p,q,manual,through);
 if(cross)v=-Math.abs(z)*.10+x*s*.075-d*.009+space*.16-lane*.45;
 if(v>best){best=v;target={q,x,z,d}}}
 if(!target)return;let {q,x,z,d}=target,error=(100-(p.rating?.pass??75))*.026;if(!cross){x+=(rnd()-.5)*error;z+=(rnd()-.5)*error}let speed=cross==='low'?clamp(Math.hypot(x-ball.x,z-ball.z)*.72+12,18,35):classicPassSpeed(Math.hypot(x-ball.x,z-ball.z),through,cross);
