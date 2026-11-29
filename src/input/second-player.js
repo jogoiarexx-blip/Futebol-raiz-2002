@@ -4,7 +4,7 @@ const second={id:20,dx:0,dz:0,run:false,press:false,charge:null,lastInput:0,acti
 function secondHuman(){return mode==='local'||(mode==='online'&&net.role==='host')}
 function guestHuman(){return mode==='online'&&net.role==='guest'}
 function resetSecond(){Object.assign(second,{id:20,dx:0,dz:0,run:false,press:false,charge:null,lastInput:0,actions:[],buttons:[]})}
-function selectHuman(p){if(!p||p.sent)return;if(coopSelect(p))return;if(p.t===0)selected=p.id;else if(humanTeam(p.t))second.id=p.id}
+function selectHuman(p){if(!p||p.sent)return;if(coopSelect(p))return;if(p.t===0){if(selected!==p.id)charge=null;selected=p.id}else if(humanTeam(p.t)){if(second.id!==p.id)second.charge=null;second.id=p.id}}
 function humanDirection(p){if(classic.aim[p.t])return classic.aim[p.t];if(secondHuman()&&p.id===second.id)return [second.dx,second.dz];if(p.t===0)return p.id===selected?moveDir():[0,0];return [0,0]}
 function secondSwitch(){if(kickoff||deadBall||penalty)return;if(cooperative()){coopSwitch(1);return}if(classicMode()){classicSwitch(1);return}let p=byId(ball.owner);if(p?.t===1&&!p.sent){second.id=p.id;return}let a=players.filter(q=>q.t===1&&!q.sent&&q.role!=='GOL').sort((a,b)=>dist(a,ball)-dist(b,ball));if(a.length)second.id=(a[0].id===second.id?a[1]||a[0]:a[0]).id}
 function secondInput(x,z,run){if(!Number.isFinite(x)||!Number.isFinite(z))return;let d=Math.max(1,Math.hypot(x,z));second.dx=clamp(x/d,-1,1);second.dz=clamp(z/d,-1,1);second.run=!!run;second.lastInput=performance.now()}
