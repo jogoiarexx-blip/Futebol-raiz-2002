@@ -10,3 +10,5 @@ input{display:block;width:100%;margin-top:6px;background:#0c241a;color:#f3f6ec;p
 #netHud{position:absolute;top:86px;left:50%;transform:translateX(-50%);padding:4px 10px;background:#10281ce6;border-radius:4px;color:#dceec9;font-size:11px;font-weight:bold}#netHud[hidden]{display:none}#panel textarea{width:100%;resize:vertical;background:#0c2018;color:#eaf5e6;border:1px solid #486e55;padding:9px;font:12px monospace;margin:6px 0;display:block}
 
 #perfHud{position:absolute;left:10px;top:10px;padding:5px 9px;background:#081c15dc;color:#bceba7;border-radius:4px;font:bold 11px monospace;pointer-events:none;z-index:4}#perfHud[hidden]{display:none}
+
+.touchBtn[data-act=h]{left:0;bottom:154px;width:70px}.touchBtn[data-act=t]{left:75px;bottom:154px;width:65px}.touchBtn[data-act=b]{left:145px;bottom:154px;width:62px}.actions{height:190px}.touchBtn[data-act=h],.touchBtn[data-act=t],.touchBtn[data-act=b]{font-size:9px;height:29px}
