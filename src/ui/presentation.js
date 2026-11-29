@@ -4,7 +4,7 @@ let introClock=0;
 function openMatchIntro(){if(mode==='training'||!settings.presentation)return false;introClock=7;phase='intro';let el=$('matchIntro');if(!el){phase='play';return false}
  let derby=derbyMatch(),a=club(0),b=club(1);$('introTitle').textContent=(derby?'CLÁSSICO REGIONAL':'FUTEBOL RAIZ • AO VIVO')+' • '+stadiumName();$('introTeams').textContent=a[0]+' × '+b[0];$('introFormation').textContent=formationNames[plan(settings.home).f]+' × '+formationNames[plan(settings.away).f];for(let t=0;t<2;t++)$('introTeam'+t).innerHTML=players.filter(p=>p.t===t).map(p=>'<li>'+p.num+' • '+esc(p.name)+'</li>').join('');
  for(let t=0;t<2;t++){let b=$('introBoard'+t);if(b)b.innerHTML=lineupBoard(t)}el.hidden=false;$('touch').classList.remove('play');sayFootball('kickoff',derby?'Hoje tem clássico!':'',3);return true}
-function closeMatchIntro(){if(phase!=='intro')return;introClock=0;let el=$('matchIntro');if(el)el.hidden=true;phase='play';keys.clear();queued=[];stick={x:0,z:0};$('touch').classList.add('play');announce('BOLA ROLANDO',1.4);beep('whistle')}
+function closeMatchIntro(){if(phase!=='intro')return;introClock=0;let el=$('matchIntro');if(el)el.hidden=true;phase='play';keys.clear();queued=[];stick={x:0,z:0};$('touch').classList.add('play');announce(kickoff?'SAÍDA DE BOLA • PASSE':'BOLA ROLANDO',2.5);beep('whistle')}
 function tickMatchIntro(dt){if(phase!=='intro')return;introClock-=dt;if(introClock<=0)closeMatchIntro()}
 function clearMatchIntro(){introClock=0;let el=$('matchIntro');if(el)el.hidden=true}
 function celebrateGoal(team){for(let p of players)if(p.t===team&&!p.sent&&p.role!=='GOL')p.pose={type:'celebrate',start:simTime,duration:1.5}}
