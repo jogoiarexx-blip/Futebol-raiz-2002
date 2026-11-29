@@ -4,6 +4,8 @@ let edits=read(editKey,{}),lineups=read(lineupKey,{}),cup=null,subs=0,usedBench=
 function cleanText(s,max){return String(s??'').replace(/[<>\x00-\x1f]/g,'').trim().slice(0,max)}
 function validColor(s){return /^#[0-9a-f]{6}$/i.test(s)}
 function applyEdit(i,e){if(!e||!clubs[i])return;let c=clubs[i];c[0]=cleanText(e.name,36)||c[0];c[1]=cleanText(e.tag,3).toUpperCase()||c[1];if(validColor(e.shirt))c[2]=e.shirt;if(validColor(e.shorts))c[3]=e.shorts;}
+// Preserve explicit custom names; migrate only legacy defaults of club 0.
+if(edits[valeClubId]){let e=edits[valeClubId];if(e.name==='Atlético do Vale')e.name='Palmeiras';if(e.tag==='VAL')e.tag='PAL';if(e.shirt==='#126b3e')e.shirt='#0f5c35';if(e.shorts==='#f4f5ef')e.shorts='#ffffff';}
 Object.entries(edits).forEach(([i,e])=>applyEdit(+i,e));
 const formations=[formation,[[-48,0,1,'GOL'],[-30,-25,2,'LD'],[-34,-8,3,'ZAG'],[-34,8,4,'ZAG'],[-30,25,6,'LE'],[-10,-19,5,'ME'],[-12,-5,8,'MC'],[-12,8,10,'MC'],[-10,22,7,'MD'],[21,-8,9,'CA'],[21,9,11,'SA']],[[-48,0,1,'GOL'],[-32,-17,2,'ZAG'],[-35,0,3,'ZAG'],[-32,17,4,'ZAG'],[-8,-28,6,'ALA'],[-12,-10,5,'VOL'],[-7,9,8,'MC'],[1,0,10,'MEI'],[-8,28,7,'ALA'],[22,-9,9,'CA'],[22,9,11,'SA']],[[-48,0,1,'GOL'],[-30,-24,2,'LD'],[-34,-8,3,'ZAG'],[-34,8,4,'ZAG'],[-30,24,6,'LE'],[-16,-10,5,'VOL'],[-16,10,8,'VOL'],[4,0,10,'MEI'],[5,-23,7,'PD'],[23,0,9,'CA'],[5,23,11,'PE']]];
 const formationNames=['4-3-3','4-4-2','3-5-2','4-2-3-1'];
