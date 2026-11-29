@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.16
+# Futebol Raiz 2002 — V0.17
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -163,3 +163,11 @@ Estrutura GLB gerada e inspecionada: cabeçalhos, chunks, alinhamento, buffers, 
 - Multiplayer local e P2P recebem as mesmas mecânicas; protocolo 16 transmite perfil e pressão do visitante. Ambos os dispositivos precisam atualizar.
 - Teste simulado: velocidade inicial no primeiro passo de 1/60 s aumentou de 0,967 para 1,635 m/s, mantendo o mesmo atleta e comando; não representa redução medida de latência de entrada. Validados buffer de chute de primeira, escolha do recebedor, troca automática, prioridade manual, pressão, P2, 60 s de simulação e promoção da carreira.
 - Não foi feita comparação direta com execução do Winning Eleven PS1 ou incorporado código de recomp. Não medidos FPS, latência real, WebRTC, WebGL, sensação dos controles em dispositivo real ou implantação Pages. Chaves de salvamento preservadas.
+
+## V0.17 — Futebol clássico e versus local na mesma tela
+- Menu **Dois jogadores locais**: dois controles USB/Bluetooth reconhecidos pelo navegador, seleção independente de equipes, duração e partida na mesma tela. Sem WebRTC ou servidor para esse modo.
+- `src/input/local-multiplayer.js`: associa os dois primeiros gamepads detectados por índice e ID, evita a troca de P2 para P1 em desconexão, pausa a partida e permite reconectar ou atribuir novamente os controles. O HUD do P2 é azul e o P1 amarelo; ambos veem o mesmo campo e placar. Funciona com mapeamento padrão Gamepad API; modelos não padronizados podem exigir adaptação.
+- Ambos usam analógico esquerdo ou direcional digital, A/× passe, X/□ chute, Y/△ profundidade, B/○ cruzamento, RB/R1 correr, LB/L1 trocar, Start pausa. Combinações LT/L2 + A/× para pressão auxiliar, LT/L2 + B/○ para rasteiro, LT/L2 + Y/△ para goleiro, LT/L2 + LB/L1 para tabelinha automática e LT/L2 + L3 para tática.
+- `src/game/arcade.js`: drible curto, cruzamento rasteiro, tabelinha automática, voleio, bicicleta conforme altura/orientação, pressão auxiliar temporizada e saída do goleiro perto da área. Câmera clássica mais baixa, poses adaptadas no Canvas e Three.js. Novos comandos U, G, N, V também no teclado/toque.
+- Protocolo P2P 17 exige atualização em ambos os dispositivos. Não há cooperação no mesmo time ou tela dividida; o local é um contra o outro.
+- Testes focados em JavaScript simulado passaram para dois gamepads em índices distintos, direções simultâneas, direcional digital, desconexão sem troca de jogadores, bloqueio de retomada e reconexão; também drible, cruzamento, retorno automático, voleio/bicicleta e apoio/goleiro em simulação isolada. O teste integrado maior foi interrompido por limite de chamadas; sem teste físico de USB/Bluetooth, WebGL, FPS ou deploy Pages. Comparação direta com o jogo PS1 não realizada; não foi incorporado código de recomp.
