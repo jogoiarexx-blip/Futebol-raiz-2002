@@ -1,8 +1,8 @@
 'use strict';
 // Local cooperative ownership: two distinct athletes on the home side.
-function cooperative(){return mode==='local'&&localPads.coop===true}
+function cooperative(){return mode==='local'&&localPads.coop===true||mode==='online'&&net.coop===true}
 function secondTeam(){return cooperative()?0:1}
-function humanTeam(t){return t===0||t===1&&secondHuman()&&!cooperative()}
+function humanTeam(t){return t===0||t===1&&(secondHuman()||guestHuman())&&!cooperative()}
 function coopCandidate(exclude,point=ball){return players.filter(p=>p.t===0&&!p.sent&&p.role!=='GOL'&&p.id!==exclude).sort((a,b)=>dist(a,point)-dist(b,point)||a.id-b.id)[0]}
 function ensureCoop(){if(!cooperative())return;let a=byId(selected),b=byId(second.id);if(!a||a.sent||a.t!==0)selected=coopCandidate(second.id)?.id??0;if(!b||b.sent||b.t!==0||b.id===selected){second.id=coopCandidate(selected)?.id??-1;second.charge=null}}
 function coopSelect(p){if(!cooperative()||p.t!==0||p.sent)return false;ensureCoop();if(p.id===selected||p.id===second.id)return true;let a=byId(selected),b=byId(second.id);if(!a||b&&dist(b,p)<dist(a,p)){second.id=p.id;second.charge=null}else{selected=p.id;charge=null}return true}
