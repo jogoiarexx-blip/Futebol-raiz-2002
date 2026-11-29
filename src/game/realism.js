@@ -12,6 +12,6 @@ function contactInjury(q,slide,fromBack){if(!slide||injuryActive(q)||q.injuryCou
 function grantAdvantage(t,x,z){let s=side(t);if(ball.owner<0||byId(ball.owner)?.t!==t||x*s< -12||x*s>36&&Math.abs(z)<20.16)return false;let owner=byId(ball.owner);if(!owner||injuryActive(owner))return false;advantage={t,x,z,until:simTime+2.2};announce('VANTAGEM',1.5);return true}
 function tickAdvantage(){let a=advantage;if(!a)return false;if(simTime>=a.until){advantage=null;return false}let p=byId(ball.owner);if(p&&p.t!==a.t||ball.owner<0&&ball.last!==a.t){advantage=null;setupRestart(a.t,'FALTA',a.x,a.z);return true}return false}
 function updateWeatherVisual(){let el=$('weatherLayer');if(el){el.hidden=matchWeather()===0||!['play','restart','replay','intro'].includes(phase);el.className=matchWeather()===2?'heavy':'rain'}}
-function playerStyle(p){let r=p.rating||{};if(p.role==='GOL')return 'Goleiro';let a=[['Velocista',r.speed??70],['Armador',r.pass??70],['Finalizador',r.shot??70],['Marcador',r.def??70]];return a.sort((x,y)=>y[1]-x[1])[0][0]}
+function playerStyle(p){let r=p.rating||{};if(p.role==='GOL')return 'Goleiro';let speed=r.speed??70,pass=r.pass??70,shot=r.shot??70,def=r.def??70,m=Math.max(speed,pass,shot,def);return m===speed?'Velocista':m===pass?'Armador':m===shot?'Finalizador':'Marcador'}
 function freeKickSkill(p){return (p.rating?.shot??70)*.65+(p.rating?.pass??70)*.35}
 function bestFreeKick(t,point){return players.filter(p=>!p.sent&&p.t===t&&p.role!=='GOL').sort((a,b)=>(freeKickSkill(b)-dist(b,point)*.12)-(freeKickSkill(a)-dist(a,point)*.12))[0]}
