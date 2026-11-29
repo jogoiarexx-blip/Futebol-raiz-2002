@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.22
+# Futebol Raiz 2002 — V0.23
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -212,3 +212,12 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Galeria de troféus com cartões vetoriais, histórico e faixa animada de campeão. Não inclui cerimônia 3D de levantamento de troféu. Não altera física, competições, protocolo de rede ou chaves de save.
 - Validação: sintaxe dos arquivos JS modificados, teste de geração de markup e ações com DOM simulado, 12 modos, 167 clubes, busca, filtro Série A, alteração de equipe, início, prancheta de 11 jogadores, estatísticas, troféus e escudos. Smoke test atualizado, não executado integralmente. Sem teste visual em navegador real, gamepads físicos, FPS ou confirmação do deploy Pages.
 - Painel estimado: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 65%, P2P 55%, local 80%, desempenho 75%, GameForge 25%. Interface/apresentação, novo indicador separado: 85%. Média simples dos 13 indicadores anteriores continua arredondada a 77%. Estimativas de cobertura, não medições.
+
+## V0.23 — Narração e imersão
+- Narração em português com frases originais ampliadas, nomes dos atletas em finalizações, defesas, cruzamentos, dribles e desarmes, contexto de posse/placar e reta final. Gol informa o último toque quando pertence ao time que marcou (não constitui estatística oficial de autoria). Cache das vozes do dispositivo, prioridades e frequência discreta/normal/intensa.
+- Legendas independentes da voz, inclusive com áudio desligado; preferências armazenadas na chave de áudio existente. A voz depende da API Speech Synthesis e das vozes disponíveis no aparelho.
+- Três perfis de ambiente sintético determinados pelo clube, ritmos mais rápidos em clássicos regionais, percussão e motivos tonais originais. Não são gravações humanas ou cânticos reais. Volume da torcida independente dos efeitos de campo.
+- Impactos de bola e desarmes combinam ruído e tons; defesas e dribles aumentam a energia da torcida; cartão de campeão aciona comemoração sonora. Não há cerimônia tridimensional nova.
+- Reutiliza buffer de ruído; limita efeitos/tons transitórios a 16 nós-fonte simultâneos, com liberação ao final. Sem novos arquivos de áudio ou bibliotecas. P2P mantém protocolo 17; convidado infere chutes e interrupções dos snapshots, sem transmitir voz ou todos os eventos.
+- Testes JS com Web Audio e Speech Synthesis simulados: voz pt-BR, nomes, contexto de gol/empate, legendas independentes, intervalo, cache, teto de 16 fontes, liberação, torcida independente dos efeitos, comemoração e persistência. Sintaxe dos arquivos modificados validada; sem teste auditivo, medição de memória/FPS, partida completa no navegador ou confirmação do deploy Pages. Saves e regras mantidos.
+- Painel estimado V0.23: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 55%, local 80%, desempenho 75%, GameForge 25%, interface/apresentação 85%. Média comparável dos 13 indicadores anteriores: 78% arredondada. Estimativas de cobertura, não qualidade medida.
