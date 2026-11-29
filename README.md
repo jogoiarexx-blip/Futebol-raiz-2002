@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.19
+# Futebol Raiz 2002 — V0.20
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -186,3 +186,12 @@ Estrutura GLB gerada e inspecionada: cabeçalhos, chunks, alinhamento, buffers, 
 - Até três substituições da CPU em interrupções, a partir dos 55 minutos, considerando fadiga, lesão e função do atleta. Não repete jogadores utilizados, não substitui expulsos nem altera escalações persistentes. Não aplica substituições automáticas ao visitante humano no versus/P2P.
 - No cooperativo, companheiros da IA procuram espaço em relação ao P2. Os dois jogadores continuam controlando atletas distintos. Mantidos os saves, competições e protocolo P2P 17.
 - Testes focados em JS: 20 alvos, perfis distintos, transição e expiração, ajustes por placar, substituição e limite de três sem duplicação, desativação no versus, CPU no cooperativo e 10 s de deslocamento com função de movimento simulada. O primeiro harness integrado não compilou; o teste isolado corrigido passou. Sintaxe dos scripts alterados validada. Não houve execução completa em navegador, teste real de controles, WebRTC ou FPS; implantação Pages não verificada. Não equivale a uma comparação com a IA do Winning Eleven original.
+
+## V0.20 — Modelos, animações e identidade visual
+- Gerador GLB original atualizado: 1.125 vértices, 1.692 triângulos, 13 juntas, 8 materiais, 18 clipes e 172.700 bytes. 356 vértices com influência de duas juntas; cabeça e tronco refinados, olhos e boca, mangas separadas. Exportação pelo menu gera raiz-player-v020.glb.
+- Clipes de passe, domínio, voleio, bicicleta, defesa baixa e alta, além dos anteriores. Nove amostras por clipe e transições com blend; poses ligadas aos eventos de bola, também representadas nos modelos alternativos e Canvas. Animações originais procedurais, não captura de movimento.
+- Uniformes com detalhes, número traseiro previsto pelas UVs, escudo genérico e mangas sem numeração. Faixas de estádio nas cores do mandante, túneis e iluminação adaptada ao clima. Sem ativos proprietários, sem shadow maps pesados.
+- LOD, resolução adaptativa e Canvas mantidos. Física, competições, saves, modos local/coop e protocolo online 17 não foram alterados intencionalmente.
+- Validação: sintaxe dos arquivos alterados; geração e leitura estrutural do GLB com teste de alinhamento, limites de buffers, contagem de atributos, índices de vértices/juntas, normalização dos pesos, correspondência dos keyframes e quaternions. O ambiente de teste não fornece TextEncoder nativo; foi usado substituto ASCII para o JSON ASCII do gerador. Não executados GLTFLoader real, navegador WebGL, avaliação visual, jogo completo ou benchmark FPS. Não confirmada implantação Pages. A primeira geração no harness falhou por ausência de TextEncoder; com substituto passou.
+
+Painel de evolução: estimativas de cobertura das funcionalidades, não percentual de código concluído ou qualidade comparativa com PS2. V0.20: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 85%, narração 65%, P2P 55%, multiplayer local 80%, desempenho 75%, GameForge 25%. Motor não considerado 100% validado enquanto faltam testes integrados reais.
