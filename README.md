@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.23
+# Futebol Raiz 2002 — V0.24
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -221,3 +221,11 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Reutiliza buffer de ruído; limita efeitos/tons transitórios a 16 nós-fonte simultâneos, com liberação ao final. Sem novos arquivos de áudio ou bibliotecas. P2P mantém protocolo 17; convidado infere chutes e interrupções dos snapshots, sem transmitir voz ou todos os eventos.
 - Testes JS com Web Audio e Speech Synthesis simulados: voz pt-BR, nomes, contexto de gol/empate, legendas independentes, intervalo, cache, teto de 16 fontes, liberação, torcida independente dos efeitos, comemoração e persistência. Sintaxe dos arquivos modificados validada; sem teste auditivo, medição de memória/FPS, partida completa no navegador ou confirmação do deploy Pages. Saves e regras mantidos.
 - Painel estimado V0.23: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 55%, local 80%, desempenho 75%, GameForge 25%, interface/apresentação 85%. Média comparável dos 13 indicadores anteriores: 78% arredondada. Estimativas de cobertura, não qualidade medida.
+
+## V0.24 — Multiplayer P2P avançado (experimental)
+- Protocolo 24: canal confiável para comandos, configuração, início e resultado; canal de snapshots não ordenado e sem retransmissão. Estados completos em arrays compactos, independentes dos anteriores. Congestionamento reduz a frequência e descarta snapshots quando o buffer ultrapassa 64 KiB.
+- Interpolação adaptativa de 95–220 ms conforme variação observada no intervalo de recebimento, extrapolação apenas visual dos atletas por até 120 ms, limites de campo e descarte de sequências antigas. O anfitrião mantém a autoridade sobre a simulação; não há rollback nem previsão local completa.
+- HUD: RTT, variação de chegada, lacunas de sequência e taxa de caracteres JSON enviados (não bitrate real). O convidado pode solicitar estado completo confiável após atraso, com limitação de frequência. A conexão existente pode se recuperar; sessão encerrada ainda exige novo convite. Não há TURN, servidor de salas, reconexão automática com novo peer ou migração do anfitrião.
+- Lobby: escolha de visitante pelo convidado, duração, clima, dificuldade e versus/cooperativo contra CPU. O cooperativo reaproveita a lógica de atletas distintos; placar e histórico são do mandante para os dois parceiros. Ambos devem atualizar para V0.24. Modo local e saves preservados.
+- Teste de JS com canais e DOM simulados: snapshot quantizado anterior de 4.657 caracteres passou a 2.129 (-54,3% neste exemplo), precisão de posição, limite de buffer, comandos, autoridade, sequências antigas/lacunas, extrapolação limitada, validação de slots cooperativos e interrupção/recuperação lógica. Sintaxe dos scripts modificados validada. Teste de regressão network.cjs atualizado, não executado integralmente nesta sessão. Não testados negociação ICE, tráfego real, partidas cooperativas completas, NAT/TURN, FPS ou implantação Pages.
+- Painel estimado: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 72%, local 80%, desempenho 75%, GameForge 25%, interface 85%. Média simples dos 13 indicadores comparáveis: 79% arredondada. Estimativas de cobertura, não qualidade medida.
