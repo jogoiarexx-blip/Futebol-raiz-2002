@@ -1,7 +1,7 @@
 'use strict';
 // Futebol Raiz 2002 — src/game/ai.js
-function interceptTime(p){let best=Infinity;for(let t of [0,.22,.46,.75,1.1]){let pt=predictBall(t);let d=dist(p,pt);if(pt.y<2.6)best=Math.min(best,t+Math.max(0,d-.8)/(6.5+(p.rating?.speed??70)*.02))}return best}
-function chooseChaser(t){let best,bestD=Infinity;let owner=byId(ball.owner);for(let p of players){if(p.sent||p.t!==t||p.role==='GOL')continue;let d=owner?dist(p,ball):interceptTime(p)*8;if(d<bestD){bestD=d;best=p}}return best?.id}
+function interceptTime(p,trajectory=null){let best=Infinity;for(let {t,pt} of trajectory||[0,.22,.46,.75,1.1].map(t=>({t,pt:predictBall(t)}))){let d=dist(p,pt);if(pt.y<2.6)best=Math.min(best,t+Math.max(0,d-.8)/(6.5+(p.rating?.speed??70)*.02))}return best}
+function chooseChaser(t,trajectory=null){let best,bestD=Infinity;let owner=byId(ball.owner);for(let p of players){if(p.sent||p.t!==t||p.role==='GOL')continue;let d=owner?dist(p,ball):interceptTime(p,trajectory)*8;if(d<bestD){bestD=d;best=p}}return best?.id}
 
 function ai(p,dt,owner,chasers){let s=side(p.t),difficulty=settings.difficulty,speed=p.t===1?5.0+difficulty*.55:5.4,poss=owner?.t===p.t,enemy=owner&&owner.t!==p.t;
 if(p.role==='GOL'){let gx=-s*49.5,gz=clamp(ball.z*.19,-3.3,3.3);if(owner?.id===p.id){move(p,0,0,0,dt);if(p.cd<=0&&p.t===1)pass(p);return}
