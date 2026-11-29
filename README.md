@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.15
+# Futebol Raiz 2002 — V0.16
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -153,3 +153,13 @@ Sintaxe dos arquivos alterados; testes de lógica com DOM simulado: campo molhad
 
 ### Validação
 Estrutura GLB gerada e inspecionada: cabeçalhos, chunks, alinhamento, buffers, índices, pesos de skin, quaternions, juntas e clipes. Prévia de pênalti testada em 80 quadros com API gráfica simulada, restauração das referências, tempo, seleção, placar e histórico; alternativa 2D exercitada. Sintaxe de scripts alterados conferida. Adicionado `node tests/player-glb.cjs` e atualizado smoke test (arquivos não executados em Node nesta sessão). Não confirmado GLTFLoader/WebGL real, aparência final, download em celular, FPS ou implantação Pages. A próxima prioridade é testar em navegador e corrigir regressões antes de aumentar conteúdo.
+
+## V0.16 — Jogabilidade clássica inspirada no PS1
+- `src/game/classic.js`: perfil clássico padrão, selecionável no menu (perfil anterior disponível); resposta à aceleração, frenagem e giro mais rápida, velocidade de condução ajustada e carga de chute mais curta.
+- Passes rasteiros com velocidade calculada conforme distância e atrito, direção de passe mais decisiva, antecipação do deslocamento de quem recebe, travamento inicial reduzido. A previsão da bola considera o clima.
+- Troca de jogador por previsão de interceptação; troca automática para recebedor e bola livre, com intervalo e limiar para evitar troca contínua. Direcional manual tem prioridade sobre assistência de recepção.
+- Buffer de 550 ms para comandos de passe, profundidade, cruzamento e finalização antes de receber. J/ botão de passe mantido sem posse: pressão assistida; soltar interrompe a pressão. Proteção, fintas, tabelinha e estratégias anteriores preservadas.
+- IA: pontas mantêm largura, meias oferecem linhas de passe e zagueiros mantêm cobertura. Controles de teclado não interceptam texto de formulários.
+- Multiplayer local e P2P recebem as mesmas mecânicas; protocolo 16 transmite perfil e pressão do visitante. Ambos os dispositivos precisam atualizar.
+- Teste simulado: velocidade inicial no primeiro passo de 1/60 s aumentou de 0,967 para 1,635 m/s, mantendo o mesmo atleta e comando; não representa redução medida de latência de entrada. Validados buffer de chute de primeira, escolha do recebedor, troca automática, prioridade manual, pressão, P2, 60 s de simulação e promoção da carreira.
+- Não foi feita comparação direta com execução do Winning Eleven PS1 ou incorporado código de recomp. Não medidos FPS, latência real, WebRTC, WebGL, sensação dos controles em dispositivo real ou implantação Pages. Chaves de salvamento preservadas.
