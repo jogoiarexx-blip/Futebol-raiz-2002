@@ -1,0 +1,16 @@
+// Run: node tests/shot-reception.cjs
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const paths=[...html.matchAll(/<script src="\.\/([^"]+)" defer><\/script>/g)].map(m=>m[1]).filter(p=>p!=='src/main.js');
+const elements=new Map(),store=new Map(),fake=()=>({getContext:()=>({setTransform(){}}),style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},firstElementChild:{style:{}},querySelectorAll:()=>[],setAttribute(){},prepend(){}});
+const context=vm.createContext({document:{getElementById(id){if(!elements.has(id))elements.set(id,fake());return elements.get(id)},querySelectorAll:()=>[],body:fake(),createElement:fake},innerWidth:1280,innerHeight:720,devicePixelRatio:1,navigator:{maxTouchPoints:0},matchMedia:()=>({matches:false}),addEventListener(){},performance:{now:()=>10000},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},console});
+for(let p of paths)vm.runInContext(fs.readFileSync(path.join(root,p),'utf8'),context,{filename:p});
+const result=vm.runInContext(`(function(){
+function check(v,m){if(!v)throw Error(m)}
+settings.sound=false;settings.presentation=false;settings.minutes=10;settings.gameplay=1;mode='friendly';startMatch();seed=7521;
+let rec=kickoff.receiver;queued.push('j');physics(1/60);let received=false;for(let i=0;i<90;i++){physics(1/60);if(ball.owner===rec){received=true;break}}check(received,'kickoff');for(let i=0;i<7200;i++){if(kickoff&&humanTeam(kickoff.t)&&phase==='play')queued.push('j');if(deadBall&&humanTeam(deadBall.t)&&phase==='play')queued.push('j');physics(1/60);check(Number.isFinite(ball.x)&&Number.isFinite(ball.y)&&players.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)),'finite')}
+startMatch();kickoff=null;let p=players[9],q=players[8];p.x=34;p.z=4;p.fx=1;p.fz=0;p.stamina=100;
+for(let style of ['k','r','f'])for(let aim of [-2.5,0,2.5]){ball={x:34.6,z:4,y:.22,owner:p.id,last:0,vx:0,vz:0,vy:0};let plan=shotTrajectory(p,.65,style,aim),dx=plan.x-ball.x,dz=plan.z-ball.z,d=Math.hypot(dx,dz),b={...ball,vx:dx/d*plan.speed,vz:dz/d*plan.speed,vy:plan.lift,curve:plan.curve},prev={...b};for(let i=0;i<240&&b.x<52.72;i++){prev={...b};stepFreeBall(b,1/60)}check(b.x>=52.72,'reach');let f=(52.72-prev.x)/(b.x-prev.x),z=prev.z+(b.z-prev.z)*f,y=prev.y+(b.y-prev.y)*f;check(Math.abs(z-aim)<.35&&y<2.22&&y>=.22,'shot')}
+p.x=p.z=0;ball={x:0,z:0,y:.22,owner:p.id,last:0,vx:0,vz:0,vy:0};q.x=12;q.z=3;q.vx=5;q.vz=2;let target=throughTarget(q,1);check(target.x>q.x+2&&target.z>q.z,'lead');selected=p.id;stick={x:1,z:.25};pass(p,true,false,q.id);check(ball.receiver===q.id,'receiver');let pt=receiveTarget(q),rx=q.x-pt.x,rz=q.z-pt.z,n=Math.hypot(rx,rz)||1;let override=classicAssist(q,rx/n,rz/n,false,false);check(Math.abs(override[0]-rx/n)<1e-9&&Math.abs(override[1]-rz/n)<1e-9,'override');
+q.vx=6;q.vz=0;q.x=10;q.z=0;ball={x:9.5,z:0,y:.22,owner:-1,last:0,receiver:q.id,vx:17,vz:0,vy:0,lock:0};trapBall(q);check(ball.owner===q.id&&ball.vx===q.vx&&q.vx===6,'moving reception');return true
+})()`,context);assert.equal(result,true);console.log('PASS: shot trajectories, through passes, manual override and running reception.');
