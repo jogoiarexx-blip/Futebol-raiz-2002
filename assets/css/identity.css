@@ -28,3 +28,38 @@
 @media(max-width:720px){.hubLayout{grid-template-columns:1fr;gap:12px}.hubSide{position:static;order:-1;padding:10px}.hubHeader{margin-bottom:12px;padding-bottom:10px}.hubEdition small{display:none}.teamTile{min-height:112px;padding:8px 5px;gap:3px}.clubCrest.large{width:46px;height:46px}.hubNav{grid-template-columns:1fr 1fr;gap:8px}.hubGroup .mode{font-size:12px;padding:7px;grid-template-columns:18px minmax(0,1fr);gap:5px}.hubGroup .mode small{font-size:10px}.hubArrow{display:none}.clubResults{grid-template-columns:1fr}.clubPicker{padding:10px}.hubEdition b{font-size:9px}}
 body.mobile #score{height:32px;top:11px}body.mobile #score .club,body.mobile #score .goals{padding:4px 7px}body.mobile .scoreCrest .clubCrest{width:20px;height:20px}body.mobile #clock{top:46px}body.mobile #broadcastMode{font-size:7px}
 @media(prefers-reduced-motion:reduce){#mainHub,.championBanner{animation:none}}
+
+/* Menu Premium — original FR2002 visual identity. */
+#screen:has(#mainHub){background:linear-gradient(90deg,#030b21f7,#091b3ad9 52%,#0c285175),linear-gradient(0deg,#0a3524a8,transparent 55%),radial-gradient(ellipse at 85% 8%,#b5d5ff9c,transparent 35%);padding:clamp(8px,2vw,28px)}
+#panel:has(#mainHub){width:min(1250px,100%);padding:6px 12px 14px;scrollbar-color:#6887c3 #081731}
+#mainHub{isolation:isolate;--gold:#ffe037}
+.hubHeader{position:relative;align-items:center;border-bottom:2px solid #91adf65c;margin-bottom:14px;padding:0 0 12px}
+.raizBrand{position:relative;padding-top:36px;max-width:100%}
+.raizFire{position:absolute;top:-10px;right:3%;width:clamp(120px,20vw,230px);pointer-events:none;overflow:visible;filter:drop-shadow(0 0 8px #ff741f80)}
+.raizBrand .eyebrow{color:#e7ecf4;letter-spacing:.2em;font-size:clamp(8px,1.1vw,11px);margin:8px 0 0;text-align:center}
+#mainHub #brand{position:relative;font-size:clamp(29px,5.5vw,68px);letter-spacing:-.065em;line-height:.84;color:#f5faff;text-shadow:0 2px #869bbb,0 5px #020717,0 8px 12px #000;white-space:nowrap;margin:0}
+#mainHub #brand em{color:#e5efff}
+#mainHub #brand small{color:var(--gold);font-style:italic;font-size:.85em;letter-spacing:-.06em;margin:5px 0 0;text-align:center;text-shadow:0 3px #9c6300,0 5px #050918}
+.hubEdition{border-color:var(--gold);color:#fff}
+.hubLayout{grid-template-columns:minmax(250px,1fr) minmax(270px,1.12fr);gap:clamp(18px,4vw,60px)}
+.hubNav.raizNav{display:flex;flex-direction:column;gap:5px}
+.raizNav .mode,.raizNav summary{display:grid;grid-template-columns:32px minmax(0,1fr) 18px;align-items:center;gap:10px;min-height:44px;width:100%;margin:0;padding:8px 18px 8px 12px;text-align:left;color:#f5f7ff;background:linear-gradient(180deg,#24467b,#0e2350 48%,#061631);border:1px solid #7897d5;border-left:4px solid #8aa6e1;border-radius:5px 16px 5px 12px;box-shadow:inset 0 1px #d0e0ff3b,0 3px 6px #0004;cursor:pointer;font:italic 900 clamp(13px,1.9vw,21px)/1.1 Arial,Helvetica,sans-serif;text-transform:uppercase}
+.raizNav summary{list-style:none}.raizNav summary::-webkit-details-marker{display:none}
+.raizNav .mode:hover,.raizNav .mode.active,.raizNav .mode:focus-visible,.raizNav summary:hover,.raizNav summary:focus-visible,.raizNav details[open]>summary,.raizNav summary.active{color:#061927;background:linear-gradient(105deg,#d9ef38,#ffe33c 55%,#e7b715);border-color:#fff58c;border-left-color:#73d941;box-shadow:inset 0 1px #fff9ac,0 0 10px #d4ec3960}
+.raizNav .hubArrow{color:inherit;text-align:right;display:block}
+.raizIcon{width:26px;height:26px;display:grid;place-items:center;border-right:1px solid currentColor;padding-right:5px;font-style:normal;font-size:20px;line-height:1}
+.raizIcon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.raizSub{display:grid;gap:4px;padding:5px 0 4px 22px}.raizSub .mode{font-size:12px;min-height:38px;grid-template-columns:22px 1fr 12px}.raizSub .raizIcon svg{width:17px;height:17px}
+.hubSide{position:static;background:linear-gradient(145deg,#0c2049f5,#06142bf5);border:1px solid #7c9fda;border-top:3px solid #a6c2fc;border-radius:10px 24px 10px 18px;box-shadow:0 8px 24px #0006;padding:clamp(12px,2vw,22px)}
+.raizPreviewTitle{margin:0 0 12px;font-size:clamp(21px,3vw,36px);font-style:italic;font-weight:1000;color:#f0f5ff;line-height:1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #7e9bd577;padding-bottom:12px}
+.raizPreviewTitle:after{content:"";width:42px;height:15px;background:repeating-linear-gradient(110deg,#eed032 0 8px,transparent 8px 12px);transform:skewX(-12deg)}
+.hubMatchLabel{color:#b7c8e6}.hubMatchLabel span{color:#ffe030}
+.teamTile{background:radial-gradient(ellipse at 50% 0%,#4165a66b,transparent 75%),linear-gradient(155deg,#142c5b,#071832);border-color:#617fb5;min-height:150px}.teamTile:hover{border-color:#ffe030}.teamChange{color:#ffe030}
+.raizTagline{font-size:clamp(14px,2vw,21px);font-style:italic;font-weight:900;text-transform:uppercase;color:#ffe030;margin:14px 0 3px;border-left:4px solid #2eb455;padding-left:9px}
+.raizDesc{font-size:12px;color:#d5e3fc;margin:0 0 8px;padding-left:13px}
+.hubSide .primary{background:linear-gradient(110deg,#d2e83b,#ffe13b,#edb921);color:#081526;border:1px solid #fff18a}.hubSide .secondary{background:#142e5c;border-color:#526c9c}.hubSide select{background:#0a1c3c;border-color:#526f9e}
+.raizFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding:9px 14px;border:1px solid #6686be;border-bottom:2px solid #e8c82e;border-radius:6px 14px;background:linear-gradient(90deg,#091a42,#11295b);font-size:11px;color:#e6efff;flex-wrap:wrap}.raizFooter b{font-style:italic;color:#ffe030}
+#mainHub .meta{color:#a5bbda}
+@media(max-width:720px){#panel:has(#mainHub){padding:3px 5px 10px}.hubHeader{padding-bottom:8px;margin-bottom:10px}.raizBrand{padding-top:29px}.raizFire{top:-8px;right:0;width:112px}.hubLayout{grid-template-columns:1fr;gap:12px}.hubSide{order:0}.raizNav .mode,.raizNav summary{min-height:42px;font-size:14px}.teamTile{min-height:112px}.hubEdition{padding:4px 6px}.raizFooter{margin-top:10px;font-size:10px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:650px){.hubLayout{grid-template-columns:1fr 1fr;gap:18px}.hubSide{order:0}.raizNav .mode,.raizNav summary{min-height:32px;padding-block:4px;font-size:13px}.raizIcon{height:20px}.raizIcon svg{width:17px;height:17px}.raizBrand{padding-top:20px}.raizFire{width:110px;top:-9px}.hubHeader{margin-bottom:7px}.teamTile{min-height:90px}.raizPreviewTitle{font-size:20px}.raizFooter{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.raizNav .mode{transition:none}}
