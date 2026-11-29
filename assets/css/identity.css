@@ -209,3 +209,5 @@ body.mobile.localVersus #radar{bottom:8px;width:90px}
 #commentary[data-kind="goal"],#commentary[data-kind="champion"]{border-left-color:#53d66e;color:#ffe873}
 #commentary[data-kind="yellow"]{border-left-color:#ffe03c}#commentary[data-kind="red"]{border-left-color:#f35b56}
 body.mobile #commentary{max-width:66%;padding:6px 9px;font-size:11px}
+
+#commentary[data-role="analyst"]{border-left-color:#8fbcff;background:#112d50ef;color:#e6f2ff;font-weight:600}
