@@ -5,14 +5,14 @@ function initialDivs(){return [domesticIds.slice(0,20),domesticIds.slice(20,40),
 function validLeague(l){if(!l||l.version!==6||!Array.isArray(l.divs)||l.divs.length!==4)return false;let ids=l.divs.flatMap(d=>d.ids||[]);return ids.length===104&&new Set(ids).size===104&&ids.every(i=>Number.isInteger(i)&&i>=0&&i<104)&&ids.includes(l.home)&&l.divs.every((d,i)=>d.ids.length===(i===3?44:20)&&d.rounds?.length===(i===3?43:38)&&d.table?.length===d.ids.length)&&Number.isInteger(l.round)&&l.round>=0&&l.round<=leagueLimit(l)}
 function promotedDivs(){let t=league.divs.map(d=>sortTable(d.table).map(r=>r.i));return t.map((a,i)=>[...a.slice(i?4:0,i===3?a.length:a.length-4),...(i?t[i-1].slice(-4):[]),...(i<3?t[i+1].slice(0,4):[])])}
 
-function fixtures(ids){let a=[...ids],out=[];for(let r=0;r<a.length-1;r++){out.push(Array.from({length:a.length/2},(_,i)=>r%2?[a[a.length-1-i],a[i]]:[a[i],a[a.length-1-i]]));a.splice(1,0,a.pop())}return out.concat(out.map(row=>row.map(([a,b])=>[b,a])))}
-function blankTable(ids){return ids.map(i=>({i,p:0,j:0,v:0,e:0,d:0,gp:0,gc:0}))}
-function sortTable(t){return [...t].sort((a,b)=>b.p-a.p||b.v-a.v||(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp||a.i-b.i)}
+function fixtures(ids){return GameForgeFootball.fixtures(ids)}
+function blankTable(ids){return GameForgeFootball.blankTable(ids)}
+function sortTable(t){return GameForgeFootball.sortTable(t)}
 function loadLeague(){let l=read(seasonKey,null);return validLeague(l)?l:null}
 function saveLeague(){if(mode!=='career')write(seasonKey,league)}
 function newLeague(ids=null,year=1){let ds=ids||initialDivs();league={version:6,home:settings.home,round:0,year,divs:ds.map((ids,i)=>({ids,rounds:i===3?fixtures(ids).slice(0,43):fixtures(ids),table:blankTable(ids)}))};saveLeague()}
 function resultFor(a,b){let g=(x,y)=>{let rate=clamp(1.25+(clubs[x][4]-clubs[y][4])*.055,.4,2.8),n=0,p=1;do{n++;p*=rnd()}while(p>Math.exp(-rate));return n-1};return [g(a,b),g(b,a)]}
-function addResult(a,b,x,y,table){for(let [i,f,c] of [[a,x,y],[b,y,x]]){let p=table.find(r=>r.i===i);p.j++;p.gp+=f;p.gc+=c;if(f>c){p.v++;p.p+=3}else if(f===c){p.e++;p.p++}else p.d++}}
+function addResult(a,b,x,y,table){return GameForgeFootball.addResult(a,b,x,y,table)}
 function completeLeagueRound(result=score){if(!league||league.round>=leagueLimit())return;let r0=league.round;for(let d of league.divs)for(let [a,b] of d.rounds[r0]||[]){let r=a===league.home?result:b===league.home?[result[1],result[0]]:resultFor(a,b);addResult(a,b,...r,d.table)}league.round++;if(league.round===leagueLimit())for(let d of league.divs)for(let r=league.round;r<d.rounds.length;r++)for(let [a,b] of d.rounds[r])addResult(a,b,...resultFor(a,b),d.table);saveLeague()}
 function nextSeason(){settings.home=league.home;newLeague(promotedDivs(),league.year+1);leagueScreen()}
 let leagueTab=null;
