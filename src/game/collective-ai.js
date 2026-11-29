@@ -7,7 +7,8 @@ const collectiveProfiles=[
  {name:'Jogo pelas pontas',width:1.19,depth:1,press:1,vertical:.5,mark:'zona'},
  {name:'Bloco compacto',width:.84,depth:-6,press:.85,vertical:.3,mark:'individual'}];
 const collective={next:0,lastOwner:-1,transition:[0,0],teams:[null,null],targets:new Map(),subs:[[],[]],nextSub:[0,0],subCount:[0,0]};
-function teamProfile(t){let c=t?settings.away:settings.home;return collectiveProfiles[((c*7+3)%collectiveProfiles.length+collectiveProfiles.length)%collectiveProfiles.length]}
+const valeTacticalProfile={name:'Pressão coordenada e transição rápida',width:.94,depth:1,press:1.15,vertical:.76,mark:'zona'};
+function teamProfile(t){let c=t?settings.away:settings.home;if(c===valeClubId)return valeTacticalProfile;return collectiveProfiles[((c*7+3)%collectiveProfiles.length+collectiveProfiles.length)%collectiveProfiles.length]}
 function resetCollective(){collective.next=0;collective.lastOwner=-1;collective.transition=[0,0];collective.teams=[null,null];collective.targets.clear();collective.subs=[[],[]];collective.nextSub=[0,0];collective.subCount=[0,0]}
 function isHumanAthlete(p){return p.id===selected||secondHuman()&&p.id===second.id}
 function cpuTeam(t){return !humanTeam(t)&&mode!=='training'}
