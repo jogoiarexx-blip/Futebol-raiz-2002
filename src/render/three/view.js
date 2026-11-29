@@ -17,7 +17,7 @@ async function initThree(){
   let scene=new T.Scene();scene.background=new T.Color(0x88b6c3);scene.fog=new T.Fog(0x88b6c3,85,180);
   let camera=new T.PerspectiveCamera(43,Math.max(1,W)/Math.max(1,H),.5,210);
   let sky=new T.HemisphereLight(0xf1f5ff,0x617f4a,1.65),sun=new T.DirectionalLight(0xfff0cc,1.65);sun.position.set(-30,55,20);scene.add(sky,sun);
-  Object.assign(threeView,{scene,camera,sky,sun,stage:buildThreeStadium(T,scene),actors:buildThreeActors(T,scene),status:'ready',quality:-1,width:0,height:0,night:null,lightKey:null});
+  Object.assign(threeView,{scene,camera,sky,sun,stage:buildThreeStadium(T,scene),actors:buildThreeActors(T,scene),award:buildAward(T,scene),status:'ready',quality:-1,width:0,height:0,night:null,lightKey:null});
  }catch(err){failThree(err)}
 }
 function drawThree(dt){
@@ -25,17 +25,18 @@ function drawThree(dt){
  const quality=presentationQuality(),scale=performanceScale();if(quality&&raizModels.status==='idle')initRaizModels();if(v.width!==W||v.height!==H||v.quality!==quality||v.scale!==scale){
   v.width=W;v.height=H;v.quality=quality;v.scale=scale;r.setPixelRatio(Math.max(.45,Math.min(devicePixelRatio||1,quality?1.25:.85)*scale));r.setSize(Math.max(1,W),Math.max(1,H),false);v.camera.aspect=Math.max(1,W)/Math.max(1,H);v.camera.updateProjectionMatrix();v.stage.detail.visible=!!quality;
  }
- let lightKey=String(settings.night)+':'+matchWeather();if(v.lightKey!==lightKey){v.lightKey=lightKey;let wet=matchWeather()===1;let color=settings.night?0x142338:wet?0x8499a3:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.25:wet?1.75:1.65;v.sun.intensity=settings.night?1.2:wet?.85:1.65;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
+ let lightKey=String(settings.night)+':'+matchWeather();if(v.lightKey!==lightKey){v.lightKey=lightKey;let wet=matchWeather()===1;let color=settings.night?0x142338:wet?0x8499a3:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.25:wet?1.75:1.65;v.sun.intensity=settings.night?1.2:wet?.85:1.65;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc);for(let lamp of v.stage.lamps){lamp.material.emissive?.set(settings.night?0xdcecff:0x000000);lamp.material.emissiveIntensity=settings.night?.65:0}}
+ if(phase==='ceremony'){v.stage.update();if(drawAwardThree(v,dt)){canvas.style.visibility='hidden';r.domElement.style.display='block';return true}}
  if(phase==='shootout'&&drawPenaltyThree(dt)){showCanvasRenderer();return true}
- const focus=sharedFocus();camX+=(clamp((focus.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((focus.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
- const presets=[classicMode()?[29,52,43]:[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=(W<H?1.45:1)*smoothSharedZoom(focus.zoom,dt);
+ const replay=replayCamera(),focus=replay||sharedFocus();camX+=(clamp((focus.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((focus.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
+ if(replay){camX=replay.x;camZ=replay.z}const presets=[classicMode()?[29,52,43]:[36,48,44],[24,34,43],[60,55,45]],p=replay?[replay.height,replay.depth,replay.fov]:presets[settings.camera]||presets[0],portrait=(W<H?1.45:1)*smoothSharedZoom(focus.zoom,dt);
  if(v.camera.fov!==p[2]){v.camera.fov=p[2];v.camera.updateProjectionMatrix()}v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);
  if(phase==='play'){let tx=clamp(ball.x-5,-45,45),tz=clamp(ball.z+(ball.z>0?-10:10),-25,25);move(referee,(tx-referee.x)*.3,(tz-referee.z)*.3,5,dt)}
  v.stage.update();v.actors.update(dt);r.render(v.scene,v.camera);drawRadar();
  canvas.style.visibility='hidden';r.domElement.style.display='block';return true;
 }
 function renderFrame(dt){
- if(rendererMode()===0||phase==='menu'){showCanvasRenderer();render(dt);if(phase==='shootout')paintPenaltyPreview(penaltySceneState(dt));return}
+ if(rendererMode()===0||phase==='menu'){showCanvasRenderer();if(phase==='ceremony'){drawAwardCanvas(dt);return}render(dt);if(phase==='shootout')paintPenaltyPreview(penaltySceneState(dt));return}
  if(threeView.status==='idle')initThree();
  if(threeView.status==='ready'){try{if(drawThree(dt))return}catch(err){failThree(err)}}
  showCanvasRenderer();render(dt);if(phase==='shootout')paintPenaltyPreview(penaltySceneState(dt));
