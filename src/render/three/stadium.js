@@ -25,11 +25,11 @@ function buildThreeStadium(T,scene){
  for(let i=0;i<13;i++)ads.push([(i-6)*10,.85,s*37.5,9.6,1.7,.24]);
  }
  batch(seats,0x707e77);const support=batch(rail,0x52636a),canopy=batch(roof,0x849a9e);batch(ads.filter((_,i)=>i%2),0xf1ce46);batch(ads.filter((_,i)=>!(i%2)),0x174b3d);
- const detail=new T.Group();scene.add(detail);for(let i=0;i<5;i++){let m=batch(crowd[i],[0xe8e5d1,0x1c5d49,0xa9423c,0xceb04e,0x465f96][i]);if(m)detail.add(m)}
+ const detail=new T.Group();scene.add(detail);const banners=new T.Group();scene.add(banners);const bannerMaterial=new T.MeshLambertMaterial({color:0xffffff});const flags=[];for(let side of [-1,1])for(let i=0;i<9;i++){let flag=box((i-4)*13,7.1,side*49,9,1.15,.12,0xffffff);flag.material=bannerMaterial;banners.add(flag);flags.push(flag)}const tunnels=[];for(let side of [-1,1]){let t=box(0,1.8,side*41,5,3.6,3,0x25312c);tunnels.push(t)}for(let i=0;i<5;i++){let m=batch(crowd[i],[0xe8e5d1,0x1c5d49,0xa9423c,0xceb04e,0x465f96][i]);if(m)detail.add(m)}
  const lamps=[];for(let x of [-64,64])for(let z of [-47,47]){box(x,8,z,.45,16,.45,0x677982);lamps.push(box(x,16,z,4,1.4,.5,0xf3eee0))}
  for(let x of [-52.5,52.5])for(let z of [-34,34]){box(x,.8,z,.07,1.6,.07,0xf4f4df);box(x+.23,.0+1.42,z,.45,.33,.055,0xf1cf42)}
  const ends=new T.Group();scene.add(ends);for(let s of [-1,1]){let a=[];for(let row=0;row<6;row++)a.push([s*(59+row*1.35),.65+row*.8,0,1.4,.9,72]);ends.add(batch(a,0x687b70))}
- let lastStyle=-1,lastQuality=-1,netActive=false;function update(){let style=settings.home%3;if(style!==lastStyle){lastStyle=style;canopy.visible=support.visible=style!==0;ends.visible=style===2&&!!presentationQuality()}
+ let lastClub=-1,lastStyle=-1,lastQuality=-1,netActive=false;function update(){if(lastClub!==settings.home){lastClub=settings.home;bannerMaterial.color.set(club(0)[2]);}banners.visible=!!presentationQuality();let style=settings.home%3;if(style!==lastStyle){lastStyle=style;canopy.visible=support.visible=style!==0;tunnels.forEach(t=>t.visible=style!==0);ends.visible=style===2&&!!presentationQuality()}
  if(lastQuality!==presentationQuality()){lastQuality=presentationQuality();ends.visible=style===2&&!!lastQuality;for(let m of stripes){m.material.map=lastQuality?pitchTexture:null;m.material.needsUpdate=true}}
  let g=goalReplay.goal,age=g?simTime-g.t:99,active=!!g&&age>=0&&age<1.1;if(!active&&!netActive)return;netActive=active;
  for(let n of nets){let arr=n.geometry.attributes.position.array;for(let i=0;i<arr.length;i+=3){let x=n.base[i],y=n.base[i+1],z=n.base[i+2],push=active&&Math.sign(g.x)===n.s?Math.sin(age*17)*Math.exp(-age*4.3)*.60*Math.exp(-((z-g.z)**2+(y-g.y)**2)/3)*clamp((Math.abs(x)-52.5)/2.2,0,1):0;arr[i]=x+n.s*push;arr[i+1]=y;arr[i+2]=z}n.geometry.attributes.position.needsUpdate=true}
