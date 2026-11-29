@@ -21,13 +21,13 @@ async function initThree(){
 }
 function drawThree(dt){
  const v=threeView,r=v.renderer;if(v.status!=='ready'||!r)return false;
- if(v.width!==W||v.height!==H||v.quality!==settings.quality){
-  v.width=W;v.height=H;v.quality=settings.quality;r.setPixelRatio(Math.min(devicePixelRatio||1,settings.quality?1.25:.8));r.setSize(Math.max(1,W),Math.max(1,H),false);v.camera.aspect=Math.max(1,W)/Math.max(1,H);v.camera.updateProjectionMatrix();v.stage.detail.visible=!!settings.quality;
+ const quality=presentationQuality(),scale=performanceScale();if(v.width!==W||v.height!==H||v.quality!==quality||v.scale!==scale){
+  v.width=W;v.height=H;v.quality=quality;v.scale=scale;r.setPixelRatio(Math.max(.45,Math.min(devicePixelRatio||1,quality?1.25:.85)*scale));r.setSize(Math.max(1,W),Math.max(1,H),false);v.camera.aspect=Math.max(1,W)/Math.max(1,H);v.camera.updateProjectionMatrix();v.stage.detail.visible=!!quality;
  }
  if(v.night!==settings.night){v.night=settings.night;let color=settings.night?0x142338:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.12:2;v.sun.intensity=settings.night?1.0:1.45;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
- camX+=(clamp(ball.x*.75,-35,35)-camX)*Math.min(1,dt*4);camZ+=(clamp(ball.z*.53,-17,17)-camZ)*Math.min(1,dt*3);
+ camX+=(clamp((ball.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((ball.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
  const presets=[[36,48,44],[24,34,43],[60,55,45]],p=presets[settings.camera]||presets[0],portrait=W<H?1.45:1;
- v.camera.fov=p[2];v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);v.camera.updateProjectionMatrix();
+ if(v.camera.fov!==p[2]){v.camera.fov=p[2];v.camera.updateProjectionMatrix()}v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);
  if(phase==='play'){let tx=clamp(ball.x-5,-45,45),tz=clamp(ball.z+(ball.z>0?-10:10),-25,25);move(referee,(tx-referee.x)*.3,(tz-referee.z)*.3,5,dt)}
  v.stage.update();v.actors.update(dt);r.render(v.scene,v.camera);drawRadar();
  canvas.style.visibility='hidden';r.domElement.style.display='block';return true;
