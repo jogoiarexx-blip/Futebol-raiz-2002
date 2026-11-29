@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.10
+# Futebol Raiz 2002 — V0.11
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -98,3 +98,13 @@ Validação: sintaxe dos arquivos alterados e teste com API Three.js e Canvas si
 - Não inclui gravação humana de narrador/torcida, entrada em campo animada, cerimônia 3D com troféu nem novos modelos GLB.
 
 Validação nesta sessão: sintaxe, testes JavaScript com DOM simulado (22 atletas, apresentação automática, desativação de apresentação, 60 segundos simulados, trave, gol, legenda, preferência de áudio e promoção da Série D), testes com Web Audio e Speech Synthesis simulados (mixer, reação da torcida, prioridade, voz pt-BR e mudo). O som real, animações WebGL, FPS, reprodução de voz em celulares e implantação Pages não foram validados. O arquivo smoke.cjs foi atualizado, mas não executado com Node nesta sessão.
+
+## V0.11 — Multiplayer experimental
+- `src/network/peer.js`: WebRTC DataChannel, oferta/resposta SDP manual, STUN público, anfitrião autoritativo, snapshots a ~15 Hz, inputs do convidado a ~20 Hz, interpolação com atraso de 95 ms, RTT, validação de dados e limite de buffer para snapshots.
+- `src/input/second-player.js`: segundo jogador, controle do visitante, ações, seleção, chutes carregados e segundo gamepad no modo local. Marcador azul para P2 no anfitrião/local.
+- `src/ui/multiplayer.js`: lobby, código de convite, resposta, revanche e histórico local das últimas 30 partidas finalizadas. Sem conta ou ranking global.
+- No menu Multiplayer: P1 escolhe os clubes e gera convite; P2 cola o convite e gera resposta; P1 cola a resposta e inicia quando conectado. Compartilhe o código em privado, pois pode incluir informações de rede.
+- GitHub Pages não exige servidor de simulação. A sinalização é manual (não são salas por código curto), e não existe serviço TURN configurado. Conexões por CGNAT ou NAT restritivo podem falhar. A rede congelada pode retornar se a mesma conexão WebRTC se recuperar; conexão fechada exige novo convite. Não há reconexão automática com novo peer nem migração de anfitrião.
+- No online, apenas P1 simula regras, gols e relógio; P2 renderiza snapshots. Replay e apresentação pré-jogo desativados online. A pausa online abre um menu local e não pausa o adversário.
+- Multiplayer local requer dois gamepads reconhecidos pelo navegador. Os campeonatos, Liga Master e saves continuam separados das partidas online.
+- Testes nesta sessão: sintaxe dos módulos alterados, 60 segundos offline, movimento e chute local do P2, comandos remotos, validação, autoridade do host, snapshots, interpolação, congelamento e recuperação de estado lógico, histórico sem duplicatas e promoção da carreira, com DOM/transporte simulados. Foram adicionados `node tests/network.cjs` e atualização de `node tests/smoke.cjs`. Não houve execução real de WebRTC, negociação ICE, gamepads físicos, benchmark de rede ou confirmação do deploy Pages.
