@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.21
+# Futebol Raiz 2002 — V0.22
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -204,3 +204,11 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Save v6 mantido: campos adicionados sob life.version=1, migração ao carregar sem redefinir finanças, competições ou elenco. Dados de histórico anteriores à migração não são reconstruídos.
 - Validação JS com código real dos módulos de carreira/liga e DOM/armazenamento simulados: criação, renovação sem encurtamento de contrato, lesão e escalação substituta, recuperação, entrosamento, proposta, empréstimo, temporada completa com promoção D→C, retorno do emprestado, aposentadoria, elenco de 18 UIDs distintos, persistência e migração. Sintaxe dos arquivos modificados validada. Não houve teste de interface em navegador real, partida gráfica ou implantação Pages.
 - Painel estimado V0.21: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 65%, P2P 55%, local 80%, desempenho 75%, GameForge 25%. Média simples arredondada: 77%. Não é medição de qualidade nem garantia de conclusão.
+
+## V0.22 — Identidade e apresentação
+- `src/ui/identity.js` e `assets/css/identity.css`: central responsiva de 12 modos em quatro grupos, confronto prévio, configurações recolhíveis, busca por nome/sigla e filtro de divisão; 104 clubes domésticos como mandante e 167 como visitante, como antes. Escudos SVG procedurais próprios, não oficiais, com as cores editáveis dos clubes.
+- Placar televisivo com escudos e identificação de competição, cartões de atleta refinados, apresentação de escalações com prancheta e lista dos onze titulares, sete segundos e botão para entrar em campo. Preserva apresentação opcional e reduz animações conforme preferência do sistema.
+- Relatório pós-jogo com barras comparativas de posse, finalizações, passes tentados, gols e estado disciplinar final. Não mede precisão de passes, xG ou total histórico de cartões de substituídos.
+- Galeria de troféus com cartões vetoriais, histórico e faixa animada de campeão. Não inclui cerimônia 3D de levantamento de troféu. Não altera física, competições, protocolo de rede ou chaves de save.
+- Validação: sintaxe dos arquivos JS modificados, teste de geração de markup e ações com DOM simulado, 12 modos, 167 clubes, busca, filtro Série A, alteração de equipe, início, prancheta de 11 jogadores, estatísticas, troféus e escudos. Smoke test atualizado, não executado integralmente. Sem teste visual em navegador real, gamepads físicos, FPS ou confirmação do deploy Pages.
+- Painel estimado: motor 90%, gráficos 78%, animações 84%, jogabilidade 90%, arbitragem 83%, IA 88%, campeonatos 90%, Liga Master 92%, narração 65%, P2P 55%, local 80%, desempenho 75%, GameForge 25%. Interface/apresentação, novo indicador separado: 85%. Média simples dos 13 indicadores anteriores continua arredondada a 77%. Estimativas de cobertura, não medições.
