@@ -7,7 +7,7 @@ function athleteTraits(a){let h=2166136261;for(let c of String(a.uid||a.name||a.
 function traits(p){return p.traits||(p.traits=athleteTraits(p.rating||p))}
 function kickFoot(p,x,z){let dx=x-p.x,dz=z-p.z,sideways=p.fx*dz-p.fz*dx;return Math.abs(sideways)<.8?traits(p).foot:sideways>0?1:-1}
 function footSkill(p,x,z){return kickFoot(p,x,z)===traits(p).foot?1:.84+traits(p).control*.04}
-function move(p,dx,dz,speed,dt){if(p.rating)speed*=(.70+p.rating.speed/250)*conditionSpeed(p);let d=Math.hypot(dx,dz);if(d>1){dx/=d;dz/=d}let current=Math.hypot(p.vx,p.vz),turn=d>.09&&current>.25?clamp((p.vx*dx+p.vz*dz)/(current*Math.max(.09,Math.hypot(dx,dz))),-1,1):1;
+function move(p,dx,dz,speed,dt){if(p.pose?.type==='slide'&&simTime-p.pose.start<p.pose.duration){let age=simTime-p.pose.start,decay=Math.exp(-dt*(age<.23?3.5:12));p.vx*=decay;p.vz*=decay;p.x=clamp(p.x+p.vx*dt,-51.9,51.9);p.z=clamp(p.z+p.vz*dt,-33.5,33.5);return}if(p.rating)speed*=(.70+p.rating.speed/250)*conditionSpeed(p);let d=Math.hypot(dx,dz);if(d>1){dx/=d;dz/=d}let current=Math.hypot(p.vx,p.vz),turn=d>.09&&current>.25?clamp((p.vx*dx+p.vz*dz)/(current*Math.max(.09,Math.hypot(dx,dz))),-1,1):1;
 let tune=classicTune(),ag=p.rating?traits(p).agility:1,grip=p.rating?weatherPhysics().traction:1,turnRate=turn<-.2?tune.turn*ag*grip:tune.accel*(.7+.3*ag);let smooth=1-Math.exp(-dt*(d<.09?tune.brake:turnRate));p.vx+=(dx*speed-p.vx)*smooth;p.vz+=(dz*speed-p.vz)*smooth;p.x=clamp(p.x+p.vx*dt,-51.9,51.9);p.z=clamp(p.z+p.vz*dt,-33.5,33.5);
 if(d>.09){let target=Math.atan2(dz,dx),old=Math.atan2(p.fz,p.fx),delta=Math.atan2(Math.sin(target-old),Math.cos(target-old));old+=clamp(delta,-dt*tune.face*ag,dt*tune.face*ag);p.fx=Math.cos(old);p.fz=Math.sin(old)}p.anim+=Math.hypot(p.vx,p.vz)*dt*2.2;}
 
