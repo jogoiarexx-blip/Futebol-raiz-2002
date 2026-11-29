@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.36
+# Futebol Raiz 2002 — V0.37
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -320,3 +320,10 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Desmarques dos companheiros avaliam cinco corredores laterais a 4 Hz, evitando linhas de passe bloqueadas e preservando limite de impedimento. CPU usa mesma previsão de recepção.
 - Validação integrada de 20 módulos (DOM/áudio/HUD/replay simulados), 120 s de passos da física, saída de bola, nove trajetórias isoladas (três estilos × três pontos, altura na linha 1,36/0,85/1,55 m, erro lateral menor que 0,35 m sem dispersão/interceptação), ponto de passe antecipado e domínio a 6 m/s. Primeiro teste de override apontava na direção da bola; corrigido para direção oposta e passou. Regressão permanente tests/shot-reception.cjs adicionada. Não foram executados suíte Node completa, navegador real, testes físicos de gamepad/WebRTC, benchmark FPS ou confirmação Pages. Protocolo 32 preservado; GameForge externo não alterado.
 - Painel estimado: motor 96%, gráficos 87%, animações 94%, jogabilidade 98%, arbitragem 91%, IA 94%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 88%, local 83%, desempenho 82%, GameForge 75%, interface 90%. Média comparável dos 13 indicadores: 88% arredondada. Cobertura estimada, não qualidade medida.
+
+## V0.37 — Defesa, goleiros e eficiência da IA
+- Goleiros fecham o ângulo pela geometria da meta, ajustam profundidade e antecipam chutes com previsão; rebotes laterais favorecem o lado menos ocupado por adversários. Rebotes podem ser disputados por outros atletas; o goleiro que rebateu permanece temporariamente bloqueado.
+- Defesa cobre zonas perigosas, distribui marcações e evita duplicar a perseguição quando um atleta humano já está perto do portador. Contra-ataques preservam amplitude e limite de impedimento. Cortes defensivos de cabeça não contam como finalizações; disputa aérea considera força, orientação e descida da bola.
+- Contato corporal amortece aproximações; removido amortecimento artificial da bola perto da linha de fundo. Cache de trajetória invalida quando estado da bola ou gramado muda e compartilha previsões da recepção e IA.
+- Validação integrada focada: 20 módulos, DOM/áudio/HUD/replay simulados, 120 s de passos da física, saída de bola, fechamento de ângulo, invalidação do cache, corte defensivo, rebote e contato corporal. 34.036 previsões calculadas e 20.369 reutilizações (37,4% dos 54.405 pedidos ao cache); não representa aumento de FPS. Regressão permanente tests/defense-ai.cjs adicionada, não executada via suíte Node completa. Navegador, gamepad físico, WebRTC, FPS e implantação Pages ainda não verificados. Protocolo 32 e GameForge externo mantidos.
+- Painel estimado: motor 97%, gráficos 87%, animações 94%, jogabilidade 98%, arbitragem 91%, IA 96%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 88%, local 83%, desempenho 85%, GameForge 75%, interface 90%. Média comparável arredondada: 89%. Estimativa de cobertura, não qualidade medida.
