@@ -11,7 +11,7 @@ let control=(p.rating?.pass??70)*.55+(p.rating?.def??70)*.45;
 if(keeper){let hard=speed>19||ball.y>1.65,save=clamp(.95-(speed-16)*.017+(p.rating?.keep??70)*.002,.42,.98);
 p.pose={type:p.diveUntil>simTime?'dive':'catch',start:simTime,duration:.5,dir:p.diveDir||0};if(speed>8){beep('save');sayFootball('save')}if(hard&&rnd()>save){let s=side(p.t);ball.vx=s*Math.max(4,Math.abs(ball.vx)*.32);ball.vz=(ball.z-p.z|| (rnd()-.5))*5;ball.vy=2.3;ball.lock=.28;ball.last=p.t;ball.receiver=null;p.cd=.5;return}}
 else if(speed>13&&!incoming&&rnd()<clamp((speed-13)*.027+(75-control)*.007,0,.65)){ball.vx=ball.vx*.24+p.fx*1.3;ball.vz=ball.vz*.24+p.fz*1.3;ball.vy=.7;ball.lock=.14;ball.last=p.t;ball.receiver=null;p.cd=.12;return}
-ball.owner=p.id;ball.last=p.t;ball.receiver=null;ball.vx=ball.vz=ball.vy=0;ball.lock=.16;p.cd=keeper?.5:.12;p.touchUntil=simTime+(classicMode()?.12:.22);selectHuman(p);if(controlledTeam(p.t))flushClassic(p)
+ball.owner=p.id;ball.last=p.t;ball.receiver=null;ball.vx=ball.vz=ball.vy=0;ball.lock=.16;p.cd=keeper?.5:.12;p.touchUntil=simTime+(classicMode()?.12:.22);selectHuman(p);if(controlledTeam(p.t)&&!flushClassic(p))autoReturnPass(p)
 }
 function acquireBall(){let best=null,bd=Infinity;for(let q of players){if(q.sent||q.cd>0)continue;let keeper=q.role==='GOL'&&ownBox(q),reach=keeper?keeperReach(q):null,height=keeper?reach.height:1.15,r=keeper?reach.radius:classicMode()&&intendedReceiver(q)?1.23:1.08;if(ball.y>height)continue;let d=dist(q,ball);if(d<r&&d<bd){best=q;bd=d}}if(best)trapBall(best)}
 
@@ -22,8 +22,8 @@ let dot=((q.x-p.x)*dx+(q.z-p.z)*dz)/d, lane=passLane(p,x,z),mark=nearest(1-p.t,q
 let v=dot*(manual?(classicMode()?6:4):1.7)-d*.035+(q.x-p.x)*s*.018+space*.12-lane*(cross?.5:2.4)-(q.role==='GOL'?1.8:0);
 if(cross)v=-Math.abs(z)*.10+x*s*.075-d*.009+space*.16-lane*.45;
 if(v>best){best=v;target={q,x,z,d}}}
-if(!target)return;let {q,x,z,d}=target,error=(100-(p.rating?.pass??75))*.026;if(!cross){x+=(rnd()-.5)*error;z+=(rnd()-.5)*error}let speed=classicPassSpeed(Math.hypot(x-ball.x,z-ball.z),through,cross);
-stats.passes[p.t]++;kick(p,x,z,speed,cross?Math.min(11,5.8+d*.09):through?.55:.06);ball.receiver=q.id;if(classicMode()&&!cross)ball.lock=.085;let defenders=players.filter(a=>!a.sent&&a.t!==p.t).map(a=>a.x*s).sort((a,b)=>b-a);if(!ball.exempt&&q.x*s>Math.max(0,ball.x*s,defenders[1]??defenders[0]??52.5)+.15)offside={id:q.id,t:p.t};ball.exempt=false;selectHuman(q);
+if(!target)return;let {q,x,z,d}=target,error=(100-(p.rating?.pass??75))*.026;if(!cross){x+=(rnd()-.5)*error;z+=(rnd()-.5)*error}let speed=cross==='low'?clamp(Math.hypot(x-ball.x,z-ball.z)*.72+12,18,35):classicPassSpeed(Math.hypot(x-ball.x,z-ball.z),through,cross);
+stats.passes[p.t]++;kick(p,x,z,speed,cross==='low'?.18:cross?Math.min(11,5.8+d*.09):through?.55:.06);ball.receiver=q.id;if(classicMode()&&(!cross||cross==='low'))ball.lock=.085;let defenders=players.filter(a=>!a.sent&&a.t!==p.t).map(a=>a.x*s).sort((a,b)=>b-a);if(!ball.exempt&&q.x*s>Math.max(0,ball.x*s,defenders[1]??defenders[0]??52.5)+.15)offside={id:q.id,t:p.t};ball.exempt=false;selectHuman(q);
 }
 function shotPower(){return clamp((simTime-(charge?.start??simTime))/classicTune().charge+.22,.22,1)}
 function shoot(p,power=.65,style='k'){let s=side(p.t),[dx,dz]=humanDirection(p),goalZ=(p.t===0||secondHuman()&&p.id===second.id)?clamp(dz*(classicMode()?3.65:3.2)+(rnd()-.5)*(style==='r'?.5:1.1),-3.35,3.35):(rnd()-.5)*5;let d=dist(p,{x:s*52,z:0}),speed=style==='f'?14+power*12:style==='r'?19+power*11:19+power*20;let lift=style==='f'?5.2+power*3:style==='r'?1.6+power*1.6:1.2+power*3.3; if(power>.94&&style==='k'&&d>18)goalZ+=(rnd()-.5)*3;goalZ+=(rnd()-.5)*(100-(deadBall||penalty?freeKickSkill(p):(p.rating?.shot??75)))*.065;speed*=.72+(p.rating?.shot??75)/270;stats.shots[p.t]++;kick(p,s*54,goalZ,speed,lift);sayFootball('shot');if(style==='r')ball.curve=(goalZ>0?-1:1)*4.0;ball.exempt=false;if(penalty)penalty=null;}
