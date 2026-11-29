@@ -1,0 +1,16 @@
+'use strict';
+// Render-only penalty vignette. The competition score is never touched here.
+let penaltyVisual=null;
+function resetPenaltyVisual(){penaltyVisual=null}
+function startPenaltyVisual(entry){penaltyVisual={...entry,clock:0}}
+function penaltySceneState(dt){if(phase!=='shootout'||!shootout)return null;let v=penaltyVisual;if(v)v.clock=Math.min(1.4,v.clock+dt);let t=v?.t??shootout.turn,progress=v?clamp((v.clock-.30)/.68,0,1):0,shooter=players.find(p=>p.t===t&&!p.sent&&p.name===v?.kicker)||penaltySpecialists(t)[shootout.taken[t]%Math.max(1,penaltySpecialists(t).length)]||players.find(p=>p.t===t&&!p.sent),keeper=penaltyKeeper(1-t);if(!shooter||!keeper)return null;
+ let target=(v?.shot??1)-1,dive=(v?.dive??1)-1,goalZ=target*2.75,shotX=52.6,shotZ=goalZ;if(v?.result==='FORA'){shotZ=target===0?4.6:target*4.5}if(v?.result==='DEFENDEU')shotX=50.75;
+ let poseTime=simTime+(v?.clock||0),runnerX=v?39.0+Math.min(1,v.clock/.30)*2:39;
+ let actors=players.map(p=>p.id===shooter.id?{...p,sent:false,x:runnerX,z:0,fx:1,fz:0,vx:0,vz:0,pose:v?{type:'kick',start:simTime+.18,duration:.56}:null}:p.id===keeper.id?{...p,sent:false,x:51,z:dive*1.8*Math.min(1,progress*1.8),fx:-1,fz:0,vx:0,vz:0,pose:v?{type:dive?'dive':'catch',dir:dive,start:simTime+.30,duration:.65}:null}:{...p,sent:true});
+ return {actors,time:poseTime,ball:{x:41.5+(shotX-41.5)*progress,y:.22+Math.sin(progress*Math.PI)*1.1,z:shotZ*progress,vx:0,vy:0,vz:0,owner:-1},targetZ:shotZ,diveZ:dive*1.8*Math.min(1,progress*1.8),progress,t,entry:v};
+}
+function paintPenaltyPreview(state,source=null){let canvas=$('penPreview');if(!canvas||!state)return;let c=canvas.getContext('2d');if(!c)return;let w=canvas.width,h=canvas.height;if(source){try{let sw=source.width,sh=source.height,ratio=w/h,cw=Math.min(sw,sh*ratio),ch=cw/ratio;c.drawImage(source,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,w,h);return}catch{}}
+ c.fillStyle='#1f5634';c.fillRect(0,0,w,h);c.strokeStyle='#b6d6b2';c.lineWidth=1;for(let i=1;i<5;i++){c.beginPath();c.moveTo(0,i*h/5);c.lineTo(w,i*h/5);c.stroke()}let gx=w*.22,gy=h*.16,gw=w*.56,gh=h*.49;c.strokeStyle='#fff';c.lineWidth=3;c.strokeRect(gx,gy,gw,gh);c.lineWidth=1;c.strokeStyle='#cbdccd66';for(let i=1;i<12;i++){c.beginPath();c.moveTo(gx+gw*i/12,gy);c.lineTo(gx+gw*i/12,gy+gh);c.stroke()}for(let i=1;i<5;i++){c.beginPath();c.moveTo(gx,gy+gh*i/5);c.lineTo(gx+gw,gy+gh*i/5);c.stroke()}
+ let kx=w/2+state.diveZ*gw/7.32,ky=gy+gh*.74;c.fillStyle='#edc84c';c.fillRect(kx-7,ky-17,14,23);c.beginPath();c.arc(kx,ky-22,5,0,Math.PI*2);c.fill();c.fillStyle='#fff';let bx=w/2+state.targetZ*state.progress*gw/7.32,by=h*.89+(gy+gh*.55-h*.89)*state.progress;c.beginPath();c.arc(bx,by,Math.max(3,6-state.progress*2),0,Math.PI*2);c.fill();
+}
+function drawPenaltyThree(dt){let v=threeView,state=penaltySceneState(dt);if(!state)return false;let live={players,ball,simTime,selected,refSent:referee.sent,camX,camZ};try{players=state.actors;ball=state.ball;simTime=state.time;selected=-1;referee.sent=true;camX=45;camZ=0;v.camera.fov=43;v.camera.updateProjectionMatrix();v.camera.position.set(32,5.5,0);v.camera.lookAt(50,1.25,0);v.actors.update(dt);v.renderer.render(v.scene,v.camera);paintPenaltyPreview(state,v.renderer.domElement)}finally{players=live.players;ball=live.ball;simTime=live.simTime;selected=live.selected;referee.sent=live.refSent;camX=live.camX;camZ=live.camZ}return true}
