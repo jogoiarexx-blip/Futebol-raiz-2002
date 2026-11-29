@@ -1,8 +1,8 @@
 'use strict';
 // Original synthetic stadium sound; no samples, music or external service required.
-const soundMix={master:0.75,crowd:0.55,effects:0.7,voice:0.8,narration:true,captions:true,frequency:1,chants:true,voiceURI:'',voiceStyle:1};
+const soundMix={master:0.75,crowd:0.55,effects:0.7,voice:0.8,narration:true,captions:true,frequency:1,chants:true,voiceURI:'',voiceStyle:1,analyst:true,analystURI:''};
 const soundscape={ctx:null,master:null,crowd:null,fx:null,noise:null,filter:null,energy:0,boost:0,nextBeat:0,clock:0,failed:false,voices:0,beat:0,chant:null};
-function loadSoundMix(){let m=read('raiz2002_audio_v1',{});for(let k of ['master','crowd','effects','voice'])if(Number.isFinite(m[k]))soundMix[k]=clamp(m[k],0,1);if(typeof m.narration==='boolean')soundMix.narration=m.narration;for(let k of ['captions','chants'])if(typeof m[k]==='boolean')soundMix[k]=m[k];if([0,1,2].includes(m.frequency))soundMix.frequency=m.frequency;if(typeof m.voiceURI==='string')soundMix.voiceURI=m.voiceURI.slice(0,200);if([0,1,2].includes(m.voiceStyle))soundMix.voiceStyle=m.voiceStyle;if(typeof m.enabled==='boolean')settings.sound=m.enabled}
+function loadSoundMix(){let m=read('raiz2002_audio_v1',{});for(let k of ['master','crowd','effects','voice'])if(Number.isFinite(m[k]))soundMix[k]=clamp(m[k],0,1);if(typeof m.narration==='boolean')soundMix.narration=m.narration;for(let k of ['captions','chants'])if(typeof m[k]==='boolean')soundMix[k]=m[k];if([0,1,2].includes(m.frequency))soundMix.frequency=m.frequency;if(typeof m.analyst==='boolean')soundMix.analyst=m.analyst;if(typeof m.analystURI==='string')soundMix.analystURI=m.analystURI.slice(0,200);if(typeof m.voiceURI==='string')soundMix.voiceURI=m.voiceURI.slice(0,200);if([0,1,2].includes(m.voiceStyle))soundMix.voiceStyle=m.voiceStyle;if(typeof m.enabled==='boolean')settings.sound=m.enabled}
 function saveSoundMix(){write('raiz2002_audio_v1',{...soundMix,enabled:settings.sound})}
 function audioUnlock(){if(!settings.sound||soundscape.failed||typeof window==='undefined')return;try{
  let A=window.AudioContext||window.webkitAudioContext;if(!A)return;
