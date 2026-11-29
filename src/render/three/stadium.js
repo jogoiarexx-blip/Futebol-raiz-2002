@@ -8,7 +8,6 @@ function buildThreeStadium(T,scene){
  const pitchTexture=makePitchTexture(T),nets=[];const turf=[];for(let i=0;i<14;i++)turf.push([-52.5+(i+.5)*7.5,-.045,0,7.5,.08,68]);
  const stripes=[batch(turf.filter((_,i)=>i%2===0),0x348b45),batch(turf.filter((_,i)=>i%2),0x28793c)];for(let m of stripes){m.material.map=pitchTexture;m.material.needsUpdate=true}
  box(0,-.18,0,146,.22,106,0x526c45);
- const stadiumNames=['Estádio Municipal','Arena das Bandeiras','Caldeirão Nacional','Parque das Arquibancadas','Arena do Brasil'];
  const white=new T.LineBasicMaterial({color:0xf3f4d9});let coords=[];
  function line(x,z,a,b){coords.push(x,.025,z,a,.025,b)}
  function rectangle(x,z,a,b){line(x,z,a,z);line(a,z,a,b);line(a,b,x,b);line(x,b,x,z)}
@@ -17,7 +16,7 @@ function buildThreeStadium(T,scene){
  rectangle(-52.5,-34,52.5,34);line(0,-34,0,34);arc(0,0,9.15,0,Math.PI*2);
  for(let s of [-1,1]){rectangle(s*36,-20.16,s*52.5,20.16);rectangle(s*47,-9.16,s*52.5,9.16);arc(s*41.5,0,9.15,s===1?Math.PI*.70:-Math.PI*.30,s===1?Math.PI*1.30:Math.PI*.30);box(s*41.5,.03,0,.22,.035,.22,0xf4f4dd);
  let x=s*52.5,b=x+s*2.2,w=3.66,h=2.44;for(let z of [-w,w]){box(x,h/2,z,.115,h,.115,0xf6f6ef);box(b,h/2,z,.08,h,.08,0xf6f6ef)}box(x,h,0,.115,.115,2*w,0xf6f6ef);box(b,h,0,.08,.08,2*w,0xf6f6ef);
- let net=[];const n=(a,b,c,d,e,f)=>net.push(a,b,c,d,e,f);for(let z=-w;z<=w+.01;z+=.366){n(x,h,z,b,h,z);n(b,0,z,b,h,z)}for(let y=0;y<=h+.01;y+=.305){n(b,y,-w,b,y,w);for(let z of [-w,w])n(x,y,z,b,y,z)}for(let k=0;k<=6;k++){let q=x+(b-x)*k/6;for(let z of [-w,w])n(q,0,z,q,h,z);n(q,h,-w,q,h,w)}
+ let net=[];const n=(a,b,c,d,e,f)=>net.push(a,b,c,d,e,f);for(let z=-w;z<=w+.01;z+=.305){n(x,h,z,b,h,z);n(b,0,z,b,h,z)}for(let y=0;y<=h+.01;y+=.305){n(b,y,-w,b,y,w);for(let z of [-w,w])n(x,y,z,b,y,z)}for(let k=0;k<=6;k++){let q=x+(b-x)*k/6;for(let z of [-w,w])n(q,0,z,q,h,z);n(q,h,-w,q,h,w)}
  let ng=new T.BufferGeometry();ng.setAttribute('position',new T.Float32BufferAttribute(net,3));scene.add(new T.LineSegments(ng,new T.LineBasicMaterial({color:0xe8eee0,transparent:true,opacity:.58})));nets.push({s,geometry:ng,base:Float32Array.from(net)});
  }
  box(0,.03,0,.24,.035,.24,0xf4f4dd);let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(coords,3));scene.add(new T.LineSegments(g,white));
@@ -33,8 +32,8 @@ function buildThreeStadium(T,scene){
  for(let x of [-52.5,52.5])for(let z of [-34,34]){box(x,.8,z,.07,1.6,.07,0xf4f4df);box(x+.23,.0+1.42,z,.45,.33,.055,0xf1cf42)}
  const ends=new T.Group();scene.add(ends);for(let s of [-1,1]){let a=[];for(let row=0;row<6;row++)a.push([s*(59+row*1.35),.65+row*.8,0,1.4,.9,72]);ends.add(batch(a,0x687b70))}
  const upper=new T.Group(),arches=new T.Group(),mosaic=new T.Group();scene.add(upper,arches,mosaic);const upperSpec=[],archSpec=[],mosaicSpec=[[],[]];for(let s of [-1,1]){for(let row=0;row<4;row++)upperSpec.push([0,7.6+row*.9,s*(54+row*1.45),134,.86,1.45]);for(let i=0;i<9;i++){let x=(i-4)*15;archSpec.push([x,6.8,s*53,.38,13.6,.38],[x,13.4,s*50,.38,.38,6.2])}for(let row=0;row<3;row++)for(let i=0;i<32;i++){let x=(i-15.5)*2.9;mosaicSpec[(Math.floor(i/4)+row)%2].push([x,2.9+row*.85,s*(44+row*1.8),2.6,.63,.16])}}upper.add(batch(upperSpec,0x687b80));arches.add(batch(archSpec,0xb1c4c9));let mosaicA=batch(mosaicSpec[0],0xffffff),mosaicB=batch(mosaicSpec[1],0xece9cb);mosaicA.material=new T.MeshLambertMaterial({color:0xffffff});mosaicB.material=new T.MeshLambertMaterial({color:0xece9cb});mosaic.add(mosaicA,mosaicB);let lastKit='',lastStyle=-1,lastQuality=-1,netActive=false;function update(){let kit=club(0),key=kit[2]+':'+kit[3],quality=presentationQuality(),style=stadiumStyle();if(key!==lastKit){lastKit=key;bannerMaterial.color.set(kit[2]);mosaicA.material.color.set(kit[2]);mosaicB.material.color.set(kit[3])}if(style!==lastStyle||quality!==lastQuality){lastStyle=style;lastQuality=quality;banners.visible=!!quality;technical.visible=!!quality;canopy.visible=support.visible=style===1||style===2;tunnels.forEach(t=>t.visible=style!==0);ends.visible=!!quality&&(style===2||style===4);upper.visible=!!quality&&style===4;arches.visible=!!quality&&style===3;mosaic.visible=!!quality&&(style===1||style===2||style===4);for(let m of stripes){m.material.map=quality?pitchTexture:null;m.material.needsUpdate=true}}if(quality){let wave=Math.sin(simTime*3)*.06;mosaic.position.y=wave;}
- let g=goalReplay.goal,age=g?simTime-g.t:99,active=!!g&&age>=0&&age<1.1;if(!active&&!netActive)return;netActive=active;
- for(let n of nets){let arr=n.geometry.attributes.position.array;for(let i=0;i<arr.length;i+=3){let x=n.base[i],y=n.base[i+1],z=n.base[i+2],push=active&&Math.sign(g.x)===n.s?Math.sin(age*17)*Math.exp(-age*4.3)*.60*Math.exp(-((z-g.z)**2+(y-g.y)**2)/3)*clamp((Math.abs(x)-52.5)/2.2,0,1):0;arr[i]=x+n.s*push;arr[i+1]=y;arr[i+2]=z}n.geometry.attributes.position.needsUpdate=true}
+ let g=goalReplay.goal,age=g?simTime-g.t:99,active=!!g&&age>=0&&age<1.35;if(!active&&!netActive)return;netActive=active;
+ for(let n of nets){let arr=n.geometry.attributes.position.array;for(let i=0;i<arr.length;i+=3){let x=n.base[i],y=n.base[i+1],z=n.base[i+2],push=active&&Math.sign(g.x)===n.s?Math.sin(age*15)*Math.exp(-age*3.8)*.72*Math.exp(-((z-g.z)**2+(y-g.y)**2)/3)*clamp((Math.abs(x)-52.5)/2.2,0,1):0;arr[i]=x+n.s*push;arr[i+1]=y;arr[i+2]=z}n.geometry.attributes.position.needsUpdate=true}
  }
- return {detail,lamps,update,dispose(){pitchTexture.dispose();for(let m of mats.values())m.dispose()}};
+ return {detail,lamps,update};
 }
