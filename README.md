@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.13
+# Futebol Raiz 2002 — V0.14
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -130,3 +130,15 @@ Sintaxe, 60 segundos offline, equivalência da seleção com amostras compartilh
 
 ### Validação
 Sintaxe e testes JS com DOM/transporte simulados: proteção e expiração, contato em posições coincidentes, tabelinha e devolução, estratégia, preparação e cobrança manual de falta, escanteio CPU, alcance do goleiro, cabeceio e elegibilidade dos dois times, 60 s de simulação, P2 local, comando remoto e promoção da carreira. Adicionado `node tests/advanced.cjs` e atualizado smoke test; esses arquivos de teste não foram executados no Node nesta sessão. Não validados: WebRTC entre aparelhos, WebGL real, disposição dos botões em celulares físicos, FPS ou deploy Pages. Pendentes disputa de pênaltis completa, refinamento de regras e integração desacoplada com GameForge.
+
+## V0.14 — Realismo e desempates
+- `src/game/shootout.js`: desempate interativo offline em partidas da Copa Nacional e das copas da Liga Master. Cinco cobranças, encerramento antecipado, alternadas, escolha de três direções do chute, força e lado da defesa contra CPU. Especialistas ordenados por finalização, defesa influenciada pelo atributo do goleiro. A interface usa botões e slider; não é uma sequência 3D em tempo real. Os jogos simulados continuam usando desempate simulado.
+- Placar regulamentar e placar de pênaltis separados. O vencedor e a ordem correta mandante/visitante são registrados na competição antes de voltar à tabela.
+- `src/game/realism.js`: três perfis de campo (seco, chuva e pesado) afetam atrito, quique e tração. Chuva visual em CSS com opção do sistema para movimento reduzido. Desgaste progressivo e lesões temporárias de 18 segundos em alguns carrinhos, restritas à partida; substituições restauram condição. Sem histórico médico ou lesões entre temporadas.
+- Vantagem simplificada em faltas leves fora da área: se houver perda de posse em até 2,2 s, retorna ao local da falta. Não substitui todas as regras da arbitragem.
+- Estilos individuais baseados nos atributos, preferências de passe/finalização da IA, seleção de especialista para faltas e pênaltis, informações no HUD.
+- P2P protocolo 14 sincroniza clima definido pelo anfitrião; ambas as versões precisam ser atualizadas. Desempate interativo não se aplica ao amistoso P2P ou local. O adaptador GameForge expõe clima, condição, lesão e estilo; ainda não é um motor desacoplado.
+- Mantidas as chaves de save. Ainda não foram incorporados GLB, animação esquelética real ou código do recomp PS1.
+
+### Validação
+Sintaxe dos arquivos alterados; testes de lógica com DOM simulado: campo molhado/pesado, desgaste, condição/lesão, vantagem e retorno da falta, 60 segundos de partida com chuva, encerramento antecipado e alternadas, defesa por direção, resultado da Copa Nacional e orientação de pênaltis em copa da carreira. Adicionado `node tests/realism.cjs` e atualizado smoke test, não executados em Node nesta sessão. Alterações finais de perfis da IA e adaptador passaram por validação de sintaxe. Ainda faltam testes de navegador real, WebGL, mobile, FPS, rede e implantação Pages.
