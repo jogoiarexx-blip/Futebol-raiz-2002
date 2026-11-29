@@ -29,7 +29,7 @@ function drawThree(dt){
  if(phase==='ceremony'){v.stage.update();if(drawAwardThree(v,dt)){canvas.style.visibility='hidden';r.domElement.style.display='block';return true}}
  if(phase==='shootout'&&drawPenaltyThree(dt)){showCanvasRenderer();return true}
  const replay=replayCamera(),focus=replay||sharedFocus();camX+=(clamp((focus.x+(ball.vx||0)*.16)*.75,-35,35)-camX)*(1-Math.exp(-dt*4));camZ+=(clamp((focus.z+(ball.vz||0)*.12)*.53,-17,17)-camZ)*(1-Math.exp(-dt*3));
- if(replay){camX=replay.x;camZ=replay.z}const presets=[classicMode()?[29,52,43]:[36,48,44],[24,34,43],[60,55,45]],p=replay?[replay.height,replay.depth,replay.fov]:presets[settings.camera]||presets[0],portrait=(W<H?1.45:1)*smoothSharedZoom(focus.zoom,dt);
+ if(replay){camX=replay.x;camZ=replay.z}if(!Number.isFinite(camX)||!Number.isFinite(camZ)){camX=0;camZ=0}const presets=[classicMode()?[29,52,43]:[36,48,44],[24,34,43],[60,55,45]],p=replay?[replay.height,replay.depth,replay.fov]:presets[settings.camera]||presets[0],portrait=(W<H?1.45:1)*smoothSharedZoom(replay?1:focus.zoom,dt);
  if(v.camera.fov!==p[2]){v.camera.fov=p[2];v.camera.updateProjectionMatrix()}v.camera.position.set(camX,p[0]*portrait,camZ+p[1]*portrait);v.camera.lookAt(camX,0,camZ);
  if(phase==='play'){let tx=clamp(ball.x-5,-45,45),tz=clamp(ball.z+(ball.z>0?-10:10),-25,25);move(referee,(tx-referee.x)*.3,(tz-referee.z)*.3,5,dt)}
  v.stage.update();v.actors.update(dt);r.render(v.scene,v.camera);drawRadar();
