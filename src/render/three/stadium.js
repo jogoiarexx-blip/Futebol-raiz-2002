@@ -29,8 +29,8 @@ function buildThreeStadium(T,scene){
  const lamps=[];for(let x of [-64,64])for(let z of [-47,47]){box(x,8,z,.45,16,.45,0x677982);lamps.push(box(x,16,z,4,1.4,.5,0xf3eee0))}
  for(let x of [-52.5,52.5])for(let z of [-34,34]){box(x,.8,z,.07,1.6,.07,0xf4f4df);box(x+.23,.0+1.42,z,.45,.33,.055,0xf1cf42)}
  const ends=new T.Group();scene.add(ends);for(let s of [-1,1]){let a=[];for(let row=0;row<6;row++)a.push([s*(59+row*1.35),.65+row*.8,0,1.4,.9,72]);ends.add(batch(a,0x687b70))}
- let lastStyle=-1,lastQuality=-1,netActive=false;function update(){let style=settings.home%3;if(style!==lastStyle){lastStyle=style;canopy.visible=support.visible=style!==0;ends.visible=style===2}
- if(lastQuality!==settings.quality){lastQuality=settings.quality;for(let m of stripes){m.material.map=settings.quality?pitchTexture:null;m.material.needsUpdate=true}}
+ let lastStyle=-1,lastQuality=-1,netActive=false;function update(){let style=settings.home%3;if(style!==lastStyle){lastStyle=style;canopy.visible=support.visible=style!==0;ends.visible=style===2&&!!presentationQuality()}
+ if(lastQuality!==presentationQuality()){lastQuality=presentationQuality();ends.visible=style===2&&!!lastQuality;for(let m of stripes){m.material.map=lastQuality?pitchTexture:null;m.material.needsUpdate=true}}
  let g=goalReplay.goal,age=g?simTime-g.t:99,active=!!g&&age>=0&&age<1.1;if(!active&&!netActive)return;netActive=active;
  for(let n of nets){let arr=n.geometry.attributes.position.array;for(let i=0;i<arr.length;i+=3){let x=n.base[i],y=n.base[i+1],z=n.base[i+2],push=active&&Math.sign(g.x)===n.s?Math.sin(age*17)*Math.exp(-age*4.3)*.60*Math.exp(-((z-g.z)**2+(y-g.y)**2)/3)*clamp((Math.abs(x)-52.5)/2.2,0,1):0;arr[i]=x+n.s*push;arr[i+1]=y;arr[i+2]=z}n.geometry.attributes.position.needsUpdate=true}
  }
