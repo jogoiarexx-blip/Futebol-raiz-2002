@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.17
+# Futebol Raiz 2002 — V0.18
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -171,3 +171,10 @@ Estrutura GLB gerada e inspecionada: cabeçalhos, chunks, alinhamento, buffers, 
 - `src/game/arcade.js`: drible curto, cruzamento rasteiro, tabelinha automática, voleio, bicicleta conforme altura/orientação, pressão auxiliar temporizada e saída do goleiro perto da área. Câmera clássica mais baixa, poses adaptadas no Canvas e Three.js. Novos comandos U, G, N, V também no teclado/toque.
 - Protocolo P2P 17 exige atualização em ambos os dispositivos. Não há cooperação no mesmo time ou tela dividida; o local é um contra o outro.
 - Testes focados em JavaScript simulado passaram para dois gamepads em índices distintos, direções simultâneas, direcional digital, desconexão sem troca de jogadores, bloqueio de retomada e reconexão; também drible, cruzamento, retorno automático, voleio/bicicleta e apoio/goleiro em simulação isolada. O teste integrado maior foi interrompido por limite de chamadas; sem teste físico de USB/Bluetooth, WebGL, FPS ou deploy Pages. Comparação direta com o jogo PS1 não realizada; não foi incorporado código de recomp.
+
+## V0.18 — Cooperativo local, lados e controles
+- No menu Dois jogadores locais, escolha Controle 1 mandante / 2 visitante, Controle 2 mandante / 1 visitante, ou Cooperativo (ambos no mandante contra a CPU). Os dois primeiros gamepads detectados são atribuídos ao lado escolhido e conservam a atribuição até a desconexão. Amarelo identifica o slot mandante/P1, azul o slot P2.
+- `src/input/cooperative.js`: seleção de atletas distintos, posse respeitando jogador já selecionado, reatribuição após expulsão, direção e ações do parceiro, CPU visitante ativa inclusive em bolas paradas e penalidades. O modo versus e o P2P continuam separados.
+- Personalizar botões no lobby: configuração independente para os slots P1 e P2, troca de atribuições para evitar duplicidade, persistência local e restauração padrão. Analógico e direcional fixos. Requer gamepads reconhecidos pelo navegador.
+- Câmera compartilhada Canvas/Three.js considera bola e os dois atletas, com afastamento suavizado de até 32% em função da distância. Não é tela dividida nem garantia de manter ambos visíveis em todas as posições do campo.
+- Teste focado em JS com DOM, gamepads e funções físicas simulados: jogadores distintos no cooperativo, posse do P2, direção e finalização P2, expulsão, zoom, troca de lados, remapeamento e restauração. Não foi executada uma partida cooperativa completa no navegador nem testados gamepads físicos, FPS ou Pages. As chaves existentes de carreira e campeonatos permanecem. O protocolo online segue 17, sem cooperação online nesta etapa.
