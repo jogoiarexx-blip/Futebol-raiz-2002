@@ -31,10 +31,10 @@ let lead=through?clamp(d*.13,1.5,5):0,look=restartLabel?0:human&&!cross&&!throug
 let ax=q.x-ball.x,az=q.z-ball.z,dot=(ax*dx+az*dz)/Math.max(.001,Math.hypot(ax,az)),lane=passLane(p,x,z),mark=nearest(1-p.t,q),space=mark?Math.min(5,dist(mark,q)):5;
 let v=dot*(manual?(classicMode()?6:4):1.7)-d*.035+(q.x-p.x)*s*.018+space*.12-lane*(cross?.5:2.4)-(q.role==='GOL'?1.8:0)+collectivePassBonus(p,q,manual,through);
 if(cross)v=-Math.abs(z)*.10+x*s*.075-d*.009+space*.16-lane*.45;
-if(human&&!cross)v=-d*.075+space*.07-lane*.45-(q.role==='GOL'?.6:0);
+if(human&&!cross)v=-d*.075+space*.07-lane*.45-(q.role==='GOL'?.6:0)+(throwing&&!manual?dot*2:0);
 if(corner&&!cross)v-=d*.12;
 candidates.push({q,x,z,d,ax,az,v})}
-let directional=human&&manual&&!cross||human&&!manual&&!cross&&!corner&&!goalKick&&!throwing;
+let directional=human&&manual&&(!cross||corner)||human&&!manual&&!cross&&!corner&&!goalKick&&!throwing;
 let target=directional?directionalPassTarget(candidates,dx,dz):candidates.sort((a,b)=>b.v-a.v||a.q.id-b.q.id)[0];
 if(!target&&targetId===null&&restartLabel){let q=nearest(p.t,{x:p.x,z:clamp(p.z-Math.sign(p.z||1)*8,-31,31)},p.id,true);if(q)target={q,x:q.x,z:clamp(q.z,-31,31),d:dist(p,q)}}
 if(!target)return;let {q,x,z,d}=target,error=human?clamp((100-(p.rating?.pass??75))*.008/footSkill(p,x,z),.02,.48):(100-(p.rating?.pass??75))*.026/footSkill(p,x,z);if(!cross){x=clamp(x+(rnd()-.5)*error,-51,51);z=clamp(z+(rnd()-.5)*error,-32,32)}
