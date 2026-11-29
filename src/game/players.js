@@ -4,6 +4,8 @@ function nearest(t,point,exclude=-1,fieldOnly=false){let best,bestD=Infinity;for
 
 // Derived original athlete traits: stable across saves without adding mandatory roster fields.
 function athleteTraits(a){let h=2166136261;for(let c of String(a.uid||a.name||a.id))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return {foot:h%5===0?-1:1,agility:clamp(((a.speed??70)*.55+(a.pass??70)*.45)/75,.76,1.24),strength:clamp(((a.def??70)*.7+(a.shot??70)*.3)/75,.78,1.24),control:clamp(((a.pass??70)*.8+(a.speed??70)*.2)/75,.75,1.25)}}
+// Visual profile is independent of the physics hitboxes and stable on replay/guest.
+function visualAthlete(p){let i=((p.athlete??p.id??0)%18+18)%18;return {height:p.role==='GOL'?1.075+(i%3)*.025:.94+(i%6)*.028,width:.91+(Math.floor(i/3)%4)*.065,hair:[null,'HairCrop','Hair','HairFull','HairCrop','HairFull'][i%6]}}
 function traits(p){return p.traits||(p.traits=athleteTraits(p.rating||p))}
 function kickFoot(p,x,z){let dx=x-p.x,dz=z-p.z,sideways=p.fx*dz-p.fz*dx;return Math.abs(sideways)<.8?traits(p).foot:sideways>0?1:-1}
 function footSkill(p,x,z){return kickFoot(p,x,z)===traits(p).foot?1:.84+traits(p).control*.04}
