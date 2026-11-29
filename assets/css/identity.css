@@ -151,3 +151,55 @@ body.mobile.localVersus #radar{bottom:8px;width:90px}
 .introCard{background:linear-gradient(145deg,#183669,#091b3c);border-color:#7695d0;border-top:4px solid #ffe03c}
 .introCard .eyebrow{color:#ffe03c}.introCard .primary{background:#ffe03c;color:#081526}
 @media(max-width:650px){.raizSection .squadLayout{grid-template-columns:1fr}.raizSection .tacticalPitch{width:165px}.teamTile .raizKit{width:40px;height:50px}.raizKitRow{gap:5px}.raizSection .squadTable td,.raizSection .squadTable th{padding:5px 3px}}
+
+/* FR2002 — Matchday broadcast package. */
+#screen:has(.raizMatchPanel){background:linear-gradient(110deg,#030b23f5,#142e5bd9 70%,#061b33c9)}
+#panel:has(.raizMatchPanel){width:min(880px,100%)}
+.raizMatchPanel{color:#f3f6ff;--gold:#ffe03c}
+.raizMatchPanel .eyebrow{color:var(--gold);letter-spacing:.19em}
+.raizMatchPanel .big{font-style:italic;text-transform:uppercase;letter-spacing:-.035em;border-bottom:2px solid #e5bf35;padding-bottom:10px}
+.raizMatchPanel .sub{color:#c3d4f1}
+.raizMatchPanel .primary{background:linear-gradient(110deg,#d5e941,#ffe03c,#e5b520);color:#07162d;border:1px solid #fff090}
+.raizMatchPanel .secondary{background:linear-gradient(160deg,#214578,#0a2046);border-color:#718fc9;color:#fff}
+.raizPauseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.raizPauseGrid .secondary{margin:0;text-align:left;min-height:45px;font-weight:800}
+.raizPauseGrid .secondary:hover{border-color:#ffe03c}
+.raizPauseGrid #exitMatch{border-color:#c17678;color:#ffd5d5}
+.raizMatchScore{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:linear-gradient(155deg,#193a6c,#07172f);border:1px solid #829fd3;border-bottom:3px solid #e6c531;border-radius:6px 16px;padding:14px;text-align:center}
+.raizMatchScore .raizScoreClub{display:grid;justify-items:center;gap:6px;min-width:0}
+.raizScoreClub strong{font-size:clamp(12px,2.5vw,20px);overflow-wrap:anywhere}.raizScoreClub small{color:#adcaed;font-size:10px}
+.raizMatchScore .clubCrest{width:clamp(38px,8vw,68px);height:clamp(38px,8vw,68px)}
+.raizScoreDigits{color:#07152a;background:linear-gradient(110deg,#ebc41e,#fff16c);border-radius:4px 12px;padding:8px 13px;font:bold italic clamp(23px,5vw,44px)/1 Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+.raizScoreMiddle{display:grid;gap:7px;justify-items:center}.raizScoreMiddle small{font:bold 11px Arial;color:#d8e6fc}
+.raizResultNotice{font-size:clamp(16px,3vw,24px);font-style:italic;font-weight:900;text-transform:uppercase;color:#ffe03c;text-align:center;margin:14px 0}
+.raizMatchPanel .matchReport{background:linear-gradient(145deg,#142e57,#081a37);border-color:#6381b5}
+.raizMatchPanel .reportRow span{color:#d0e0f9}
+.raizMatchPanel .reportBar{height:7px;background:#7ba7d8}
+.raizMatchPanel .reportBar i{background:#f8d83a}
+.raizReportTitle{font-size:12px;letter-spacing:.14em;color:#e8d263;font-weight:bold;margin:0}
+#matchIntro{background:linear-gradient(120deg,#030b23e8,#0b2247d6)}
+.introCard{width:min(850px,100%);border-radius:7px 20px;box-shadow:0 6px 25px #0006}
+#introTeams{font-style:italic;text-transform:uppercase}
+#introFormation{color:#f7dc54;font-weight:800;font-variant-numeric:tabular-nums}
+.introSquads{gap:14px}.introSquads>section{background:#06172e90;border:1px solid #627fad;padding:9px;border-radius:5px}
+.introSquads li{border-color:#8fa9d32c;padding:3px 6px}
+.introSquads li:nth-child(even){background:#34558a35}
+.lineupHeader{color:#f4f7ff;font-style:italic}
+.lineupHeader .raizKit{width:26px;height:34px;margin-left:auto}
+.broadcastPitch{background:repeating-linear-gradient(0deg,#1c6347 0 12.5%,#277653 12.5% 25%);border-color:#a6cce1}
+.broadcastPitch:after{content:"";position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #c1d8bd;border-radius:50%;pointer-events:none}
+.broadcastPitch span{z-index:1;background:#0a2045;border-color:#ffe03c}
+#introProgress,#replayProgress{height:4px;background:#07162c;border-radius:3px;overflow:hidden}
+#introProgress i,#replayProgress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#45c96c,#ffe03c);transform-origin:left;transform:scaleX(1)}
+#introProgress{margin:7px 0 0}
+#replayOverlay{position:absolute;z-index:4;left:50%;top:105px;transform:translateX(-50%);width:min(380px,86vw);background:linear-gradient(150deg,#193a70f5,#071731f5)!important;color:#fff;border:1px solid #83a1d5;border-left:4px solid #ffe03c!important;border-radius:5px 14px;padding:8px 12px}
+#replayOverlay[hidden]{display:none}
+.raizReplayRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.raizReplayRow strong{font:bold italic 17px Arial;color:#ffe03c}
+.raizReplayRow small{display:block;font-size:10px;color:#d1e1fb;margin-top:3px}
+#skipReplay{background:#f7d83b;color:#06162e;padding:7px 12px;border-radius:4px;font-weight:bold}
+#replayProgress{margin-top:7px}
+#status.raizGoal{background:linear-gradient(110deg,#12356beF,#0a1c41f5);color:#ffe03c;border-color:#eed648;border-left:7px solid #52d369;letter-spacing:.08em;font-size:clamp(22px,5vw,42px)}
+.championBanner{background:linear-gradient(135deg,#152d59,#0c1a35);border-color:#e5bf35;border-radius:5px 14px}
+@media(max-width:600px){.raizPauseGrid{gap:6px}.raizPauseGrid .secondary{font-size:12px;padding:8px;min-height:40px}.raizMatchScore{gap:5px;padding:8px}.raizScoreDigits{padding:6px 9px}.introSquads{gap:6px}.introSquads>section{padding:5px}#replayOverlay{top:79px;width:min(300px,86vw);padding:5px 8px}.raizReplayRow strong{font-size:13px}}
+@media(orientation:landscape) and (max-height:440px){.introCard{padding:8px 12px}.introSquads li{padding:1px 3px;font-size:10px}.broadcastPitch{max-height:100px}.introCard .primary{padding:8px}#replayOverlay{top:72px}}
