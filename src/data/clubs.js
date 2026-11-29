@@ -1,6 +1,6 @@
 'use strict';
 // Futebol Raiz 2002 — src/data/clubs.js
-const clubs=[['Atlético do Vale','VAL','#238c48','#f8eac3',78],['União da Capital','UNI','#efefee','#242b34',80],['Rubro da Guanabara','RUB','#bb2537','#20212b',83],['Estrela da Serra','EST','#2363cb','#f3f5ff',76],['Tricolor dos Pampas','PAM','#39a9d7','#182c39',77],['Leões do Recife','REC','#c54725','#efcf53',74],['Aurora da Bahia','AUR','#3557c9','#ed4251',75],['Fortaleza do Sol','SOL','#ef9738','#173b64',73]];
+const clubs=[['Atlético do Vale','VAL','#126b3e','#f4f5ef',84],['União da Capital','UNI','#efefee','#242b34',80],['Rubro da Guanabara','RUB','#bb2537','#20212b',83],['Estrela da Serra','EST','#2363cb','#f3f5ff',76],['Tricolor dos Pampas','PAM','#39a9d7','#182c39',77],['Leões do Recife','REC','#c54725','#efcf53',74],['Aurora da Bahia','AUR','#3557c9','#ed4251',75],['Fortaleza do Sol','SOL','#ef9738','#173b64',73]];
 const names=['Rafael','Diego','Luan','Breno','Caio','Vinícius','Gabriel','Juninho','Davi','Matheus','Rômulo','Igor','Murilo','Pedro','André','Tiago','Lucas','Danilo','Renan','Fábio','Wesley','Nicolas'];
 const formation=[[-48,0,1,'GOL'],[-30,-23,2,'LD'],[-33,-8,3,'ZAG'],[-33,8,4,'ZAG'],[-30,23,6,'LE'],[-12,-15,5,'VOL'],[-10,15,8,'MC'],[3,0,10,'MEI'],[16,-23,7,'PD'],[22,0,9,'CA'],[16,23,11,'PE']];
 
@@ -18,3 +18,26 @@ for(let j=0;j<56;j++)clubs.push([foreignCities[j%28]+(j<28?' União':' Atlético
 for(let [j,city] of ['Londres','Madrid','Milão','Tóquio','Cairo','Cidade do México','Auckland'].entries())clubs.push([city+' Estrelas','M0'+j,palette[j%6],'#eeeeee',77+j%7]);
 const domesticIds=Array.from({length:104},(_,i)=>i);
 function clubLabel(i){return i<20?'A':i<40?'B':i<60?'C':i<104?'D':'INT'}
+
+// Original fictional alviverde identity. Stable ID 0 preserves competition and save references.
+const valeClubId=0;
+const valeAthletes=[
+ ['Marcos Valente',81,64,82,72,89],
+ ['Rafael Monteiro',85,72,84,85,48],
+ ['Gustavo Barreto',79,68,80,89,48],
+ ['Murilo Azevedo',80,69,82,87,48],
+ ['Caio Lacerda',87,74,84,83,48],
+ ['Danilo Siqueira',81,77,88,88,48],
+ ['Bruno Esteves',82,79,86,84,48],
+ ['Lucas Veiga',83,88,90,76,48],
+ ['Gabriel Nogueira',89,84,84,72,48],
+ ['Pedro Ferraz',85,89,79,73,48],
+ ['Vinícius Duarte',90,84,83,71,48],
+ ['André Batista',76,63,77,68,83],
+ ['Renan Tavares',78,66,77,84,48],
+ ['Igor Almeida',83,70,81,82,48],
+ ['Mateus Rocha',80,76,85,83,48],
+ ['Davi Campos',85,81,86,74,48],
+ ['Wesley Ramos',89,80,79,69,48],
+ ['Breno Martins',82,86,77,70,48]
+];
