@@ -28,7 +28,7 @@ function buildThreeActors(T,scene){
  r.legs.forEach((l,i)=>{let stride=Math.sin(a+i*Math.PI)*run*.62+(kind==='stepover'||kind==='elastic'?Math.sin(prog*Math.PI*2+i*Math.PI)*.38:0);l.leg.rotation.x=stride+(['kick','volley','bicycle','pass','receive'].includes(kind)&&i===1?-wave*(kind==='receive'?.35:kind==='pass'?.75:1.2):0)+(kind==='slide'?wave*.85:0);l.knee.rotation.x=Math.max(0,-stride)*.65;l.thigh.material=mat(shorts)});
  r.arms.forEach((arm,i)=>{arm.sleeve.material=mat(shirt);arm.arm.rotation.x=-Math.sin(a+i*Math.PI)*run*.46-(kind==='catch'||kind==='keeperhigh'||kind==='keeperlow'||kind==='dive'||kind==='celebrate'?wave*1.7:0);arm.arm.rotation.z=(i?1:-1)*(kind==='catch'||kind==='keeperhigh'||kind==='keeperlow'||kind==='dive'||kind==='celebrate'?.85:kind==='shield'?.48:.10)});
  }
- function update(dt){for(let p of players)sync(p,controlledMarker(p),dt);sync(referee,false,dt);
+ function update(dt){let ceremony=phase==='ceremony';if(ceremony)for(let r of rigs.values())r.root.visible=false;for(let p of players)sync(p,!ceremony&&controlledMarker(p),dt);if(!ceremony)sync(referee,false,dt);ballRoot.visible=bs.visible=!ceremony;
  ballRoot.position.set(ball.x||0,Math.max(.22,ball.y||.22),ball.z||0);ballMesh.rotation.x+=(ball.vz||0)*dt/.22;ballMesh.rotation.z-=(ball.vx||0)*dt/.22;bs.position.set(ball.x||0,.017,ball.z||0);bs.material.opacity=.28/(1+Math.max(0,(ball.y||.22)-.22)*.5);
  }
  function dispose(){for(let r of rigs.values()){if(r.skinned){r.skinned.mixer.stopAllAction();r.skinned.mixer.uncacheRoot(r.skinned.model)}}// Scene traversal owns attached GPU assets; dispose only cache entries not attached.
