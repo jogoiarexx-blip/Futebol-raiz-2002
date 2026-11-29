@@ -4,7 +4,7 @@ function interceptTime(p,trajectory=null){let best=Infinity;for(let {t,pt} of tr
 function chooseChaser(t,trajectory=null){let best,bestD=Infinity;let owner=byId(ball.owner);for(let p of players){if(p.sent||p.t!==t||p.role==='GOL')continue;let d=owner?dist(p,ball):interceptTime(p,trajectory)*8;if(d<bestD){bestD=d;best=p}}return best?.id}
 
 function ai(p,dt,owner,chasers){let s=side(p.t),difficulty=settings.difficulty,speed=p.t===1?5.0+difficulty*.55:5.4,poss=owner?.t===p.t,enemy=owner&&owner.t!==p.t,shape=collective.teams[p.t]||tacticalShape(p.t);
-if(p.role==='GOL'){let gx=-s*49.5,gz=clamp(ball.z*.19,-3.3,3.3);if(owner?.id===p.id){move(p,0,0,0,dt);if(p.cd<=0&&p.t===1)pass(p);return}
+if(p.role==='GOL'){let gx=-s*49.5,gz=clamp(ball.z*.19,-3.3,3.3);if(owner?.id===p.id){move(p,0,0,0,dt);if(p.cd<=0&&!isHumanAthlete(p))pass(p);return}
 let rush=keeperRushTarget(p);if(rush){move(p,(rush.x-p.x)*.9,(rush.z-p.z)*.9,8.8,dt);if(owner&&owner.t!==p.t&&dist(p,owner)<1.7&&p.cd<=0)tackle(p,false);return}
 if(ball.owner<0&&ball.vx*s<-3){for(let t=.1;t<=1.5;t+=.1){let pt=predictBall(t);if(pt.x*s<-49){if(Math.abs(pt.z)<5.8&&pt.y<3){gz=clamp(pt.z,-4.7,4.7);gx=-s*50;if(Math.abs(p.z-gz)>.8&&t<.4)keeperDive(p,gz)}break}}}
 else if(ball.x*s<-38&&Math.abs(ball.z)<15){gx=s*clamp(ball.x*s-3.2,-51.1,-42);gz=clamp(ball.z*.78,-8,8)}
