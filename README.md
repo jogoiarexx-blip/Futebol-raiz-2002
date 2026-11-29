@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.33
+# Futebol Raiz 2002 — V0.34
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -298,3 +298,11 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - P2P mantém protocolo 32; bloqueia ações durante negociação ICE e requer nova entrada do convidado após recuperação. Não há validação de rede real.
 - Testes focados: 4/5/20/44 clubes com 6/10/38/86 rodadas e 12/20/380/1892 jogos sem duplicatas; classificação, resultado inválido sem mutação, XI e cálculos táticos. Protótipo: 10 atletas, espera de saída, gol, reinício CPU e fim. HTML gerado (14.181 caracteres no exemplo), scripts embutidos, título escapado e primeiro quadro em Canvas simulado. Futebol Raiz: 20 módulos, saída e 60 s de simulação, 20 alvos táticos, escalação válida; primeiro harness falhou no body simulado e segundo passou. Testes permanentes incluídos; suíte Node completa, navegador real, WebRTC, controle físico e deploy Pages não confirmados.
 - Painel estimado: motor 94%, gráficos 87%, animações 93%, jogabilidade 97%, arbitragem 88%, IA 92%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 87%, local 83%, desempenho 82%, GameForge 68%, interface 90%. Média comparável dos 13 indicadores: 87% arredondada. Cobertura estimada, não medida de qualidade.
+
+## V0.34 — GameForge: campeonatos e multiplayer de protótipos
+- GameForge recebeu GF-SPORTS-04: equipes de 3, 5 ou 7 atletas, temporada de 2–16 clubes, classificação, folgas, resultados simulados dos outros clubes e campeão. Temporada em memória.
+- GDD esportivo explicitamente identificado no botão principal offline encaminha ao laboratório dedicado, sem substituir projeto anterior. Prévia e exportação HTML autônomo. Não integrado ao ZIP/editor/QA geral; 3D e importação automática GLB pendentes.
+- GF-P2P-02: transporte genérico experimental com host autoritativo, estados/movimento descartáveis, ações confiáveis, controle de sequência, configuração idêntica e watchdog de 1,5 s. Amistosos versus nos protótipos exportados, troca manual de códigos. Não há servidor de salas, TURN fornecido, campeonato online ou integração automática aos demais gêneros.
+- Futebol Raiz mantém protocolo 32, exige fluxo recente de movimento para aceitar ações discretas após interrupção e indica pausa/recuperação no HUD.
+- Testes focados: 6/10/14 atletas, saída visitante, temporada com cinco clubes, dez rodadas, duas folgas e 24 pontos em oito vitórias sem duplicação; HTML gerado e primeiro quadro simulado; transporte simulado com handshake, ações, estados, descarte de entradas antigas, watchdog e retomada. Sintaxe validada. Testes permanentes adicionados, suíte Node completa, partida visual, WebRTC real e implantação Pages não confirmados. Sem novas medições de FPS.
+- Painel estimado: motor 94%, gráficos 87%, animações 93%, jogabilidade 97%, arbitragem 88%, IA 92%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 88%, local 83%, desempenho 82%, GameForge 75%, interface 90%. Média comparável dos 13 indicadores: 88% arredondada. Estimativa de cobertura, não qualidade medida.
