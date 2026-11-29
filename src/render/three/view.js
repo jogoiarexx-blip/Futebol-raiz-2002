@@ -21,7 +21,7 @@ async function initThree(){
 }
 function drawThree(dt){
  const v=threeView,r=v.renderer;if(v.status!=='ready'||!r)return false;
- const quality=presentationQuality(),scale=performanceScale();if(v.width!==W||v.height!==H||v.quality!==quality||v.scale!==scale){
+ const quality=presentationQuality(),scale=performanceScale();if(quality&&raizModels.status==='idle')initRaizModels();if(v.width!==W||v.height!==H||v.quality!==quality||v.scale!==scale){
   v.width=W;v.height=H;v.quality=quality;v.scale=scale;r.setPixelRatio(Math.max(.45,Math.min(devicePixelRatio||1,quality?1.25:.85)*scale));r.setSize(Math.max(1,W),Math.max(1,H),false);v.camera.aspect=Math.max(1,W)/Math.max(1,H);v.camera.updateProjectionMatrix();v.stage.detail.visible=!!quality;
  }
  if(v.night!==settings.night){v.night=settings.night;let color=settings.night?0x142338:0x88b6c3;v.scene.background.set(color);v.scene.fog.color.set(color);v.sky.intensity=settings.night?1.12:2;v.sun.intensity=settings.night?1.0:1.45;v.sun.color.set(settings.night?0xd8e7ff:0xfff0cc)}
