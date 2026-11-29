@@ -65,3 +65,89 @@ body.mobile #score{height:32px;top:11px}body.mobile #score .club,body.mobile #sc
 @media(prefers-reduced-motion:reduce){.raizNav .mode{transition:none}}
 
 #awardOverlay{position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(180deg,#101d2ac9,transparent 30%,transparent 72%,#101d2abb);color:white}#awardOverlay[hidden]{display:none}.awardLabel{position:absolute;top:5%;left:50%;transform:translateX(-50%);text-align:center;width:min(90%,500px);text-shadow:0 2px 6px #000}.awardLabel small{letter-spacing:.22em;color:#f4d570}.awardLabel h2{margin:8px 0}.awardLabel button{pointer-events:auto;margin-top:8px}.championBanner{flex-wrap:wrap}
+
+/* FR2002 — Broadcast Premium: match HUD and pre-match presentation. */
+#hud{--hud-navy:linear-gradient(165deg,#203d74f5,#0b2049f5 48%,#04132ef5);--hud-line:#8ca9e7;--hud-gold:#ffe03c;--hud-edge:8px}
+#score{top:max(18px,env(safe-area-inset-top));height:46px;padding:0 9px;gap:5px;background:var(--hud-navy);border:1px solid var(--hud-line);border-bottom:2px solid #e5bf35;border-radius:5px 14px;filter:none;box-shadow:0 3px 7px #0007;font-style:italic;font-variant-numeric:tabular-nums}
+#score .club{padding:5px 10px;border-bottom:3px solid var(--kit);color:#fff;text-shadow:0 1px 2px #000;min-width:45px;text-align:center}
+#score .goals{height:100%;display:grid;place-items:center;background:linear-gradient(110deg,#f8cd20,#fff06a,#e6af09);color:#07162c;border-radius:4px 10px;padding:4px 14px;min-width:78px;font-size:1.3em;text-shadow:none}
+.scoreCrest .clubCrest{width:30px;height:30px}
+#broadcastMode{top:-12px;background:#061630;border:1px solid #7892c9;color:#f9df61;font-size:9px;white-space:nowrap;font-style:normal;padding:2px 8px}
+#clock{top:65px;background:var(--hud-navy);border:1px solid #6d8bc1;border-radius:3px 9px;padding:4px 12px;color:#fff;font-size:13px;font-variant-numeric:tabular-nums;box-shadow:0 2px 4px #0005}
+#pauseBtn{top:max(14px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:var(--hud-navy);border:1px solid var(--hud-line);border-radius:5px 12px;color:#fff;padding:8px 13px}
+#hud::after{content:"FR 2002";position:absolute;top:17px;left:16px;color:#ffe05a;font:bold italic 14px Arial;letter-spacing:.04em;text-shadow:0 2px 3px #000;pointer-events:none}
+#playerCard,#localPlayerCard{background:var(--hud-navy);border:1px solid #8ca9e7;border-left:4px solid #ffe03c;border-radius:5px 14px;padding:7px 10px;box-shadow:0 3px 6px #0006;max-width:min(38vw,310px);min-width:175px}
+#playerCard b,#localPlayerCard b{font-style:italic;font-size:clamp(12px,1.7vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;line-height:1.15}
+#pRole,#p2Role{display:block;font-size:10px;color:#c4d5f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+#localPlayerCard{border-left:1px solid #8ca9e7;border-right:4px solid #6edbff}
+#stamina,.p2Stamina{height:7px;background:#020e24;border:1px solid #8da7ce70;border-radius:2px;overflow:hidden;margin-top:5px}
+#stamina i,.p2Stamina i{background:linear-gradient(90deg,#30b96a,#d6ec45);transition:none}
+.p2Stamina i{background:linear-gradient(90deg,#2b9dd5,#9bf0ff)}
+#stamina::before,.p2Stamina::before{content:"";position:absolute;pointer-events:none}
+#power{height:9px;background:#020e24;border:1px solid #8da7ce;border-radius:2px;overflow:hidden}
+#power i{background:linear-gradient(90deg,#2ac75f,#f5e33a 65%,#f15f31)}
+#shotHint{color:#ffe95e;font-weight:900;font-variant-numeric:tabular-nums}
+#radar{background:#07252a;border:1px solid #91aee1;border-bottom:2px solid #f3d739;border-radius:5px 12px;box-shadow:0 3px 7px #0007;width:150px;height:auto;aspect-ratio:180/104;bottom:max(12px,env(safe-area-inset-bottom))}
+#status{top:24%;background:var(--hud-navy);border:1px solid #8ca9e7;border-left:5px solid #ffe03c;border-radius:4px 14px;color:#fff;font-style:italic;max-width:90vw;white-space:normal;padding:9px 22px;box-shadow:0 4px 10px #0005}
+#help{background:var(--hud-navy);border:1px solid #5976ab;border-radius:5px 12px;max-width:265px;font-size:10px;color:#e0eaff;padding:7px 9px}
+#netHud,#perfHud{background:#061831eb;border:1px solid #6888be;color:#d8e8ff}
+#netHud{top:91px}#perfHud{top:39px}
+#commentary{background:#071a3bef;border-left:3px solid #ffe03c;border-radius:4px 10px}
+#replayOverlay{background:#0b2049f5!important;border-left-color:#ffe03c!important}
+@media(min-width:1000px) and (min-height:560px){body:not(.mobile):not(.localVersus) #radar{left:16px;transform:none;width:165px}body:not(.mobile):not(.localVersus) #playerCard{left:193px;bottom:16px}}
+body.localVersus #radar{left:50%;transform:translateX(-50%)}
+body.mobile #score{top:max(13px,env(safe-area-inset-top));height:33px;gap:2px;padding:0 4px;font-size:12px}
+body.mobile #score .club{padding:3px 5px;min-width:29px}
+body.mobile #score .goals{padding:2px 7px;min-width:48px}
+body.mobile .scoreCrest .clubCrest{width:20px;height:20px}
+body.mobile #broadcastMode{top:-10px;font-size:7px;padding:1px 5px}
+body.mobile #clock{top:49px;font-size:10px;padding:3px 7px}
+body.mobile #netHud{top:70px;font-size:9px}
+body.mobile #hud::after{display:none}
+body.mobile #perfHud{top:7px;font-size:9px}
+body.mobile #playerCard{left:max(8px,env(safe-area-inset-left));bottom:164px;min-width:110px;max-width:43vw;padding:5px 7px}
+body.mobile #playerCard b,body.mobile #localPlayerCard b{font-size:12px}
+body.mobile #pRole,body.mobile #p2Role{font-size:9px}
+body.mobile #radar{width:104px;bottom:8px}
+body.mobile #pauseBtn{top:7px;right:7px;padding:6px 9px}
+body.mobile #stamina,body.mobile .p2Stamina{height:5px}
+@media(orientation:portrait) and (pointer:coarse){body.mobile #radar{bottom:225px;width:96px}body.mobile #playerCard{bottom:147px}}
+@media(orientation:landscape) and (max-height:390px){body.mobile #playerCard{bottom:152px;max-width:30vw}body.mobile #radar{width:86px}}
+body.mobile.localVersus #playerCard{bottom:8px;max-width:33vw}body.mobile.localVersus #localPlayerCard{bottom:8px;right:8px;min-width:100px;max-width:33vw;padding:5px 7px}
+body.mobile.localVersus #radar{bottom:8px;width:90px}
+/* Team selector, uniform and tactical board. */
+.clubPicker{background:linear-gradient(150deg,#142e5c,#07152e);border-color:#8ca9e7;color:#f5f8ff;box-shadow:0 0 0 100vmax #030b21bf}
+.pickerHead{border-bottom:2px solid #e5c438;padding-bottom:10px;margin-bottom:10px}.pickerHead h2{color:#fff;font-style:italic;text-transform:uppercase;font-weight:900}
+.clubPicker input,.clubPicker select{background:#081b3d;border:1px solid #6d8bc1;color:#fff}
+.clubPicker .secondary,.clubChoice{background:linear-gradient(135deg,#1e3b70,#081a3b);border:1px solid #5976ab;color:#fff}
+.clubChoice:hover,.clubChoice:focus-visible,.clubChoice[aria-current="true"]{border-color:#ffe03c;box-shadow:inset 3px 0 #ffe03c}
+.clubChoice small{color:#c0d2f3}
+.raizKit{display:block;width:48px;height:62px;flex-shrink:0;filter:drop-shadow(0 2px 2px #0006)}
+.teamTile .raizKit{width:62px;height:76px}
+.clubChoice .raizKit{width:32px;height:42px;margin-left:auto}
+.raizKitRow{display:flex;align-items:center;justify-content:center;gap:12px}
+.raizKitInfo{font-size:10px;color:#e5d35c;text-align:center}
+.raizSection{color:#f5f8ff;--section-line:#6686bc}
+#screen:has(.raizSection){background:linear-gradient(125deg,#06132df5,#132e58e8)}
+#panel:has(.raizSection){width:min(1050px,100%)}
+.raizSection .big{font-style:italic;text-transform:uppercase;letter-spacing:-.035em;color:#fff;border-bottom:2px solid #e5bf35;padding-bottom:10px}
+.raizSection .eyebrow{color:#ffe03c}
+.raizSection .sub,.raizSection label{color:#c6d8fa}
+.raizSection select,.raizSection input{background:#091c3c;border-color:#6686bc}
+.raizSection .primary{background:linear-gradient(110deg,#d5eb48,#ffe03c,#edb921);color:#081526}
+.raizSection .secondary{background:#153365;border-color:#6e8dc5}
+.raizSection .squadLayout{grid-template-columns:minmax(150px,1fr) minmax(0,1.65fr);gap:16px;align-items:start}
+.raizSection .squadLayout>div:last-child{overflow:auto}
+.raizSection .tacticalPitch{width:min(100%,270px);background:repeating-linear-gradient(0deg,#1b6249 0 12.5%,#247454 12.5% 25%);border:2px solid #a2c2de;box-shadow:0 4px 10px #0005}
+.raizSection .tacticalPitch span{background:#0a1d43;border:1px solid #ffe03c;border-radius:4px;min-width:26px;box-shadow:0 2px 3px #0005}
+.raizSection .squadTable th{background:#173466;color:#fbe26c}
+.raizSection .squadTable td,.raizSection .squadTable th{border-color:#49638f;padding:7px 4px}
+.raizSection .squadTable tr:nth-child(even){background:#15315b65}
+.raizSection .squadTable td:first-child{color:#f6dc55;font-weight:bold}
+.raizUniformPreview{display:flex;align-items:center;gap:14px;padding:12px;background:linear-gradient(145deg,#17366b,#081a3a);border:1px solid #6888be;border-radius:5px 13px;margin:10px 0}
+.raizUniformPreview .raizKit{width:76px;height:95px}
+.raizUniformPreview strong{display:block;color:#ffe03c;font-style:italic;font-size:18px}
+.raizUniformPreview small{color:#c0d2f3}
+.introCard{background:linear-gradient(145deg,#183669,#091b3c);border-color:#7695d0;border-top:4px solid #ffe03c}
+.introCard .eyebrow{color:#ffe03c}.introCard .primary{background:#ffe03c;color:#081526}
+@media(max-width:650px){.raizSection .squadLayout{grid-template-columns:1fr}.raizSection .tacticalPitch{width:165px}.teamTile .raizKit{width:40px;height:50px}.raizKitRow{gap:5px}.raizSection .squadTable td,.raizSection .squadTable th{padding:5px 3px}}
