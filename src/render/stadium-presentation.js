@@ -1,8 +1,8 @@
 'use strict';
 // Stadium variants are presentation-only and deterministic for online matches.
 const stadiumVariants=['Municipal','Arena das Bandeiras','Caldeirão Nacional','Parque das Arquibancadas','Arena do Brasil'];
-function stadiumStyle(){return ((settings.home%5)+5)%5}
-function stadiumName(){return stadiumVariants[stadiumStyle()]}
+function stadiumStyle(){return settings.home===valeClubId?4:((settings.home%5)+5)%5}
+function stadiumName(){return settings.home===valeClubId?'Arena Alviverde':stadiumVariants[stadiumStyle()]}
 function replayCamera(){if(phase!=='replay'||!goalReplay.goal)return null;let g=goalReplay.goal,age=goalReplay.clock;return {x:clamp(g.x*.62+ball.x*.18,-39,39),z:clamp(ball.z*.32,-12,12),height:age<2?19:14,depth:age<2?34:27,fov:43}}
 const awardScene={title:'',clock:0,group:null,stage:null,players:null};
 function openAward(title){if(phase!=='finished'||!title)return;awardScene.title=title;awardScene.clock=0;phase='ceremony';$('screen').style.display='none';$('hud').style.display='none';let el=$('awardOverlay');el.hidden=false;$('awardTitle').textContent=title;$('awardClub').textContent=club(0)[0];$('awardClose').onclick=closeAward}
