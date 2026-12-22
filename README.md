@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.37
+# Futebol Raiz 2002 — V0.38
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -327,3 +327,10 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Contato corporal amortece aproximações; removido amortecimento artificial da bola perto da linha de fundo. Cache de trajetória invalida quando estado da bola ou gramado muda e compartilha previsões da recepção e IA.
 - Validação integrada focada: 20 módulos, DOM/áudio/HUD/replay simulados, 120 s de passos da física, saída de bola, fechamento de ângulo, invalidação do cache, corte defensivo, rebote e contato corporal. 34.036 previsões calculadas e 20.369 reutilizações (37,4% dos 54.405 pedidos ao cache); não representa aumento de FPS. Regressão permanente tests/defense-ai.cjs adicionada, não executada via suíte Node completa. Navegador, gamepad físico, WebRTC, FPS e implantação Pages ainda não verificados. Protocolo 32 e GameForge externo mantidos.
 - Painel estimado: motor 97%, gráficos 87%, animações 94%, jogabilidade 98%, arbitragem 91%, IA 96%, campeonatos 90%, Liga Master 92%, narração 78%, P2P 88%, local 83%, desempenho 85%, GameForge 75%, interface 90%. Média comparável arredondada: 89%. Estimativa de cobertura, não qualidade medida.
+
+
+## V0.38 — Estabilidade e regressões
+- Atualizados os simuladores de DOM dos testes: suporte a `dataset` usado pela narração. Ajustados os limites de rebote lateral (4–10 m/s com bloqueio temporário) e a estrutura atual do GLB (28 clipes, 13 juntas, 2.284 triângulos), sem reduzir as verificações de integridade.
+- Corrigida perda de foco: reinicia o joystick virtual e o identificador do ponteiro, pausa partidas offline também durante reposições e envia entrada neutra P2P com número de sequência e pressão desativada. Protocolo 32 e saves preservados.
+- Regressão `tests/input-stability.cjs`: reproduziu a ausência da sequência antes da correção e passou depois. Novo comando `node tests/run-all.cjs` executa os 15 testes independentes com verificação de saída e timeout. Node v24.24.0: 15/15 aprovados; 48 scripts JS verificados com `node --check`.
+- Edição 0.38 nos menus principal, local e P2P. Sem alterações de modelos, balanceamento da física, campeonatos ou renderização. Testes usam DOM e transporte simulados; navegador real, gamepads físicos, WebRTC real, FPS e implantação Pages continuam por validar.
