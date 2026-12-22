@@ -15,7 +15,34 @@ p.pose={type:p.diveUntil>simTime?'dive':ball.y>1.25?'keeperhigh':'keeperlow',sta
 else if(relative>13&&rnd()<clamp((relative-(incoming?25:13))*.022+(75-control)*.004+(100-(p.stamina??100))*.0015+(ball.y>.65?.05:0),0,incoming?.20:.65)){ball.vx=ball.vx*.24+p.fx*1.3;ball.vz=ball.vz*.24+p.fz*1.3;ball.vy=.7;ball.curve=0;ball.lock=.14;ball.kicker=p.id;ball.last=p.t;ball.receiver=null;p.cd=.12;return}
 ball.owner=p.id;ball.last=p.t;ball.receiver=null;ball.curve=0;ball.vx=p.vx;ball.vz=p.vz;ball.vy=0;ball.lock=.16;p.cd=keeper?.5:.12;p.touchUntil=simTime+clamp((classicMode()?.14:.24)/traits(p).control,.10,.32);if(!keeper){p.pose={type:'receive',start:simTime,duration:.18,foot:traits(p).foot};if(running>2&&incoming){let reach=.62+Math.min(.5,running*.055),blend=.35;ball.x=ball.x*(1-blend)+(p.x+p.vx/running*reach)*blend;ball.z=ball.z*(1-blend)+(p.z+p.vz/running*reach)*blend}}selectHuman(p);if(controlledTeam(p.t)&&!flushClassic(p))autoReturnPass(p)
 }
-function acquireBall(previous=null){let from=previous||ball,dx=ball.x-from.x,dz=ball.z-from.z,l2=dx*dx+dz*dz;let boundary=1;if(Math.abs(ball.x)>52.72&&dx)boundary=Math.min(boundary,(Math.sign(ball.x)*52.72-from.x)/dx);if(Math.abs(ball.z)>34.2&&dz)boundary=Math.min(boundary,(Math.sign(ball.z)*34.2-from.z)/dz);let best=null,bt=Infinity,bd=Infinity;for(let q of players){if(q.sent||q.cd>0||ball.lock>0&&(ball.kicker==null||q.id===ball.kicker))continue;let keeper=q.role==='GOL'&&ownBox(q),reach=keeper?keeperReach(q):null,height=keeper?reach.height:1.15,r=keeper?reach.radius:classicMode()&&intendedReceiver(q)?1.23:1.08;let x=from.x-q.x,z=from.z-q.z,c=x*x+z*z-r*r,t=0;if(c>0){if(l2<1e-9)continue;let dot=x*dx+z*dz,disc=dot*dot-l2*c;if(disc<0)continue;t=(-dot-Math.sqrt(disc))/l2}if(t<0||t>boundary||t>1)continue;let y=from.y+(ball.y-from.y)*t;if(y>height){if(ball.y>=height||ball.y>=from.y)continue;t=Math.max(t,(height-from.y)/(ball.y-from.y));if(t>boundary||t>1)continue}let d=(x+dx*t)**2+(z+dz*t)**2;if(d>r*r+1e-6)continue;if(t<bt-1e-6||Math.abs(t-bt)<1e-6&&d<bd){best=q;bt=t;bd=d}}if(best){ball.x=from.x+dx*bt;ball.z=from.z+dz*bt;ball.y=from.y+(ball.y-from.y)*bt;trapBall(best)}}
+// Approximate the goal frame as three cylinders expanded by the ball radius.
+const goalFrameRadius=.22+.0575;
+function goalFrameHit(from,to){
+ let dx=to.x-from.x,dy=to.y-from.y,dz=to.z-from.z,best=null;
+ for(let side of [-1,1]){
+  let gx=side*52.5;if(Math.min(from.x,to.x)>gx+goalFrameRadius||Math.max(from.x,to.x)<gx-goalFrameRadius)continue;
+  for(let bar of [-1,1,0]){
+   let cross=bar===0,a=from.x-gx,b=cross?from.y-2.44:from.z-bar*3.66,v=cross?dy:dz;
+   let A=dx*dx+v*v,B=a*dx+b*v,C=a*a+b*b-goalFrameRadius**2,disc=B*B-A*C;
+   if(A<1e-10||B>=0||disc<0)continue;
+   let t=C<=0?0:(-B-Math.sqrt(disc))/A;if(t<0||t>1||best&&t>=best.t)continue;
+   let x=from.x+dx*t,y=from.y+dy*t,z=from.z+dz*t;
+   if(cross?Math.abs(z)>3.66+goalFrameRadius:y<0||y>2.44+goalFrameRadius)continue;
+   let nx=x-gx,n=cross?y-2.44:z-bar*3.66,len=Math.hypot(nx,n);
+   if(len<1e-8){nx=-Math.sign(dx||side);n=0;len=1}
+   best={t,x,y,z,nx:nx/len,ny:cross?n/len:0,nz:cross?0:n/len};
+  }
+ }
+ return best;
+}
+function reboundGoalFrame(hit){
+ let {nx,ny,nz}=hit,dot=ball.vx*nx+ball.vy*ny+ball.vz*nz;
+ ball.x=hit.x+nx*.004;ball.y=Math.max(.22,hit.y+ny*.004);ball.z=hit.z+nz*.004;
+ if(dot<0){ball.vx-=1.66*dot*nx;ball.vy-=1.66*dot*ny;ball.vz-=1.66*dot*nz}
+ ball.curve*=.45;ball.lock=.12;ball.kicker=null;
+ beep('post');sayFootball('post','',3);
+}
+function acquireBall(previous=null,maxFraction=1){let from=previous||ball,dx=ball.x-from.x,dz=ball.z-from.z,l2=dx*dx+dz*dz;let boundary=maxFraction;if(Math.abs(ball.x)>52.72&&dx)boundary=Math.min(boundary,(Math.sign(ball.x)*52.72-from.x)/dx);if(Math.abs(ball.z)>34.2&&dz)boundary=Math.min(boundary,(Math.sign(ball.z)*34.2-from.z)/dz);let best=null,bt=Infinity,bd=Infinity;for(let q of players){if(q.sent||q.cd>0||ball.lock>0&&(ball.kicker==null||q.id===ball.kicker))continue;let keeper=q.role==='GOL'&&ownBox(q),reach=keeper?keeperReach(q):null,height=keeper?reach.height:1.15,r=keeper?reach.radius:classicMode()&&intendedReceiver(q)?1.23:1.08;let x=from.x-q.x,z=from.z-q.z,c=x*x+z*z-r*r,t=0;if(c>0){if(l2<1e-9)continue;let dot=x*dx+z*dz,disc=dot*dot-l2*c;if(disc<0)continue;t=(-dot-Math.sqrt(disc))/l2}if(t<0||t>boundary||t>1)continue;let y=from.y+(ball.y-from.y)*t;if(y>height){if(ball.y>=height||ball.y>=from.y)continue;t=Math.max(t,(height-from.y)/(ball.y-from.y));if(t>boundary||t>1)continue}let d=(x+dx*t)**2+(z+dz*t)**2;if(d>r*r+1e-6)continue;if(t<bt-1e-6||Math.abs(t-bt)<1e-6&&d<bd){best=q;bt=t;bd=d}}if(best){ball.x=from.x+dx*bt;ball.z=from.z+dz*bt;ball.y=from.y+(ball.y-from.y)*bt;trapBall(best);return true}return false}
 
 function kick(p,x,z,speed,lift){noteAudioTouch(p);releaseDeadBall(p);ball.directThrow=null;ball.kicker=p.id;p.shieldUntil=0;let dx=x-ball.x,dz=z-ball.z,d=Math.hypot(dx,dz)||1;ball.vx=dx/d*speed;ball.vz=dz/d*speed;ball.vy=lift;ball.y=.22;ball.owner=-1;ball.last=p.t;ball.lock=.19;ball.curve=0;ball.receiver=null;offside=null;p.cd=.32;p.pose={type:'kick',start:simTime,duration:.32,foot:kickFoot(p,x,z)};beep('kick');}
 // Direction comes first for humans; tactical preference only breaks near-angle ties.

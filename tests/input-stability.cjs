@@ -17,3 +17,10 @@ vm.runInContext("mode='friendly';phase='restart';var paused=0;pause=()=>paused++
 listeners.get('blur')();
 assert.equal(vm.runInContext('paused',context),1,'pause offline restart on focus loss');
 console.log('PASS: focus loss neutralizes sequenced input and stick, pauses offline restart.');
+
+vm.runInContext("mode='online';net.role='guest';phase='play';var actions=[];guestAction=(a,down)=>actions.push([a,down])",context);
+listeners.get('keyup')({key:'j'});
+listeners.get('keyup')({key:'ArrowRight'});
+listeners.get('keyup')({key:'k'});
+assert.equal(vm.runInContext('JSON.stringify(actions)',context),'[["j",false],["k",false]]','release only actionable keys, no duplicate pass');
+console.log('PASS: guest key release emits only the intended actions.');

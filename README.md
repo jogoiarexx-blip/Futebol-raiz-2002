@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.38
+# Futebol Raiz 2002 — V0.39
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -334,3 +334,11 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Corrigida perda de foco: reinicia o joystick virtual e o identificador do ponteiro, pausa partidas offline também durante reposições e envia entrada neutra P2P com número de sequência e pressão desativada. Protocolo 32 e saves preservados.
 - Regressão `tests/input-stability.cjs`: reproduziu a ausência da sequência antes da correção e passou depois. Novo comando `node tests/run-all.cjs` executa os 15 testes independentes com verificação de saída e timeout. Node v24.24.0: 15/15 aprovados; 48 scripts JS verificados com `node --check`.
 - Edição 0.38 nos menus principal, local e P2P. Sem alterações de modelos, balanceamento da física, campeonatos ou renderização. Testes usam DOM e transporte simulados; navegador real, gamepads físicos, WebRTC real, FPS e implantação Pages continuam por validar.
+
+
+## V0.39 — Física do gol, contato e arbitragem
+- A bola livre testa continuamente as traves e o travessão por aproximação cilíndrica com raio combinado de bola e armação. Detecta impactos antes da saída de campo e rebate pela normal de contato; preserva uma interceptação de atleta anterior ao impacto. A abertura válida do gol considera o raio combinado. O restante do passo de 1/60 s após o choque é descartado, evitando atravessamento e sem prometer física rígida integral. O predictor da IA continua analítico de bola livre, sem colisão com a armação.
+- Contato corporal redistribui a separação não realizada quando um atleta está junto aos limites do campo. Mantidos pesos, força e amortecimento existentes.
+- Vantagem em andamento é revertida à falta original se a bola sai e a reposição seria do adversário; reposição favorável preservada. Não é uma revisão integral das regras oficiais.
+- No P2P, soltar a tecla de passe não envia duas ações iguais, e liberar teclas de movimento não transmite falsas ações de chute. Protocolo 32, saves, balanceamento de passes/chutes e modos preservados.
+- Regressão tests/goal-frame.cjs cobre traves dos dois lados, travessão, gol válido, chute para fora, vantagem e contato na borda. tests/input-stability.cjs verifica liberações P2P. Reproduzidos os casos antes das correções; Node 24.24.0: 16/16 testes aprovados, 48 scripts verificados com node --check. Testes de DOM/transporte simulados; navegador real, desempenho, WebRTC entre dispositivos e Pages pendentes.
