@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.39
+# Futebol Raiz 2002 — V0.40
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -342,3 +342,10 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Vantagem em andamento é revertida à falta original se a bola sai e a reposição seria do adversário; reposição favorável preservada. Não é uma revisão integral das regras oficiais.
 - No P2P, soltar a tecla de passe não envia duas ações iguais, e liberar teclas de movimento não transmite falsas ações de chute. Protocolo 32, saves, balanceamento de passes/chutes e modos preservados.
 - Regressão tests/goal-frame.cjs cobre traves dos dois lados, travessão, gol válido, chute para fora, vantagem e contato na borda. tests/input-stability.cjs verifica liberações P2P. Reproduzidos os casos antes das correções; Node 24.24.0: 16/16 testes aprovados, 48 scripts verificados com node --check. Testes de DOM/transporte simulados; navegador real, desempenho, WebRTC entre dispositivos e Pages pendentes.
+
+
+## V0.40 — Inteligência artificial ofensiva e defensiva
+- A CPU compara distância, abertura do gol e bloqueios antes de finalizar. Na saída de bola, procura opções livres, evita entregar a bola para um companheiro impedido e pode recuar o passe sob pressão.
+- A pressão dá preferência a um meio-campista quando ele pode chegar quase tão rápido quanto um zagueiro. Sob ameaça perto do gol, um meio-campista livre fecha a linha de passe pelo centro e a defesa prioriza opções centrais.
+- Controles humanos, saves e protocolo multiplayer mantidos. O sistema usa as regras e física existentes; não garante conclusão de passes ou finalizações.
+- Regressões permanentes: `node tests/tactical-ai.cjs` e suíte completa com `node tests/run-all.cjs`. Próximas etapas em [ROADMAP.md](ROADMAP.md).
