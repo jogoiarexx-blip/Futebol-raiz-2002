@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.40
+# Futebol Raiz 2002 — V0.40.1
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -349,3 +349,9 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - A pressão dá preferência a um meio-campista quando ele pode chegar quase tão rápido quanto um zagueiro. Sob ameaça perto do gol, um meio-campista livre fecha a linha de passe pelo centro e a defesa prioriza opções centrais.
 - Controles humanos, saves e protocolo multiplayer mantidos. O sistema usa as regras e física existentes; não garante conclusão de passes ou finalizações.
 - Regressões permanentes: `node tests/tactical-ai.cjs` e suíte completa com `node tests/run-all.cjs`. Próximas etapas em [ROADMAP.md](ROADMAP.md).
+
+
+## V0.40.1 — Identidade dos clubes da Série A
+- Os 20 clubes da primeira divisão ganham nomes fictícios inspirados em clubes brasileiros, cores ajustadas, escudos vetoriais originais e novas prévias de uniforme. Não são emblemas oficiais nem indicam afiliação.
+- Os escudos aparecem na seleção de clubes, no menu da partida, na apresentação, no placar e no resultado. Os símbolos e formas foram desenhados para funcionar também nos tamanhos pequenos do HUD.
+- IDs, índices, número de clubes, notas e protocolo preservados. As edições do jogador têm prioridade sobre os novos nomes, siglas e cores. Algumas UFs foram atualizadas para combinar com a nova identidade.

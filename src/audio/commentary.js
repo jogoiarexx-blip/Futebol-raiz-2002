@@ -48,7 +48,7 @@ const commentaryLines={
  analysisRed:['Com um jogador a menos, {p} precisa fechar os espaços.','A inferioridade numérica exige atenção defensiva de {p}.','{p} terá de reorganizar a marcação após a expulsão.'],
  analysisFinal:['Em uma final, cada decisão pesa. A concentração é fundamental.','É jogo valendo título. Não dá para desperdiçar as oportunidades.','Numa decisão, o equilíbrio entre atacar e defender é essencial.'],
  analysisDerby:['Clássico é um jogo de muita concentração.','A rivalidade aumenta a pressão, mas o time precisa manter a cabeça no lugar.','Num clássico, o controle emocional também decide.'],
- analysisPal:['O Palmeiras tem um perfil de transição rápida neste jogo.','A proposta do Palmeiras é pressionar em conjunto e acelerar quando recuperar a bola.','O perfil alviverde valoriza a compactação e os espaços para os pontas.'],
+ analysisPal:['O time alviverde tem um perfil de transição rápida neste jogo.','A proposta do time alviverde é pressionar em conjunto e acelerar quando recuperar a bola.','O perfil alviverde valoriza a compactação e os espaços para os pontas.'],
  analysisGoalTie:['Esse gol muda o cenário. As duas equipes voltam a ter as mesmas condições no placar.','O empate dá outra dinâmica à partida.','Agora ninguém tem a vantagem no marcador.'],
  analysisGoalLead:['O gol coloca {p} em vantagem. A reação do adversário será importante.','{p} está na frente. Ainda há jogo pela frente.','Com esse gol, {p} passa a controlar o resultado.'],
  analysisGoalMore:['{p} aumenta a vantagem. O adversário terá de reagir.','O placar fica mais confortável para {p}.','{p} tem uma margem maior, mas não pode relaxar.'],
