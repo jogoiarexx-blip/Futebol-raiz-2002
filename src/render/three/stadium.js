@@ -5,8 +5,27 @@ function buildThreeStadium(T,scene){
  const material=(color)=>{if(!mats.has(color))mats.set(color,new T.MeshLambertMaterial({color}));return mats.get(color)};
  function box(x,y,z,w,h,d,color){let m=new T.Mesh(boxGeo,material(color));m.position.set(x,y,z);m.scale.set(w,h,d);scene.add(m);return m}
  function batch(spec,color){if(!spec.length)return;let m=new T.InstancedMesh(boxGeo,material(color),spec.length),o=new T.Object3D();spec.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.scale.set(a[3],a[4],a[5]);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.instanceMatrix.needsUpdate=true;scene.add(m);return m}
- const pitchTexture=makePitchTexture(T),nets=[];const turf=[];for(let i=0;i<14;i++)turf.push([-52.5+(i+.5)*7.5,-.045,0,7.5,.08,68]);
- const stripes=[batch(turf.filter((_,i)=>i%2===0),0x348b45),batch(turf.filter((_,i)=>i%2),0x28793c)];for(let m of stripes){m.material.map=pitchTexture;m.material.needsUpdate=true}
+ const nets=[],turf=box(0,-.045,0,105,.08,68,0xffffff);
+ turf.material=new T.MeshLambertMaterial({color:0xffffff});
+ let pitchTexture=null,pitchKey='';
+ function syncGrass(quality,style){
+  const weather=matchWeather(),night=!!settings.night;
+  const key=[style,weather,night,!!quality].join('/');
+  if(key===pitchKey)return;
+  pitchKey=key;
+  if(quality){
+   if(!pitchTexture){
+    const c=document.createElement('canvas');c.width=c.height=512;
+    pitchTexture=new T.CanvasTexture(c);turf.material.map=pitchTexture;turf.material.needsUpdate=true;pitchTexture.colorSpace=T.SRGBColorSpace;pitchTexture.anisotropy=2;
+   }
+   paintRaizPitch(pitchTexture.image,style,weather,night);pitchTexture.needsUpdate=true;
+  }
+  turf.visible=!!quality;
+  lowGrass.forEach((m,i)=>{m.visible=!quality;m.material.color.set(raizGrassColors(weather,night)[i])});
+ }
+ const lowGrass=[[],[]];
+ for(let i=0;i<14;i++)lowGrass[i%2].push([-52.5+(i+.5)*7.5,-.045,0,7.5,.08,68]);
+ lowGrass.forEach((a,i)=>lowGrass[i]=batch(a,i?0x28793c:0x348b45));
  box(0,-.18,0,146,.22,106,0x526c45);
  const white=new T.LineBasicMaterial({color:0xf3f4d9});let coords=[];
  function line(x,z,a,b){coords.push(x,.025,z,a,.025,b)}
@@ -36,7 +55,29 @@ function buildThreeStadium(T,scene){
  const lamps=[];for(let x of [-64,64])for(let z of [-47,47]){box(x,8,z,.45,16,.45,0x677982);let lamp=box(x,16,z,4,1.4,.5,0xf3eee0);lamp.material=new T.MeshLambertMaterial({color:0xf3eee0,emissive:0x000000});lamps.push(lamp)}
  for(let x of [-52.5,52.5])for(let z of [-34,34]){box(x,.8,z,.07,1.6,.07,0xf4f4df);box(x+.23,.0+1.42,z,.45,.33,.055,0xf1cf42)}
  const ends=new T.Group();scene.add(ends);for(let s of [-1,1]){let a=[];for(let row=0;row<6;row++)a.push([s*(59+row*1.35),.65+row*.8,0,1.4,.9,72]);ends.add(batch(a,0x687b70))}
- const upper=new T.Group(),arches=new T.Group(),mosaic=new T.Group();scene.add(upper,arches,mosaic);const upperSpec=[],archSpec=[],mosaicSpec=[[],[]];for(let s of [-1,1]){for(let row=0;row<4;row++)upperSpec.push([0,7.6+row*.9,s*(54+row*1.45),134,.86,1.45]);for(let i=0;i<9;i++){let x=(i-4)*15;archSpec.push([x,6.8,s*53,.38,13.6,.38],[x,13.4,s*50,.38,.38,6.2])}for(let row=0;row<3;row++)for(let i=0;i<32;i++){let x=(i-15.5)*2.9;mosaicSpec[(Math.floor(i/4)+row)%2].push([x,2.9+row*.85,s*(44+row*1.8),2.6,.63,.16])}}upper.add(batch(upperSpec,0x687b80));arches.add(batch(archSpec,0xb1c4c9));let mosaicA=batch(mosaicSpec[0],0xffffff),mosaicB=batch(mosaicSpec[1],0xece9cb);mosaicA.material=new T.MeshLambertMaterial({color:0xffffff});mosaicB.material=new T.MeshLambertMaterial({color:0xece9cb});mosaic.add(mosaicA,mosaicB);let lastKit='',lastStyle=-1,lastQuality=-1,netActive=false;function update(){let kit=club(0),key=kit[2]+':'+kit[3],quality=presentationQuality(),style=stadiumStyle(),pal=settings.home===valeClubId,palChanged=pal!==lastPalAds;if(palChanged){lastPalAds=pal;adGold.material.map=(pal?palAds:originalAds)[0];adBlue.material.map=(pal?palAds:originalAds)[1];adGold.material.needsUpdate=adBlue.material.needsUpdate=true}if(key!==lastKit){lastKit=key;bannerMaterial.color.set(kit[2]);mosaicA.material.color.set(kit[2]);mosaicB.material.color.set(kit[3])}if(palChanged||style!==lastStyle||quality!==lastQuality){lastStyle=style;lastQuality=quality;banners.visible=!!quality;technical.visible=!!quality;canopy.visible=support.visible=style===1||style===2||pal;tunnels.forEach(t=>t.visible=style!==0);ends.visible=!!quality&&(style===2||style===4);upper.visible=!!quality&&style===4;arches.visible=!!quality&&style===3;mosaic.visible=!!quality&&(style===1||style===2||style===4);for(let m of stripes){m.material.map=quality?pitchTexture:null;m.material.needsUpdate=true}}if(quality){let age=goalReplay.goal?simTime-goalReplay.goal.t:99,cheer=age>=0&&age<2?1.8:1;let wave=Math.sin(simTime*3)*.06*cheer;mosaic.position.y=wave;for(let i=0;i<flags.length;i++){flags[i].rotation.y=Math.sin(simTime*2.7+i*.7)*.075*cheer;flags[i].position.y=7.1+Math.sin(simTime*3+i*.6)*.065*cheer}}
+ // End terraces share the existing crowd palette. Keep aisles clear.
+ const endFans=[[],[]],fascia=[],trusses=[],upperFans=[[],[]];
+ for(const side of [-1,1]){
+  for(let row=0;row<6;row++)for(let i=0;i<60;i++){
+   if(i%12<2||(i*17+row*7)%13===0)continue;
+   endFans[(i+row)%2].push([side*(59+row*1.35),1.48+row*.8,(i-29.5)*1.18,.46,.76,.5]);
+  }
+  for(let row=0;row<4;row++)for(let i=0;i<100;i++){
+   if(i%10===0)continue;
+   upperFans[(Math.floor(i/5)+row)%2].push([(i-49.5)*1.3,8.39+row*.9,side*(54+row*1.45),.52,.72,.46]);
+  }
+  fascia.push([0,7.13,side*52.94,134,1.1,.26]);
+  for(let i=-5;i<=5;i++){
+   trusses.push([i*12,9.16,side*51.5,.23,.4,7],[i*12,7.4,side*54, .3,3.6,.3]);
+  }
+ }
+ const upper=new T.Group(),arches=new T.Group(),mosaic=new T.Group();scene.add(upper,arches,mosaic);const upperSpec=[],archSpec=[],mosaicSpec=[[],[]];for(let s of [-1,1]){for(let row=0;row<4;row++)upperSpec.push([0,7.6+row*.9,s*(54+row*1.45),134,.86,1.45]);for(let i=0;i<9;i++){let x=(i-4)*15;archSpec.push([x,6.8,s*53,.38,13.6,.38],[x,13.4,s*50,.38,.38,6.2])}for(let row=0;row<3;row++)for(let i=0;i<32;i++){let x=(i-15.5)*2.9;mosaicSpec[(Math.floor(i/4)+row)%2].push([x,2.9+row*.85,s*(44+row*1.8),2.6,.63,.16])}}upper.add(batch(upperSpec,0x687b80));arches.add(batch(archSpec,0xb1c4c9));let mosaicA=batch(mosaicSpec[0],0xffffff),mosaicB=batch(mosaicSpec[1],0xece9cb);mosaicA.material=new T.MeshLambertMaterial({color:0xffffff});mosaicB.material=new T.MeshLambertMaterial({color:0xece9cb});mosaic.add(mosaicA,mosaicB);for(let i=0;i<2;i++){
+  const a=batch(endFans[i],0xffffff),b=batch(upperFans[i],0xffffff);
+  a.material=b.material=i?mosaicB.material:mosaicA.material;ends.add(a);upper.add(b);
+ }
+ const rim=batch(fascia,0xffffff);rim.material=bannerMaterial;upper.add(rim);
+ const braces=batch(trusses,0xb8cbd0);
+ let lastKit='',lastStyle=-1,lastQuality=-1,netActive=false;function update(){let kit=club(0),key=kit[2]+':'+kit[3],quality=presentationQuality(),style=stadiumStyle(),pal=settings.home===valeClubId,palChanged=pal!==lastPalAds;syncGrass(quality,style);if(palChanged){lastPalAds=pal;adGold.material.map=(pal?palAds:originalAds)[0];adBlue.material.map=(pal?palAds:originalAds)[1];adGold.material.needsUpdate=adBlue.material.needsUpdate=true}if(key!==lastKit){lastKit=key;bannerMaterial.color.set(kit[2]);mosaicA.material.color.set(kit[2]);mosaicB.material.color.set(kit[3])}if(palChanged||style!==lastStyle||quality!==lastQuality){lastStyle=style;lastQuality=quality;braces.visible=!!quality&&(style===1||style===2||pal);banners.visible=!!quality;technical.visible=!!quality;canopy.visible=support.visible=style===1||style===2||pal;tunnels.forEach(t=>t.visible=style!==0);ends.visible=!!quality&&(style===2||style===4);upper.visible=!!quality&&style===4;arches.visible=!!quality&&style===3;mosaic.visible=!!quality&&(style===1||style===2||style===4);}if(quality){let age=goalReplay.goal?simTime-goalReplay.goal.t:99,cheer=age>=0&&age<2?1.8:1;let wave=Math.sin(simTime*3)*.06*cheer;mosaic.position.y=wave;for(let i=0;i<flags.length;i++){flags[i].rotation.y=Math.sin(simTime*2.7+i*.7)*.075*cheer;flags[i].position.y=7.1+Math.sin(simTime*3+i*.6)*.065*cheer}}
  let g=goalReplay.goal,age=g?simTime-g.t:99,active=!!g&&age>=0&&age<1.35;if(!active&&!netActive)return;netActive=active;
  for(let n of nets){let arr=n.geometry.attributes.position.array;for(let i=0;i<arr.length;i+=3){let x=n.base[i],y=n.base[i+1],z=n.base[i+2],push=active&&Math.sign(g.x)===n.s?Math.sin(age*15)*Math.exp(-age*3.8)*.72*Math.exp(-((z-g.z)**2+(y-g.y)**2)/3)*clamp((Math.abs(x)-52.5)/2.2,0,1):0;arr[i]=x+n.s*push;arr[i+1]=y;arr[i+2]=z}n.geometry.attributes.position.needsUpdate=true}
  }
