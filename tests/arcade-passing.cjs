@@ -21,7 +21,7 @@ function arrangement(){
  const p=players[9],q=players[8],r=players[7],s=players[6],def=players[19];
  for(const player of players)player.sent=![p,q,r,s].includes(player);
  for(const [a,x,z] of [[p,0,0],[q,10,0],[r,10,9],[s,10,-9],[def,4,0]])Object.assign(a,{x,z,vx:0,vz:0,fx:1,fz:0,cd:0});
- resetClassic();offside=null;penalty=null;deadBall=null;selected=p.id;stick={x:1,z:0};
+ seed=7521;resetClassic();offside=null;penalty=null;deadBall=null;selected=p.id;stick={x:1,z:0};
  ball={x:.55,y:.22,z:0,vx:0,vy:0,vz:0,curve:0,lock:0,owner:p.id,last:0,receiver:null,kicker:null};
  return {p,q,r,s,def};
 }
@@ -35,7 +35,7 @@ check(!classic.buffer[0]&&!classic.aim[0],'single consumption');
 ({p,q,r,s,def}=arrangement());
 action('j');stick={x:0,z:1};action('j');
 def.sent=false;ball.x=def.x;trapBall(def);
-check(ball.owner===def.id&&!classic.buffer[0],'interception cancels the old command');
+check((ball.owner===def.id||ball.owner===-1&&ball.kicker===def.id&&ball.last===def.t)&&!classic.buffer[0],'interception or deflection cancels the old command');
 ({p,q,r,s,def}=arrangement());
 action('j');stick={x:0,z:1};action('j');simTime+=.85;ball.x=q.x-.4;trapBall(q);
 check(ball.owner===q.id&&q.cd<.1&&q.pose.type==='receive','expired command becomes a quick normal trap');

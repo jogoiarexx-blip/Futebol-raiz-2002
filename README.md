@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.40.2
+# Futebol Raiz 2002 — V0.41
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -361,3 +361,11 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - No modo Clássica, o passe rasteiro curto chega mais rápido e o domínio de uma bola rasteira bem direcionada solta o jogador mais cedo, sem cortar sua corrida.
 - Aperte passe antes de receber para tocar de primeira. Há mais tempo para preparar esse comando, e a direção é guardada no instante do toque. Se outro atleta interceptar, o comando é descartado.
 - O passe em profundidade, cruzamento, bolas aéreas, impedimentos e a jogabilidade do modo Simulação mantêm as regras anteriores. Controles, saves e formato do multiplayer foram preservados.
+
+
+## V0.41 — Modelos e animações dos atletas
+- Refinamento original da silhueta da camisa, punhos e solas das chuteiras. GLB procedural compartilhado com 13 juntas, 11 materiais, 2.476 triângulos e 314.660 bytes.
+- 39 clipes no total: 11 novos, incluindo corrida rápida, condução lenta e rápida, pedalada, elástico, corte, desarme, arrancada e suas variantes espelhadas para as habilidades.
+- A seleção visual considera posse, velocidade e ação; a transição mantém a última pose de saída e limita a mistura a dois clipes ativos. LODs simplificados mantêm movimentos de condução e habilidades sem criar materiais exclusivos por jogador. Paleta estável de cinco cores de chuteiras.
+- Mantidos saves, regras, controles, protocolo multiplayer e passes da V0.40.2. Teste de passes fixa semente e aceita interceptação por domínio ou desvio defensivo legítimo, exigindo cancelamento do comando antigo.
+- Regressões: 20/20 testes aprovados com `node tests/run-all.cjs`; scripts em src aprovados com `node --check`. Validação de estrutura GLB e transições em ambiente simulado; aparência em navegador WebGL, FPS, controles físicos e WebRTC real ainda não medidos.
