@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.43
+# Futebol Raiz 2002 — V0.44
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -381,3 +381,10 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - As placas reaproveitam dois mapas de 512 × 96. Trocar para a Arena Alviverde ou voltar atualiza a arte nos mesmos mapas. A textura do campo conserva a chave de clima, horário, estádio e qualidade.
 - Instâncias agrupam bandeiras animadas, estrutura dos gols, postes, painéis de luz e bandeirinhas de escanteio por material. As sombras dos atletas e do árbitro usam um lote dinâmico, separado da sombra da bola. Liberação de buffers de instâncias ao encerrar a cena.
 - 22/22 testes em Node, incluindo render-043 com objetos simulados. Contagens de instâncias e texturas não medem FPS ou chamadas efetivas da GPU.
+
+## V0.44 — Transmissão e preparação da partida
+- O menu mostra o estádio do mandante. Os botões de horário, clima e duração alternam entre os valores disponíveis nas configurações.
+- O placar reúne relógio, progresso de cada tempo, siglas, cores de uniforme com alternativa automática e expulsões por equipe. A barra de energia muda de cor para os dois controles locais.
+- A abertura apresenta os times lado a lado, as condições da partida, as formações e as escalações. Mantidos os controles de pular a abertura e as preferências de apresentação.
+- Os 48 scripts e dois estilos usam a versão na URL para renovar o cache quando o novo HTML chega. Isso não força o GitHub Pages a publicar o HTML.
+- 23/23 testes em Node com DOM simulado, incluindo broadcast-044. Os testes verificam a versão dos recursos e a ordem de carregamento.

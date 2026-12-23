@@ -213,3 +213,49 @@ body.mobile #commentary{max-width:66%;padding:6px 9px;font-size:11px}
 #commentary[data-role="analyst"]{border-left-color:#8fbcff;background:#112d50ef;color:#e6f2ff;font-weight:600}
 
 .raizHighlights{margin:14px 0;padding:12px;background:linear-gradient(145deg,#142d55,#081a37);border:1px solid #6888be;border-left:4px solid #ffe03c;border-radius:6px 14px}.raizHighlights h3{color:#ffe03c;font-size:12px;letter-spacing:.08em;margin:0 0 8px}.raizHighlights p{font-size:13px;color:#e1eaff}.raizHighlights ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}.raizHighlights li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #7899ce40;font-size:12px}.raizHighlights li b{color:#ffe03c;min-width:34px}.raizHighlights li span{margin-left:auto;white-space:nowrap;font-weight:bold;color:#d7e6ff}
+
+/* V0.44 | Menu e transmissão */
+.matchStrip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0 0}
+.matchStrip strong{color:#fff;font-size:14px;overflow-wrap:anywhere}
+.matchStrip>div{display:flex;gap:5px;flex-wrap:wrap}
+.hubSide .matchStrip button{width:auto;margin:0;padding:8px 11px;min-height:36px;background:#122e58;border:1px solid #6488bd;border-radius:6px;color:#f1f7ff;font:700 13px Arial;text-transform:none;letter-spacing:normal}
+.hubSide .matchStrip button:hover,.hubSide .matchStrip button:focus-visible{background:#214c85;border-color:#ffe158;outline:2px solid #ffe158;outline-offset:2px}
+#hud #score{top:max(25px,calc(env(safe-area-inset-top) + 18px));display:flex;align-items:center;gap:4px;height:42px;padding:0 0 0 8px;border:1px solid #7695bd88;border-radius:7px;background:#071831f5;box-shadow:0 4px 12px #0005;font-size:16px;font-variant-numeric:tabular-nums}
+#hud #broadcastMode{left:0;top:-17px;transform:none;border:0;border-radius:5px 5px 0 0;padding:3px 9px;color:#ffe475;background:#071831f5;font:800 9px/11px Arial;letter-spacing:.11em}
+#hud #score .club{padding:5px 7px;min-width:42px;max-width:72px;overflow:hidden;text-overflow:ellipsis;border-bottom:4px solid var(--kit);line-height:1.1}
+#hud #score .goals{padding:0 12px;min-width:74px;border-radius:2px;line-height:1;background:linear-gradient(120deg,#ffeb75,#ffc82d);font:bold 22px/1 Arial;font-variant-numeric:tabular-nums}
+#hud #score #clock{position:static;transform:none;display:grid;place-items:center;align-self:stretch;margin:0 0 0 4px;border:0;border-left:1px solid #ffffff38;border-radius:0 6px 6px 0;background:#12335b;color:#fff;font:700 13px/1 monospace;letter-spacing:0;padding:0 11px;box-shadow:none}
+#halfTrack{position:absolute;height:3px;bottom:-3px;left:1%;width:98%;overflow:hidden;border-radius:2px;background:#06192ec9}
+#halfTrack i{display:block;height:100%;background:#ffdc44;transform-origin:left;transform:scaleX(0)}
+.redCount:not([hidden]){display:grid;place-items:center;min-width:13px;height:18px;padding:0 2px;border-radius:2px;background:#c52439;color:white;font:800 11px Arial}
+#hud #netHud{top:calc(max(25px,env(safe-area-inset-top)) + 49px)}
+#matchIntro .introCard{border-radius:12px;border:1px solid #6185ae;border-top:4px solid #ffda38;background:linear-gradient(130deg,#163b70,#081932 65%);padding:clamp(10px,2vw,22px)}
+#introTeams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;line-height:1.05}
+#introTeams span{overflow-wrap:anywhere;text-align:right}
+#introTeams span:last-child{text-align:left}
+#introTeams small{color:#ffdc44;font-style:normal}
+#introVenue{font-size:clamp(11px,1.6vw,14px);color:#d6e6ff;margin:6px 0}
+#introFormation{font-size:13px;margin-bottom:10px}
+#matchIntro .introSquads{grid-template-columns:repeat(2,minmax(0,1fr))}
+#matchIntro .introSquads li{overflow-wrap:anywhere}
+#matchIntro #skipIntro{position:sticky;bottom:0;z-index:1;box-shadow:0 -4px 12px #07193599}
+@media(max-width:650px),(max-height:500px){
+ #hud #score{height:32px;gap:2px;padding-left:4px;top:calc(env(safe-area-inset-top) + 18px);font-size:12px}
+ #hud #score .club{padding:3px;min-width:26px;max-width:36px;border-width:3px}
+ #hud #score .goals{font-size:16px;padding:0 6px;min-width:46px}
+ #hud #score #clock{padding:0 5px;margin-left:2px;font-size:10px}
+ #hud .scoreCrest .clubCrest{width:19px;height:19px}
+ #hud #broadcastMode{font-size:8px;padding:2px 6px;top:-15px}
+ #hud #perfHud{top:calc(env(safe-area-inset-top) + 55px);left:6px;font-size:9px}
+ #hud #netHud{top:calc(env(safe-area-inset-top) + 75px);font-size:9px}
+ #introTeams{gap:6px;font-size:16px}
+ .matchStrip strong{width:100%}
+}
+@media(max-width:390px){
+ #hud #score .scoreCrest{display:none}
+ #hud #score{left:calc(50% - 12px)}
+}
+@media(max-height:500px){
+ #matchIntro .introCard{padding:7px 10px}
+ #matchIntro #skipIntro{padding:7px}
+}

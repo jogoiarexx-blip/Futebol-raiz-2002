@@ -3,7 +3,10 @@
 let introClock=0,raizIntroPct=-1;
 function raizIntroProgress(value){let pct=Math.round(value*100);if(pct===raizIntroPct)return;raizIntroPct=pct;let bar=$('introProgress')?.firstElementChild;if(bar)bar.style.transform='scaleX('+(pct/100)+')'}
 function openMatchIntro(){if(mode==='training'||!settings.presentation)return false;introClock=7;raizIntroProgress(1);phase='intro';let el=$('matchIntro');if(!el){phase='play';return false}
- let derby=derbyMatch(),a=club(0),b=club(1);$('introTitle').textContent=(palmeirasDerby(settings.home,settings.away).toUpperCase()||(derby?'CLÁSSICO REGIONAL':'FUTEBOL RAIZ • AO VIVO'))+' • '+stadiumName();$('introTeams').textContent=a[0]+' × '+b[0];$('introFormation').textContent=formationNames[plan(settings.home).f]+' × '+formationNames[plan(settings.away).f];for(let t=0;t<2;t++)$('introTeam'+t).innerHTML=players.filter(p=>p.t===t).map(p=>'<li>'+p.num+' • '+esc(p.name)+'</li>').join('');
+ let derby=derbyMatch(),a=club(0),b=club(1);$('introTitle').textContent=(palmeirasDerby(settings.home,settings.away).toUpperCase()||(derby?'CLÁSSICO REGIONAL':'FUTEBOL RAIZ • AO VIVO'));const venue=$('introVenue');
+ if(venue)venue.textContent=[stadiumName(),settings.night?'Noite':'Dia',weatherNames[matchWeather()],settings.minutes+' min'].join('  ·  ');
+ $('introTeams').innerHTML='<span>'+esc(a[0])+'</span><small>×</small><span>'+esc(b[0])+'</span>';
+ $('introFormation').textContent=formationNames[plan(settings.home).f]+' × '+formationNames[plan(settings.away).f];for(let t=0;t<2;t++)$('introTeam'+t).innerHTML=players.filter(p=>p.t===t).map(p=>'<li>'+p.num+' • '+esc(p.name)+'</li>').join('');
  for(let t=0;t<2;t++){let b=$('introBoard'+t);if(b)b.innerHTML=lineupBoard(t)}el.hidden=false;$('touch').classList.remove('play');broadcastOpening();return true}
 function closeMatchIntro(){if(phase!=='intro')return;introClock=0;let el=$('matchIntro');if(el)el.hidden=true;phase='play';keys.clear();queued=[];stick={x:0,z:0};$('touch').classList.add('play');announce(kickoff?'SAÍDA DE BOLA • PASSE':'BOLA ROLANDO',2.5);beep('whistle')}
 function tickMatchIntro(dt){if(phase!=='intro')return;introClock-=dt;raizIntroProgress(Math.max(0,introClock/7));if(introClock<=0)closeMatchIntro()}
