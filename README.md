@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.44
+# Futebol Raiz 2002 — V0.45
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -388,3 +388,9 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - A abertura apresenta os times lado a lado, as condições da partida, as formações e as escalações. Mantidos os controles de pular a abertura e as preferências de apresentação.
 - Os 48 scripts e dois estilos usam a versão na URL para renovar o cache quando o novo HTML chega. Isso não força o GitHub Pages a publicar o HTML.
 - 23/23 testes em Node com DOM simulado, incluindo broadcast-044. Os testes verificam a versão dos recursos e a ordem de carregamento.
+
+## V0.45 — Narração, torcida e efeitos de campo
+- Abertura com estádio, clima e horário. Comentários de gramado pesado e chuva, gols precoces e decisivos. O comentário pós-gol aguarda o replay dentro do prazo original de 16 segundos e perde a validade se o placar mudar.
+- Palmas, batidas e cânticos sintetizados variam por mandante e situação. Gol visitante recebe reação menor. Pênaltis e chutes têm efeitos próprios. A prévia de torcida em Áudio e apresentação dura quatro segundos, com fade de saída.
+- Sons gerados no navegador. A voz depende de uma opção em português instalada no dispositivo. O Canvas permite jogar sem carregar a biblioteca 3D externa.
+- 24/24 testes Node, incluindo audio-045 com Web Audio simulado. A fidelidade sonora depende de validação auditiva no dispositivo.
