@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.45
+# Futebol Raiz 2002 — V0.46
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -394,3 +394,10 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Palmas, batidas e cânticos sintetizados variam por mandante e situação. Gol visitante recebe reação menor. Pênaltis e chutes têm efeitos próprios. A prévia de torcida em Áudio e apresentação dura quatro segundos, com fade de saída.
 - Sons gerados no navegador. A voz depende de uma opção em português instalada no dispositivo. O Canvas permite jogar sem carregar a biblioteca 3D externa.
 - 24/24 testes Node, incluindo audio-045 com Web Audio simulado. A fidelidade sonora depende de validação auditiva no dispositivo.
+
+## V0.46 — Gestão na Liga Master
+- Mercado e base mostram valor líquido, saldo, nova folha, GER e potencial. A mesma função calcula a prévia e a operação. Descontos de negociação expiram quando o mercado é renovado.
+- A Central alerta sobre vencimentos e aposentadorias. A Gestão permite renovar o contrato do atleta próprio que voltará de empréstimo, com prévia das luvas e do salário. O jogador emprestado ao time mantém o vínculo original.
+- Finanças projeta até quatro rodadas com patrocínio mínimo e salários constantes. Não inclui bilheteria, bonificações, premiações ou novas operações.
+- Elenco permite treino individual ou coletivo. O bônus de XP da liga considera quem participou, inclusive reservas. Mantido o formato v6 com campo opcional focus por atleta.
+- 25/25 testes em Node, incluindo master-046 com DOM e armazenamento simulados, negociação, caixa, treino, renovação e virada de temporada.
