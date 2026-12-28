@@ -41,7 +41,7 @@ function cpuPassOption(p,opponents,shape,pressure){
 const cpuLevels=[{speed:4.85,press:.72,shot:.78},{speed:5.55,press:1,shot:1},{speed:6.1,press:1.2,shot:1.14}];function cpuLevel(t){return cpuLevels[t===1?clamp(settings.difficulty|0,0,2):1]}function ai(p,dt,owner,chasers){let s=side(p.t),difficulty=p.t===1?settings.difficulty:1,level=cpuLevel(p.t),speed=level.speed,poss=owner?.t===p.t,enemy=owner&&owner.t!==p.t,shape=collective.teams[p.t]||tacticalShape(p.t);
 if(p.role==='GOL'){let home=keeperPosition(p),gx=home.x,gz=home.z;if(owner?.id===p.id){move(p,0,0,0,dt);if(p.cd<=0&&!isHumanAthlete(p))pass(p);return}
 let rush=keeperRushTarget(p);if(rush){move(p,(rush.x-p.x)*.9,(rush.z-p.z)*.9,8.8,dt);if(owner&&owner.t!==p.t&&dist(p,owner)<1.7&&p.cd<=0)tackle(p,false);return}
-if(ball.owner<0&&ball.vx*s<-3){for(let t=.1;t<=1.5;t+=.1){let pt=aiPredict(t);if(pt.x*s<-49){if(Math.abs(pt.z)<5.8&&pt.y<3){gz=clamp(pt.z,-4.7,4.7);gx=-s*50;if(Math.abs(p.z-gz)>.65&&t<.30+(p.rating?.keep??70)*.002)keeperDive(p,gz)}break}}}
+if(ball.owner<0&&ball.vx*s<-3){for(let t=.1;t<=1.5;t+=.1){let pt=aiPredict(t);if(pt.x*s<-49){if(Math.abs(pt.z)<5.8&&pt.y<3){gz=clamp(pt.z,-4.7,4.7);gx=-s*50;if(t<.30+(p.rating?.keep??70)*.002)keeperDive(p,gz,pt.y)}break}}}
 else if(enemy&&ball.x*s<-38&&Math.abs(ball.z)<15){gx=s*clamp(ball.x*s-3.2,-51.1,-46);gz=clamp(home.z*.65+ball.z*.35,-5.2,5.2)}
 move(p,(gx-p.x)*.9,(gz-p.z)*.9,p.diveUntil>simTime?9.6:6.6,dt);return}
 if(supportPress(p,dt))return;

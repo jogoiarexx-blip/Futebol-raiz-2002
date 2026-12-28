@@ -12,7 +12,10 @@ let soft=arcadeGroundTouch(p),prepared=takeClassicBuffer(p,incoming);
 offside=null;ball.exempt=false;ball.directThrow=null;ball.kicker=null;noteAudioTouch(p);
 let control=(p.rating?.pass??70)*.65+(p.rating?.def??70)*.35,relative=Math.hypot(ball.vx-p.vx,ball.vz-p.vz),running=Math.hypot(p.vx,p.vz);
 if(keeper){let hard=speed>19||ball.y>1.65,save=clamp(.90-(speed-16)*.017+((p.rating?.keep??70)-70)*.004+(p.stamina??100)*.0005,.38,.97);
-p.pose={type:p.diveUntil>simTime?'dive':ball.y>1.25?'keeperhigh':'keeperlow',start:simTime,duration:.5,dir:p.diveDir||0};if(speed>8){broadcastAction('save',p);beep('save');sayFootball('save',namedPlayer(p),2)}if(hard&&rnd()>save){p.pose={type:'keeperparry',start:simTime,duration:.48,dir:Math.sign(ball.z-p.z||1)};let s=side(p.t);let lateral=Math.sign(ball.z||ball.z-p.z||ball.vz||1);let left=0,right=0;for(let q of players)if(q.t!==p.t&&!q.sent&&Math.abs(q.x-p.x)<14){if(q.z>ball.z)right++;else left++}if(left!==right)lateral=left<right?-1:1;ball.vx=s*clamp(speed*.27,4,12);ball.vz=lateral*clamp(speed*.26,4,10);ball.vy=1.8;ball.curve=0;ball.lock=.28;ball.kicker=p.id;ball.last=p.t;ball.receiver=null;p.cd=.5;return}}
+const diving=p.diveUntil>simTime,high=ball.y>1.25;
+p.pose={type:diving?'dive':high?'keeperhigh':'keeperlow',start:simTime,duration:.5,
+ dir:Math.sign(ball.z-p.z)||p.diveDir||0,contact:true,diving,dx:ball.x-p.x,dz:ball.z-p.z,h:ball.y};
+if(speed>8){broadcastAction('save',p);beep('save');sayFootball('save',namedPlayer(p),2)}if(hard&&rnd()>save){p.pose={...p.pose,type:'keeperparry',duration:.48};let s=side(p.t);let lateral=Math.sign(ball.z||ball.z-p.z||ball.vz||1);let left=0,right=0;for(let q of players)if(q.t!==p.t&&!q.sent&&Math.abs(q.x-p.x)<14){if(q.z>ball.z)right++;else left++}if(left!==right)lateral=left<right?-1:1;ball.vx=s*clamp(speed*.27,4,12);ball.vz=lateral*clamp(speed*.26,4,10);ball.vy=1.8;ball.curve=0;ball.lock=.28;ball.kicker=p.id;ball.last=p.t;ball.receiver=null;p.cd=.5;return}}
 else if(relative>13&&rnd()<clamp((relative-(soft?30:incoming?25:13))*.022+(75-control)*.004+(100-(p.stamina??100))*.0015+(ball.y>.65?.05:0),0,soft?.14:incoming?.20:.65)){ball.vx=ball.vx*.24+p.fx*1.3;ball.vz=ball.vz*.24+p.fz*1.3;ball.vy=.7;ball.curve=0;ball.lock=.14;ball.kicker=p.id;ball.last=p.t;ball.receiver=null;p.cd=.12;return}
 ball.owner=p.id;ball.last=p.t;ball.receiver=null;ball.curve=0;ball.vx=p.vx;ball.vz=p.vz;ball.vy=0;ball.lock=soft?.10:.16;p.cd=keeper?.5:soft?.075:.12;p.touchUntil=simTime+clamp((soft?.085:classicMode()?.14:.24)/traits(p).control,soft?.06:.10,.32);if(!keeper){p.pose={type:'receive',start:simTime,duration:soft?.12:.18,foot:traits(p).foot};if(running>2&&incoming){let reach=.62+Math.min(.5,running*.055),blend=.35;ball.x=ball.x*(1-blend)+(p.x+p.vx/running*reach)*blend;ball.z=ball.z*(1-blend)+(p.z+p.vz/running*reach)*blend}}selectHuman(p);if(controlledTeam(p.t)&&!flushClassic(p,prepared))autoReturnPass(p)
 }
@@ -47,7 +50,7 @@ function acquireBall(previous=null,maxFraction=1){let from=previous||ball,dx=bal
 
 function kick(p,x,z,speed,lift){clearClassicBuffer();noteAudioTouch(p);releaseDeadBall(p);ball.directThrow=null;ball.kicker=p.id;p.shieldUntil=0;let dx=x-ball.x,dz=z-ball.z,d=Math.hypot(dx,dz)||1;ball.vx=dx/d*speed;ball.vz=dz/d*speed;ball.vy=lift;ball.y=.22;ball.owner=-1;ball.last=p.t;ball.lock=.19;ball.curve=0;ball.receiver=null;offside=null;p.cd=.32;p.pose={type:'kick',start:simTime,duration:.32,foot:kickFoot(p,x,z)};fieldSound('kick',speed);}
 // Direction comes first for humans; tactical preference only breaks near-angle ties.
-function directionalPassTarget(candidates,dx,dz){let n=Math.hypot(dx,dz);if(n<.12||!candidates.length)return null;let ranked=candidates.map(c=>({...c,angle:Math.acos(clamp((c.ax*dx+c.az*dz)/(Math.max(.001,Math.hypot(c.ax,c.az))*n),-1,1))}));let closest=Math.min(...ranked.map(c=>c.angle));let band=closest<Math.PI/2?.13:.06;return ranked.filter(c=>c.angle<=closest+band).sort((a,b)=>b.v-a.v||a.angle-b.angle||a.q.id-b.q.id)[0]}
+function directionalPassTarget(candidates,dx,dz,ground=false){let n=Math.hypot(dx,dz);if(n<.12||!candidates.length)return null;let ranked=candidates.map(c=>({...c,angle:Math.acos(clamp((c.ax*dx+c.az*dz)/(Math.max(.001,Math.hypot(c.ax,c.az))*n),-1,1))}));let closest=Math.min(...ranked.map(c=>c.angle));let band=closest<Math.PI/2?(ground?.245:.13):.06;return ranked.filter(c=>c.angle<=closest+band).sort((a,b)=>b.v-a.v+(ground?(a.angle-b.angle)*2.5:0)||a.angle-b.angle||a.q.id-b.q.id)[0]}
 function assistedGroundSpeed(d,through=false,arcade=false){
  let drag=weatherPhysics().ground,arrival=through?11:7.2;
  // Extra pace for short combinations; long balls and through passes keep their timing.
@@ -55,24 +58,40 @@ function assistedGroundSpeed(d,through=false,arcade=false){
  return clamp(d*drag+arrival+boost,11,through?37:35);
 }
 // Predict a reachable meeting point for a runner; no teleports or guaranteed receptions.
+function groundMeeting(q,human,arcade){
+ // Invert exponential rolling drag. Limit the lead on long balls and sharp changes of direction.
+ const drag=weatherPhysics().ground,vx=q.vx||0,vz=q.vz||0;
+ let x=q.x,z=q.z;
+ const limit=Math.min(1.12,6/Math.max(.01,Math.hypot(vx,vz)));
+ for(let i=0;i<3;i++){
+  const d=Math.hypot(x-ball.x,z-ball.z);
+  const launch=human?assistedGroundSpeed(d,false,arcade):classicPassSpeed(d,false,false);
+  const t=Math.min(limit,-Math.log(Math.max(.04,1-d*drag/launch))/drag);
+  x=clamp(q.x+vx*t,-51.6,51.6);z=clamp(q.z+vz*t,-33.1,33.1);
+ }
+ return {x,z};
+}
 function throughTarget(q,s){let drag=weatherPhysics().ground,x=q.x,z=q.z,t=.35,vx=clamp(q.vx,-8,8),vz=clamp(q.vz,-8,8);let speed=Math.hypot(vx,vz),forward=vx*s;for(let i=0;i<3;i++){let d=Math.hypot(x-ball.x,z-ball.z),launch=assistedGroundSpeed(d,true),ratio=clamp(1-d*drag/launch,.08,.98);t=clamp(-Math.log(ratio)/drag,.18,1.65);let lead=clamp((forward>1?0.8:forward<-1?0:2.2)+d*.06,.3,4);x=clamp(q.x+vx*t+s*lead,-50.7,50.7);z=clamp(q.z+vz*t,-31.5,31.5)}return {x,z,t}}
 function pass(p,through=false,cross=false,targetId=null){if(kickoff){kickoffPass(p);return}if(!p||p.sent||ball.owner!==p.id||deadBall&&deadBall.id!==p.id)return;
 let restartLabel=deadBall?.label,throwing=restartLabel==='LATERAL',corner=restartLabel==='ESCANTEIO',goalKick=restartLabel==='TIRO DE META',s=side(p.t),[dx,dz]=humanDirection(p),manual=Math.hypot(dx,dz)>.2,human=isHumanAthlete(p);
 if(throwing){cross=false;through=false;if(!manual){dx=s*.25;dz=-Math.sign(ball.z||1)}else dz=-Math.sign(ball.z||1)*Math.max(.15,Math.abs(dz))}
 else if(!manual){if(human&&!corner&&!goalKick){dx=p.fx;dz=p.fz;if(Math.hypot(dx,dz)<.2){dx=s;dz=0}}else {dx=s;dz=0}}
-let n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;let candidates=[];
+let n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;let candidates=[];const ground=!restartLabel&&!through&&!cross;
 for(let q of players){if(q.sent||q.t!==p.t||q.id===p.id||(targetId!==null&&q.id!==targetId))continue;let d=dist(p,q);if(d<1.3||throwing&&(d>28||Math.abs(q.z)>32))continue;if(corner&&cross&&(q.x*s<30||Math.abs(q.z)>21))continue;if(corner&&!cross&&d>16)continue;if(goalKick&&!cross&&d>38)continue;
 let lead=through?clamp(d*.13,1.5,5):0,look=restartLabel?0:human&&!cross&&!through?.10:classicMode()?clamp(d/30,.12,.60):.24,x=clamp(q.x+q.vx*look+s*lead,-51,51),z=clamp(q.z+q.vz*look,-32,32);
-if(through&&!restartLabel){let meet=throughTarget(q,s);x=meet.x;z=meet.z}let ax=q.x-ball.x,az=q.z-ball.z,dot=(ax*dx+az*dz)/Math.max(.001,Math.hypot(ax,az)),lane=passLane(p,x,z),mark=nearest(1-p.t,q),space=mark?Math.min(5,dist(mark,q)):5;
+if(ground){({x,z}=groundMeeting(q,human,classicMode()&&p.role!=='GOL'))}
+else if(through&&!restartLabel){let meet=throughTarget(q,s);x=meet.x;z=meet.z}let ax=q.x-ball.x,az=q.z-ball.z,dot=(ax*dx+az*dz)/Math.max(.001,Math.hypot(ax,az)),lane=passLane(p,x,z),mark=nearest(1-p.t,q),space=mark?Math.min(5,dist(mark,q)):5;
 let v=dot*(manual?(classicMode()?6:4):1.7)-d*.035+(q.x-p.x)*s*.018+space*.12-lane*(cross?.5:2.4)-(q.role==='GOL'?1.8:0)+collectivePassBonus(p,q,manual,through);
 if(cross)v=-Math.abs(z)*.10+x*s*.075-d*.009+space*.16-lane*.45;
 if(human&&!cross)v=-d*.075+space*.07-lane*.45-(q.role==='GOL'?.6:0)+(throwing&&!manual?dot*2:0);
+if(human&&ground)v+=space*.10-lane*1.8-Math.max(0,d-25)*.08;
 if(corner&&!cross)v-=d*.12;
 candidates.push({q,x,z,d,ax,az,v})}
 let directional=human&&manual&&(!cross||corner)||human&&!manual&&!cross&&!corner&&!goalKick&&!throwing;
-let target=directional?directionalPassTarget(candidates,dx,dz):candidates.sort((a,b)=>b.v-a.v||a.q.id-b.q.id)[0];
+let target=directional?directionalPassTarget(candidates,dx,dz,ground):candidates.sort((a,b)=>b.v-a.v||a.q.id-b.q.id)[0];
 if(!target&&targetId===null&&restartLabel){let q=nearest(p.t,{x:p.x,z:clamp(p.z-Math.sign(p.z||1)*8,-31,31)},p.id,true);if(q)target={q,x:q.x,z:clamp(q.z,-31,31),d:dist(p,q)}}
-if(!target)return;let {q,x,z,d}=target,error=human?clamp((100-(p.rating?.pass??75))*.008/footSkill(p,x,z),.02,.48):(100-(p.rating?.pass??75))*.026/footSkill(p,x,z);if(!cross){x=clamp(x+(rnd()-.5)*error,-51,51);z=clamp(z+(rnd()-.5)*error,-32,32)}
+if(!target)return;let {q,x,z,d}=target,error=human?clamp((100-(p.rating?.pass??75))*.008/footSkill(p,x,z),.02,.48):(100-(p.rating?.pass??75))*.026/footSkill(p,x,z);if(ground)error*=human?.40:.65;
+if(!cross){const mx=ground?51.6:51,mz=ground?33.1:32;x=clamp(x+(rnd()-.5)*error,-mx,mx);z=clamp(z+(rnd()-.5)*error,-mz,mz)}
 let distance=Math.hypot(x-ball.x,z-ball.z),speed=cross==='low'?clamp(distance*.72+12,18,35):human&&!cross?assistedGroundSpeed(distance,through,classicMode()&&!restartLabel&&p.role!=='GOL'):classicPassSpeed(distance,through,cross);
 stats.passes[p.t]++;let loft=throwing||cross&&cross!=='low'?loftedDelivery(distance,throwing):null;kick(p,x,z,loft?loft.speed:speed,loft?loft.lift:cross==='low'?.12:through?.45:0);
 if(throwing){ball.y=1.87;ball.directThrow=p.t;ball.lock=.11;}

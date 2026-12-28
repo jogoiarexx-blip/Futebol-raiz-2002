@@ -36,3 +36,20 @@ quality=0;actors.update(.016);assert.equal(shadows.count,1);
 env.phase='ceremony';actors.update(.016);assert.equal(shadows.visible,false);
 quality=1;actors.update(.016);assert.equal(shadows.count,21);
 console.log('PASS: batched stadium, reused ad and shirt textures, shadows in match, dismissal, low mode and ceremony.');
+
+vm.runInContext(fs.readFileSync('src/game/advanced.js','utf8'),env);
+env.side=t=>t?-1:1;env.clamp=(n,l,h)=>Math.max(l,Math.min(h,n));
+class Vec extends Obj{
+ set(x,y,z){this.size=Math.hypot(x,y,z);assert(Number.isFinite(this.size))}
+ length(){return this.size}
+ normalize(){return this}
+}
+T.Vector3=Vec;
+env.phase='play';env.players[0].role='GOL';
+env.players[0].pose={type:'dive',start:0,duration:.5,contact:true,h:2,dir:-1};
+env.ball={owner:0,x:.4,y:1.6,z:1};
+for(const detail of [1,0]){
+ quality=detail;
+ for(const time of [.01,.18,.38,.52]){env.simTime=time;actors.update(.016)}
+}
+console.log('PASS: articulated goalkeeper in both quality modes and after recovery.');

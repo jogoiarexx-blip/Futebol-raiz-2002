@@ -1,4 +1,4 @@
-# Futebol Raiz 2002 — V0.46
+# Futebol Raiz 2002 — V0.46.1
 
 Jogo independente de futebol brasileiro inspirado na experiência dos jogos clássicos. Tudo em um HTML offline, sem dependências externas, ROMs ou ativos da Konami.
 
@@ -401,3 +401,9 @@ Painel de evolução: estimativas de cobertura das funcionalidades, não percent
 - Finanças projeta até quatro rodadas com patrocínio mínimo e salários constantes. Não inclui bilheteria, bonificações, premiações ou novas operações.
 - Elenco permite treino individual ou coletivo. O bônus de XP da liga considera quem participou, inclusive reservas. Mantido o formato v6 com campo opcional focus por atleta.
 - 25/25 testes em Node, incluindo master-046 com DOM e armazenamento simulados, negociação, caixa, treino, renovação e virada de temporada.
+
+## V0.46.1 — Defesas e passes rasteiros
+- Salto central e mergulhos laterais variam conforme a altura prevista. No encaixe a bola é recolhida ao peito e baixada durante os 0,5 s de recuperação. A espalmada permanece livre. Os limites de alcance e as chances de defesa foram mantidos.
+- O 3D usa o modelo articulado durante a defesa para posicionar as luvas junto à bola. Canvas e replay usam a mesma trajetória de movimento.
+- Passes rasteiros em jogo corrido antecipam o deslocamento do companheiro pelo tempo de viagem e atrito do campo, com limite de 6 metros e 1,12 segundo. Linhas livres ganham preferência entre alvos próximos da mira. Mantidos o alvo explícito, a interceptação, os cruzamentos e passes em profundidade.
+- 26/26 testes em Node, incluindo renderização simulada, seis situações de passe em corrida, defesa vertical, lateral e encaixe. Inspeção visual no navegador pendente.

@@ -19,7 +19,11 @@ if(remaining>1e-6){
 let approach=(a.vx-b.vx)*x+(a.vz-b.vz)*z;if(approach>0){let k=approach*.82;a.vx-=x*k*mb/(ma+mb);a.vz-=z*k*mb/(ma+mb);b.vx+=x*k*ma/(ma+mb);b.vz+=z*k*ma/(ma+mb)}}
 function aerialRank(p){if(p.sent||p.role==='GOL'||p.cd>0)return -Infinity;let d=dist(p,ball);if(d>1.8)return -Infinity;let facing=((ball.x-p.x)*p.fx+(ball.z-p.z)*p.fz)/Math.max(.1,d);return 2.5-d+traits(p).strength*.30+facing*.20+(p.rating?.def??70)*.008+(p.rating?.shot??70)*.004+(p.stamina||0)*.003}
 function aerialContest(dt){if(ball.owner!==-1||ball.lock>0||ball.y<1.45||ball.y>2.5)return;let best=null,v=-Infinity;for(let p of players){if(p.id===selected||secondHuman()&&p.id===second.id||mode==='training'&&p.t===1)continue;let rank=aerialRank(p);if(rank>v){v=rank;best=p}}if(best&&rnd()<dt*(ball.vy<0?7.5:3.2))header(best,best.x*side(best.t)<-24)}
-function keeperDive(p,targetZ){if(p.diveUntil>simTime||p.cd>0)return;let delta=targetZ-p.z;if(Math.abs(delta)<.65)return;p.diveDir=Math.sign(delta);p.diveUntil=simTime+clamp(.34+(p.rating?.keep??70)*.0014,.40,.48);p.pose={type:'dive',start:simTime,duration:.43,dir:p.diveDir};p.vz+=p.diveDir*(2.2+(p.rating?.keep??70)*.014)}
+function keeperDive(p,targetZ,targetY=1.25){if(p.diveUntil>simTime||p.cd>0)return;let delta=targetZ-p.z;if(Math.abs(delta)<=.65){
+ if(targetY>1.55&&!(p.pose?.type==='keeperhigh'&&simTime<p.pose.start+p.pose.duration))
+  p.pose={type:'keeperhigh',start:simTime,duration:.52,dir:0,h:clamp(targetY,1.55,2.48)};
+ return;
+}p.diveDir=Math.sign(delta);p.diveUntil=simTime+clamp(.34+(p.rating?.keep??70)*.0014,.40,.48);p.pose={type:'dive',start:simTime,duration:p.diveUntil-simTime,dir:p.diveDir,h:clamp(targetY,.22,2.48),diving:true};p.vz+=p.diveDir*(2.2+(p.rating?.keep??70)*.014)}
 function keeperReach(p){return p.diveUntil>simTime?{radius:1.85+(p.rating?.keep??75)/125,height:2.25+(p.rating?.keep??75)*.003}:{radius:1.35+(p.rating?.keep??75)/125,height:2.08+(p.rating?.keep??75)*.003}}
 function restartHint(d){return d.label==='LATERAL'?'LATERAL • DIREÇÃO + J arremessar':d.label==='ESCANTEIO'?'ESCANTEIO • J curto / L cruzar':d.label==='TIRO DE META'?'TIRO DE META • J curto / L lançamento':d.label==='IMPEDIMENTO'?'IMPEDIMENTO • J passe':d.label+' • J passe / L cruzar / K chute'}
 function setupDeadBall(p,r){if(!['FALTA','ESCANTEIO','LATERAL','TIRO DE META','IMPEDIMENTO'].includes(r.label))return;let s=side(p.t),edge=Math.sign(r.z||1);deadBall={id:p.id,t:r.t,label:r.label,x:r.x,z:r.z,until:simTime+2.2};for(let q of players){q.vx=q.vz=0}
@@ -32,3 +36,43 @@ let radius=r.label==='LATERAL'?2:r.label==='TIRO DE META'?0:9.15;for(let q of pl
 p.cd=0;announce(restartHint(deadBall),3)}
 function releaseDeadBall(p){if(deadBall?.id===p.id)deadBall=null}
 function tickDeadBall(){if(!deadBall)return false;let d=deadBall,p=byId(d.id);if(!p||p.sent||ball.owner!==p.id){deadBall=null;return false}ball.x=d.x;ball.z=d.z;ball.y=d.label==='LATERAL'?1.87:.22;ball.vx=ball.vz=ball.vy=0;if(d.label==='LATERAL')p.pose={type:'throwready',start:simTime-.25,duration:1};if(simTime>=d.until&&!humanTeam(p.t)){if(d.label==='ESCANTEIO')pass(p,false,true);else if(d.label==='FALTA'&&dist(p,{x:side(p.t)*52,z:0})<30)shoot(p,.72,'r');else pass(p);return !!deadBall}if(simTime>=messageUntil)announce(restartHint(d),2.8);return true}
+
+// World-space save path, shared by Canvas, WebGL and replay snapshots.
+function keeperMotion(p){
+ const a=p.pose;
+ if(!a||p.role!=='GOL'||!['dive','keeperlow','keeperhigh','keeperparry'].includes(a.type))return null;
+ const t=(simTime-a.start)/a.duration;
+ if(!(t>=0&&t<1))return null;
+ const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+ const front=side(p.t),dir=Math.sign(Number.isFinite(a.dir)?a.dir:0);
+ const h=Number.isFinite(a.h)?clamp(a.h,.22,2.6):1.25;
+ const diving=a.type==='dive'||a.diving===true;
+ const stretch=a.contact?1-smooth((t-.14)/.78):Math.sin(Math.PI*t);
+ const bend=diving?1.13:0;
+ const tilt=dir*bend*stretch*(1-.45*clamp(h-1,0,1));
+ const lift=Math.max(0,h-1.55)*.73+(diving?.24:0);
+ const hip=.89+stretch*(lift-(diving?.34:0)-Math.max(0,1-h)*.45);
+ const held=ball.owner===p.id&&a.contact===true&&a.type!=='keeperparry';
+ const liftHand=clamp(h,.35,2.4);
+ const handX=held?ball.x:p.x+front*(.13+.37*stretch);
+ const handY=held?ball.y:1.02+(liftHand-1.02)*stretch;
+ const handZ=held?ball.z:p.z+dir*(diving?1.42:.28)*stretch;
+ // Shift the torso into the reach instead of stretching the forearms across the net.
+ const ox=held?clamp((handX-p.x)-front*.44,-1.65,1.65)*(1-smooth((t-.63)/.30)):0;
+ const oz=held?clamp((handZ-p.z)-Math.sin(tilt)*.84,-1.65,1.65)*(1-smooth((t-.63)/.30)):0;
+ const grip=held?1-smooth((t-.69)/.24):stretch;
+ return {front,tilt,hip,stretch,dir,h,held,handX,handY,handZ,ox,oz,grip};
+}
+function keeperHand(p,m,sign){
+ const spread=.34-.16*m.grip;
+ return [m.handX,m.handY,m.handZ+sign*spread];
+
+}
+function keeperGrip(p,tx,tz){
+ const a=p.pose,t=clamp((simTime-a.start)/a.duration,0,1);
+ const fold=1-Math.pow(1-clamp(t/.6,0,1),2),drop=clamp((t-.69)/.31,0,1);
+ const mix=drop*drop*(3-2*drop),front=side(p.t);
+ const x=p.x+a.dx*(1-fold)+front*.42*fold,z=p.z+a.dz*(1-fold);
+ const y=a.h*(1-fold)+1.12*fold;
+ return {x:clamp(x+(tx-x)*mix,-52.5,52.5),z:z+(tz-z)*mix,y:y+(.22-y)*mix};
+}
